@@ -292,6 +292,9 @@ fn main() {
 
 ---
 
+
+![동시성은 한 스레드에서 여러 작업을 번갈아 진행할 수 있고, 병렬성은 여러 스레드에서 같은 시점에 실행할 수 있습니다. 시간 측정 결과가 아닌 예시입니다.](/diagrams/concurrency-parallelism-ko.svg)
+
 ## Tokio와의 관계
 
 지금까지 다룬 것은 **OS 스레드** 기반 동시성입니다. Tokio는 **비동기(async/await)** 기반으로, I/O 집약적 작업에 적합합니다.
@@ -338,3 +341,33 @@ let result = tokio::task::spawn_blocking(|| heavy_cpu_work()).await.unwrap();
 | 비동기 I/O | `tokio` |
 
 **핵심**: `Send`와 `Sync` 트레이트 덕분에 Rust는 데이터 레이스를 **컴파일 타임에** 잡습니다. TypeScript에서 멀티스레드 코드를 짜면서 봤던 미묘한 버그들이 Rust에서는 빌드 자체가 안 됩니다.
+
+
+## 직접 확인하는 예제
+
+```rust runnable
+use std::thread;
+
+fn main() {
+    let left = thread::spawn(|| (1..=3).sum::<i32>());
+    let right = thread::spawn(|| (4..=6).sum::<i32>());
+    let total = left.join().unwrap() + right.join().unwrap();
+    println!("total = {total}");
+}
+```
+
+
+## 연습
+
+1부터 6까지를 독립된 두 작업으로 나눠 합계를 구하세요. `join`이 결과 수집 순서와 실제 실행 순서에 어떤 영향을 주는지 설명하세요.
+
+<details>
+<summary>풀이 방향 확인</summary>
+
+`join`은 완료를 기다리지만 스레드 스케줄링 순서를 보장하지 않습니다.
+
+</details>
+
+## 다음 챕터
+
+다음 챕터: [Ch.12: 실전 예제](/ko/ch4-practical/)에서 이어서 학습하세요.

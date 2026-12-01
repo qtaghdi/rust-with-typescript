@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 252" role="img" aria-labelledby="title desc">
+<title id="title">type-boundaries</title><desc id="desc">TypeScript와 Rust 모두 정적으로 검사하지만 외부 입력은 실행 중에 검증합니다.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#64748b"/></marker><marker id="red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#9b342b"/></marker></defs>
+<rect width="360" height="252" rx="14" fill="#fbfcfe"/>
+<text x="180" y="27" font-family="system-ui, sans-serif" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">외부 입력</text>
+<rect x="129" y="39" width="102" height="36" rx="8" fill="#e9f2fc" stroke="#285d9a" stroke-width="1.5"/>
+<text x="180" y="62" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="450" fill="#1e293b" text-anchor="middle">&quot;42&quot; / &quot;abc&quot;</text>
+<path d="M180 75 L180 99" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<rect x="72" y="102" width="216" height="38" rx="8" fill="#e8f4eb" stroke="#20644c" stroke-width="1.5"/>
+<text x="180" y="126" font-family="system-ui, sans-serif" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">런타임 변환</text>
+<path d="M180 140 L180 156" fill="none" stroke="#64748b" stroke-width="1.5" />
+<path d="M87 156 L273 156" fill="none" stroke="#64748b" stroke-width="1.5" />
+<path d="M87 156 L87 177" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<path d="M273 156 L273 177" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<rect x="11" y="179" width="152" height="49" rx="8" fill="#e8f4eb" stroke="#20644c" stroke-width="1.5"/>
+<text x="87" y="199" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">Ok(42)</text>
+<text x="87" y="218" font-family="system-ui, sans-serif" font-size="15" font-weight="450" fill="#526176" text-anchor="middle">유효한 값</text>
+<rect x="197" y="179" width="152" height="49" rx="8" fill="#fcebe7" stroke="#9b342b" stroke-width="1.5"/>
+<text x="273" y="199" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">Err(...)</text>
+<text x="273" y="218" font-family="system-ui, sans-serif" font-size="15" font-weight="450" fill="#526176" text-anchor="middle">실패 처리</text>
+</svg>

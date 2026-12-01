@@ -11,7 +11,7 @@ With a 6-month investment, you can reach a level where you're writing production
 
 ## Month-by-Month Roadmap
 
-### Month 1: Basic Syntax & Mental Model Shift
+### Month 1: Basic Syntax & How Rust Works Shift
 
 **Goal**: Be able to read Rust code and compile basic programs.
 
@@ -196,7 +196,7 @@ Average age: 35.2
 Top city: Seoul (15,234 users)
 ```
 
-Using the Rayon crate makes parallel processing as easy as `Promise.all` in TypeScript.
+Rayon enables CPU-parallel iteration; `Promise.all` waits for multiple asynchronous operations and does not itself parallelize CPU work.
 
 **This Month's Checkpoints**:
 - [ ] Can decide when to use `Box<T>` vs `Arc<T>`
@@ -322,7 +322,13 @@ Good luck. The `rustc` compiler will become a trusted companion.
 
 ---
 
-## Chapter Connection
+## Practice
 
-The practical examples from the previous chapter have made the learning goals concrete.
-If you've read this far, it's time to put each monthly goal into practice.
+Choose a small CLI project. Write down the input, expected output, error cases, and three tests before adding external crates.
+
+<details>
+<summary>Check your approach</summary>
+
+A word counter or configuration validator is enough for a first project.
+
+</details>

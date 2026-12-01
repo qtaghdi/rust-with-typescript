@@ -50,7 +50,7 @@ move_player(Direction::North);  // OK
 // move_player("Up");  // 컴파일 에러: 타입이 맞지 않음
 ```
 
-Rust의 `enum`은 **진짜 타입**입니다. `Direction::North`는 `string`이 아니라 `Direction` 타입의 값이고, 런타임에도 이 타입 정보가 유지됩니다.
+Rust의 `enum`은 독립적인 데이터 타입입니다. `Direction::North`는 문자열이 아니라 `Direction`의 변형이며, 실행 시 구분에 필요한 표현은 컴파일러가 결정합니다.
 
 ### 비교
 
@@ -58,7 +58,7 @@ Rust의 `enum`은 **진짜 타입**입니다. `Direction::North`는 `string`이 
 |------|-----------|------|
 | 정의 | `type Dir = "A" \| "B"` | `enum Dir { A, B }` |
 | 값 사용 | `"North"` (string) | `Direction::North` |
-| 런타임 타입 | string | Direction (enum) |
+| 값 표현 | 문자열 | 열거형의 변형 |
 | 메서드 추가 | 불가 (type alias) | `impl Direction { ... }` |
 | 패턴 매칭 | switch/if 수동 | match (컴파일러 강제) |
 
@@ -206,7 +206,7 @@ const w: Message = { kind: "write", text: "hello", urgent: false };
 
 Rust 쪽이 더 간결합니다. `kind` 같은 discriminant 필드를 별도로 쓸 필요가 없습니다.
 
-### 실행해보기
+### 실행 결과 확인
 
 ```rust runnable
 enum Direction {
@@ -357,7 +357,7 @@ const description =
   : "odd, greater than 6";
 ```
 
-### 실행해보기
+### 실행 결과 확인
 
 ```rust runnable
 fn main() {
@@ -630,7 +630,9 @@ while ((top = stack.pop()) !== undefined) {
 
 Rust 쪽이 의도가 더 명확하게 드러납니다.
 
-### if let chains (Rust 1.64+)
+### if let chains (Rust 1.88+, Edition 2024)
+
+이 문법은 `edition = "2024"`인 프로젝트에서 사용할 수 있습니다. 이전 에디션에서는 중첩 `if let` 또는 튜플 패턴을 사용하세요.
 
 여러 조건을 연달아 확인할 때 `if let`을 체인으로 연결할 수 있습니다.
 
@@ -765,6 +767,9 @@ state = complete(state, { id: 1, name: "Alice", email: "alice@example.com" });
 console.log(renderState(state)); // 완료! 사용자: Alice (...)
 ```
 
+
+![대기 상태에서 로딩을 시작하고 로딩 중 진행률을 변경하거나 완료합니다. 모든 상태에서 실패로 전환할 수 있으며 검사된 메서드의 잘못된 전환은 실행 중 Err로 반환됩니다.](/diagrams/request-state-ko.svg)
+
 ### Rust 구현
 
 ```rust
@@ -893,7 +898,7 @@ fn main() {
 | 상태 정의 | discriminated union (kind 필드 필요) | enum variant (데이터 직접 담음) |
 | exhaustive 검사 | `default: never` 보일러플레이트 수동 | 컴파일러가 자동으로 강제 |
 | 잘못된 전환 | 런타임 throw | `Result<T, E>`로 타입 레벨에서 표현 |
-| 새 상태 추가 시 | switch 업데이트를 잊을 수 있음 | 컴파일 에러로 모든 match 업데이트 강제 |
+| 새 상태 추가 시 | switch 업데이트를 잊을 수 있음 | 컴파일 오류로 모든 match 업데이트 강제 |
 | 메서드 | 별도 함수로 분리 | `impl` 블록으로 enum에 직접 붙임 |
 
 ---
@@ -912,11 +917,9 @@ Rust의 `enum`과 `match`는 TypeScript의 discriminated union과 `switch`에서
 
 4. **if let은 match의 단축 문법이다**, 하나의 케이스만 관심 있을 때 쓰면 코드가 간결해집니다.
 
-5. **상태 머신은 enum과 match의 최고 활용 사례다**, 상태 전환의 안전성을 컴파일 타임에 보장할 수 있습니다.
+5. **상태 머신은 enum과 match의 유용한 활용 사례입니다.** 가능한 상태를 모두 처리하도록 강제하고, 전환 규칙은 함수에서 검사합니다. 이 예제에서 잘못된 전환은 실행 중 `Err`로 반환됩니다.
 
 TypeScript에서 discriminated union 패턴을 자주 써봤다면, Rust의 enum과 match는 그 패턴을 언어 레벨에서 제대로 지원하는 것처럼 느껴질 것입니다. 한 번 익숙해지면 TypeScript로 돌아갔을 때 exhaustive 검사의 부재가 오히려 불안하게 느껴질 정도입니다.
-
----
 
 ---
 
@@ -930,3 +933,19 @@ TypeScript에서 discriminated union 패턴을 자주 써봤다면, Rust의 enum
 
 이전 챕터에서는 기본 문법과 타입 대응을 정리했습니다.
 다음 챕터에서는 Rust의 컬렉션(`Vec`, `HashMap`)을 TypeScript 배열, Map과 비교해 살펴봅니다.
+
+
+## 연습
+
+요청 상태 enum에 `Cancelled`를 추가하세요. 새로운 분기가 필요한 `match`와 오류로 처리할 전환을 구분하세요.
+
+<details>
+<summary>풀이 방향 확인</summary>
+
+모든 변형을 처리하는지 검사하는 것과 상태 전환 규칙을 검사하는 것은 별개입니다.
+
+</details>
+
+## 다음 챕터
+
+다음 챕터: [Ch.7: 컬렉션](/ko/ch7-collections/)에서 이어서 학습하세요.

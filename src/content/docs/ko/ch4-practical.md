@@ -1,13 +1,13 @@
 ---
 title: "Ch.12: 실전 예제"
-description: "React vs Leptos, Zod vs Serde, 에러 핸들링 패턴"
+description: "React vs Leptos, Zod vs Serde, 오류 처리 패턴"
 ---
 
 이론은 충분히 봤으니 이제 실제로 코드를 짜봅시다. TypeScript로 만든 것들을 Rust로 구현하면서 차이를 체감해보겠습니다.
 
 ---
 
-## 4-1. UI 컴포넌트: React vs Leptos
+## 12-1. UI 컴포넌트: React vs Leptos
 
 간단한 사용자 목록/추가 UI를 두 언어로 구현합니다.
 
@@ -189,7 +189,7 @@ fn UserList() -> impl IntoView {
 
 ---
 
-## 4-2. JSON 파싱: Zod vs Serde
+## 12-2. JSON 파싱: Zod vs Serde
 
 ### TypeScript: Zod로 타입 안전한 파싱
 
@@ -342,11 +342,11 @@ struct Config {
 
 ---
 
-## 4-3. 에러 핸들링 패턴
+## 12-3. 오류 처리 패턴
 
 실제 서비스에서 자주 보이는 시나리오: 파일 읽기 → JSON 파싱 → DB 저장을 예로 들겠습니다.
 
-### TypeScript: try/catch 중첩 지옥
+### TypeScript: 중첩된 예외 처리의 한계
 
 ```typescript
 import fs from "fs/promises";
@@ -526,11 +526,39 @@ async fn process_user_file(file_path: &str) -> Result<ProcessResult> {
 1. **함수 시그니처가 문서다**: `-> Result<User, DbError>`를 보면 이 함수가 어떤 에러를 낼 수 있는지 바로 알 수 있습니다.
 2. **처리 강제**: Result를 무시하면 컴파일러 경고가 납니다. 에러를 흘려보내는 실수를 방지합니다.
 3. **? 연산자**: 에러 전파를 한 글자로 표현하면서도 타입 안전성을 유지합니다.
-4. **exhaustive matching**: `match`로 에러를 처리할 때 모든 케이스를 빠뜨리면 컴파일 에러입니다.
+4. **exhaustive matching**: `match`로 에러를 처리할 때 모든 케이스를 빠뜨리면 컴파일 오류입니다.
 
 ---
 
+## 직접 확인하는 예제
+
+```rust runnable
+fn parse_port(input: &str) -> Result<u16, String> {
+    input.parse::<u16>().map_err(|_| format!("Invalid port: {input}"))
+}
+
+fn main() {
+    for input in ["8080", "invalid"] {
+        match parse_port(input) {
+            Ok(port) => println!("Port: {port}"),
+            Err(error) => println!("{error}"),
+        }
+    }
+}
+```
+
+
+## 연습
+
+포트 문자열을 `u16`으로 변환하고 `8080`, `65536`, `abc`의 처리 결과를 비교하세요.
+
+<details>
+<summary>풀이 방향 확인</summary>
+
+형식이 잘못되었거나 범위를 벗어난 값은 `Result`의 오류로 처리하세요.
+
+</details>
+
 ## 챕터 연결
 
-이전 챕터에서 배운 문법과 Ownership 개념이 여기서 실제 코드로 이어진다.
-다음 챕터에서는 학습 로드맵으로 전체 흐름을 잡는다.
+다음 챕터: [Ch.13: 테스트](/ko/ch11-testing/)에서 이어서 학습하세요.

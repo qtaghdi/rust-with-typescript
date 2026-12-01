@@ -58,7 +58,7 @@ Rust's `enum` is a **real type**. `Direction::North` is not a `string`; it's a v
 |------|-----------|------|
 | Definition | `type Dir = "A" \| "B"` | `enum Dir { A, B }` |
 | Value usage | `"North"` (string) | `Direction::North` |
-| Runtime type | string | Direction (enum) |
+| Value representation | String | Enum variant |
 | Adding methods | Not possible (type alias) | `impl Direction { ... }` |
 | Pattern matching | manual switch/if | match (enforced by compiler) |
 
@@ -630,7 +630,9 @@ while ((top = stack.pop()) !== undefined) {
 
 The Rust version more clearly expresses the intent.
 
-### if let chains (Rust 1.64+)
+### if let chains (Rust 1.88+, Edition 2024)
+
+This syntax requires `edition = "2024"`. On earlier editions, use nested `if let` expressions or a tuple pattern.
 
 When checking multiple conditions in sequence, you can chain `if let` expressions together.
 
@@ -764,6 +766,9 @@ console.log(renderState(state)); // Loading... 50%
 state = complete(state, { id: 1, name: "Alice", email: "alice@example.com" });
 console.log(renderState(state)); // Done! User: Alice (...)
 ```
+
+
+![Pending can start loading, loading can update progress or complete, and any state can fail. Invalid transitions for checked methods return Err at runtime.](/diagrams/request-state-en.svg)
 
 ### Rust Implementation
 
@@ -912,11 +917,9 @@ Rust's `enum` and `match` build on TypeScript's discriminated union and `switch`
 
 4. **if let is shorthand for match**; when you only care about one case, `if let` keeps the code concise.
 
-5. **State machines are the ideal use case for enum and match**; safety of state transitions can be guaranteed at compile time.
+5. **State machines are a useful application of enums and match.** Exhaustiveness is checked statically; this example validates transition rules at runtime and returns `Err` on invalid transitions.
 
 If you've used discriminated union patterns in TypeScript, Rust's enum and match will feel like the language is properly supporting that pattern natively. Once you get used to it, going back to TypeScript will make the absence of exhaustive checking feel unsettling.
-
----
 
 ---
 
@@ -930,3 +933,19 @@ If you've used discriminated union patterns in TypeScript, Rust's enum and match
 
 The previous chapter covered basic syntax and type mappings.
 The next chapter explores Rust's collections (`Vec`, `HashMap`) in comparison to TypeScript arrays and Maps.
+
+
+## Practice
+
+Add a `Cancelled` state to the request enum. Observe which matches require a new arm and decide which transitions should return an error.
+
+<details>
+<summary>Check your approach</summary>
+
+Exhaustiveness checks variants; transition validity is a separate rule.
+
+</details>
+
+## Next chapter
+
+Continue with [Ch.7: Collections](/ch7-collections/).

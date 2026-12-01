@@ -570,23 +570,17 @@ Or, the more idiomatic Rust pattern is to provide a constructor function (`pub f
 
 ---
 
+## Practice
+
+Create a library crate with a `math` module containing one public function. Import it from a binary and run `cargo test`.
+
+<details>
+<summary>Check your approach</summary>
+
+Declare the module with `mod` and expose only the intended public item using `pub`.
+
+</details>
+
 ## Preview of the Next Chapter
 
-The next chapter covers **Enums and Pattern Matching**; Rust's version of TypeScript's `union type`.
-
-```typescript
-// TypeScript
-type Shape =
-  | { kind: 'circle'; radius: number }
-  | { kind: 'rectangle'; width: number; height: number };
-```
-
-```rust
-// Rust: this can be expressed far more elegantly
-enum Shape {
-    Circle { radius: f64 },
-    Rectangle { width: f64, height: f64 },
-}
-```
-
-Rust's `enum` supports TypeScript's discriminated union pattern at the language level. Combined with the `match` expression; which forces the compiler to verify all cases are handled; it becomes an extremely powerful pattern.
+Continue with [Ch.6: Enums and pattern matching](/ch6-enums/).

@@ -124,7 +124,7 @@ fn main() {
 
 ## Rc&lt;T&gt;: 단일 스레드에서 소유권 공유
 
-`Rc`는 Reference Counting의 약자입니다. Python이나 Swift가 메모리를 관리하는 방식과 같습니다, 참조 횟수를 세고, 0이 되면 메모리를 해제합니다.
+`Rc`는 참조 카운팅(Reference Counting)을 사용합니다. 강한 참조 수가 0이 되면 저장된 값이 드롭됩니다. 순환 참조는 별도로 고려해야 합니다.
 
 :::note
 `Rc<T>`는 **단일 스레드 전용**입니다. 멀티스레드에서는 `Arc<T>`를 사용하세요.
@@ -158,11 +158,14 @@ fn main() {
 
 ---
 
+
+![Rc::clone은 같은 할당을 가리키는 소유자를 추가합니다. 마지막 강한 소유자가 사라지면 값이 드롭됩니다.](/diagrams/reference-count-ko.svg)
+
 ## RefCell&lt;T&gt;: 런타임 borrow 검사
 
 Rust의 borrow checker는 컴파일 타임에 동작합니다. 하지만 때로는 **런타임에야 알 수 있는 경우**가 있습니다.
 
-`RefCell<T>`은 borrow 규칙을 **런타임으로 미룹니다**. 규칙을 위반하면 컴파일 에러 대신 런타임 패닉이 발생합니다.
+`RefCell<T>`은 borrow 규칙을 **런타임으로 미룹니다**. 규칙을 위반하면 컴파일 오류 대신 런타임 패닉이 발생합니다.
 
 ```rust
 use std::cell::RefCell;
@@ -343,3 +346,34 @@ fn main() {
 - **`Rc<RefCell<T>>`**: 단일 스레드 공유 + 변경
 - **`Arc<T>`**: 멀티스레드 읽기 공유
 - **`Arc<Mutex<T>>`**: 멀티스레드 공유 + 변경
+
+
+## 직접 확인하는 예제
+
+```rust runnable
+use std::rc::Rc;
+
+fn main() {
+    let first = Rc::new(String::from("shared"));
+    let second = Rc::clone(&first);
+    println!("owners = {}", Rc::strong_count(&first));
+    drop(second);
+    println!("owners = {}", Rc::strong_count(&first));
+}
+```
+
+
+## 연습
+
+`Rc::clone`을 한 번 더 호출하고 추가 소유자 두 개를 드롭했을 때 각각 강한 참조 수를 예상하세요.
+
+<details>
+<summary>풀이 방향 확인</summary>
+
+`Rc`를 복제하면 내부 문자열을 복사하지 않고 소유자만 추가됩니다.
+
+</details>
+
+## 다음 챕터
+
+다음 챕터: [Ch.11: 동시성](/ko/ch13-concurrency/)에서 이어서 학습하세요.

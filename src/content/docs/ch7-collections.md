@@ -507,6 +507,28 @@ Three things to remember when using Rust collections:
 
 ---
 
+## Verified example
+
+```rust runnable
+fn main() {
+    let names = vec!["Alice", "Bob"];
+    println!("{:?}", names.get(0));
+    println!("{:?}", names.get(9));
+}
+```
+
+
+## Practice
+
+Given a vector of three names, use `get` to read an out-of-range index without panicking, and explain the result.
+
+<details>
+<summary>Check your approach</summary>
+
+`get` returns `None` when the index is out of bounds.
+
+</details>
+
 ## Chapter Navigation
 
-Now that you've seen enum and match from the previous chapter, you've seen how those concepts are used with collections. The next chapter expands into the trait system.
+Continue with [Ch.8: Iterators and closures](/ch8-iterators/).

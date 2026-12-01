@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 286" role="img" aria-labelledby="title desc">
+<title id="title">request-state</title><desc id="desc">Pending can start loading, loading may update or complete, and any state may fail. Checked methods reject invalid transitions.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#64748b"/></marker><marker id="red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#9b342b"/></marker></defs>
+<rect width="360" height="286" rx="14" fill="#fbfcfe"/>
+<rect x="115" y="14" width="130" height="39" rx="8" fill="#e9f2fc" stroke="#285d9a" stroke-width="1.5"/>
+<text x="180" y="39" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">Pending</text>
+<path d="M180 53 L180 88" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<text x="248" y="73" font-family="system-ui, sans-serif" font-size="15" font-weight="450" fill="#526176" text-anchor="middle">start_loading</text>
+<rect x="115" y="92" width="130" height="41" rx="8" fill="#e9f2fc" stroke="#285d9a" stroke-width="1.5"/>
+<text x="180" y="118" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">Loading</text>
+<path d="M180 133 L180 155" fill="none" stroke="#64748b" stroke-width="1.5" />
+<path d="M85 155 L275 155" fill="none" stroke="#64748b" stroke-width="1.5" />
+<path d="M85 155 L85 186" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<path d="M275 155 L275 186" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<text x="85" y="175" font-family="system-ui, sans-serif" font-size="15" font-weight="450" fill="#526176" text-anchor="middle">complete</text>
+<text x="275" y="175" font-family="system-ui, sans-serif" font-size="15" font-weight="450" fill="#526176" text-anchor="middle">fail</text>
+<rect x="15" y="190" width="140" height="40" rx="8" fill="#e8f4eb" stroke="#20644c" stroke-width="1.5"/>
+<text x="85" y="215" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">Success</text>
+<rect x="205" y="190" width="140" height="40" rx="8" fill="#fcebe7" stroke="#9b342b" stroke-width="1.5"/>
+<text x="275" y="215" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">Error</text>
+<text x="180" y="258" font-family="system-ui, sans-serif" font-size="15" font-weight="650" fill="#9b342b" text-anchor="middle">fail: any state</text>
+<path d="M115 102 C63 78 63 140 115 122" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="11" y="112" font-family="system-ui,sans-serif" font-size="12" fill="#526176">update</text>
+</svg>

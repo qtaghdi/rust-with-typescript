@@ -7,7 +7,7 @@ Enough theory; let's write some actual code. We'll implement the same things in 
 
 ---
 
-## 4-1. UI Components: React vs Leptos
+## 12-1. UI Components: React vs Leptos
 
 We'll build a simple user list/add UI in both languages.
 
@@ -189,7 +189,7 @@ fn UserList() -> impl IntoView {
 
 ---
 
-## 4-2. JSON Parsing: Zod vs Serde
+## 12-2. JSON Parsing: Zod vs Serde
 
 ### TypeScript: Type-Safe Parsing with Zod
 
@@ -342,11 +342,11 @@ struct Config {
 
 ---
 
-## 4-3. Error Handling Patterns
+## 12-3. Error Handling Patterns
 
 A common real-world scenario: read a file → parse JSON → save to DB.
 
-### TypeScript: Nested try/catch Hell
+### TypeScript: limitations of nested exception handling
 
 ```typescript
 import fs from "fs/promises";
@@ -530,7 +530,35 @@ async fn process_user_file(file_path: &str) -> Result<ProcessResult> {
 
 ---
 
+## Verified example
+
+```rust runnable
+fn parse_port(input: &str) -> Result<u16, String> {
+    input.parse::<u16>().map_err(|_| format!("Invalid port: {input}"))
+}
+
+fn main() {
+    for input in ["8080", "invalid"] {
+        match parse_port(input) {
+            Ok(port) => println!("Port: {port}"),
+            Err(error) => println!("{error}"),
+        }
+    }
+}
+```
+
+
+## Practice
+
+Validate a port string as a `u16`. Compare the behavior for `8080`, `65536`, and `abc`.
+
+<details>
+<summary>Check your approach</summary>
+
+Parsing may fail for malformed or out-of-range values; return a Result.
+
+</details>
+
 ## Chapter Connection
 
-The syntax and Ownership concepts from earlier chapters come together as real code here.
-The next chapter provides a learning roadmap to tie together the overall journey.
+Continue with [Ch.13: Testing](/ch11-testing/).

@@ -1,6 +1,6 @@
 ---
 title: "Ch.13: 테스트"
-description: "Jest/Vitest에서 Rust 내장 테스트로, #[test]와 cargo test 완전 가이드"
+description: "Jest/Vitest에서 Rust 내장 테스트로, #[test]와 cargo test 실용 가이드"
 ---
 
 TypeScript 개발자는 Jest나 Vitest 같은 외부 라이브러리로 테스트를 씁니다. Rust는 테스트 프레임워크가 언어에 내장되어 있습니다. 별도 설치 없이 바로 시작할 수 있습니다.
@@ -124,8 +124,8 @@ cargo test -- --test-threads=1
 # 특정 테스트 모듈만 실행
 cargo test tests::
 
-# 실패한 테스트만 다시 실행
-cargo test -- --failed
+# 실패한 테스트 이름을 지정하여 다시 실행
+cargo test test_add
 ```
 
 Jest와 비교하면:
@@ -289,7 +289,7 @@ Rust에만 있는 독특한 기능입니다. 문서 주석(`///`) 안의 코드 
 ///
 /// # 패닉
 ///
-/// 이 함수는 패닉을 발생시키지 않습니다.
+/// 디버그 빌드에서 정수 덧셈이 오버플로되면 패닉이 발생할 수 있습니다.
 pub fn add(a: i32, b: i32) -> i32 {
     a + b
 }
@@ -322,7 +322,7 @@ test src/lib.rs - add (line 5) ... ok
 test src/lib.rs - safe_divide (line 19) ... ok
 ```
 
-문서와 테스트가 항상 동기화됩니다. 코드가 바뀌면 문서 예제도 테스트에서 실패하므로, 오래된 문서 예제를 방치하는 문제가 자연스럽게 해결됩니다.
+문서 테스트는 예제와 구현 사이의 불일치를 발견하는 데 도움이 됩니다. 테스트하지 않은 설명이나 예제까지 자동으로 검증하는 것은 아닙니다.
 
 ## 실전 예제: 계산기 테스트
 
@@ -476,7 +476,7 @@ mod tests {
 - `assert_eq!`, `assert_ne!`, `assert!` 매크로로 어설션을 작성합니다.
 - `#[should_panic]`으로 패닉 발생을 테스트하고, `Result`를 반환해서 `?` 연산자를 활용할 수 있습니다.
 - `tests/` 디렉토리의 파일은 자동으로 통합 테스트로 인식됩니다. 공개 API만 접근 가능합니다.
-- `///` 문서 주석 안의 코드 예제는 `cargo test`로 자동 실행됩니다. 문서와 테스트가 항상 동기화됩니다.
+- `///` 문서 주석 안의 코드 예제는 `cargo test`로 자동 실행됩니다. 문서 예제와 구현 사이의 불일치를 발견하는 데 도움이 됩니다.
 - `cargo test -- --nocapture`로 `println!` 출력을 확인할 수 있습니다.
 
 ## 자주 하는 실수
@@ -524,6 +524,32 @@ use my_crate::public_api; // 정상 동작
 
 통합 테스트(`tests/` 디렉토리)는 라이브러리를 외부에서 사용하는 것과 동일합니다. 내부 구현 함수를 테스트하려면 같은 파일의 `#[cfg(test)]` 블록 안에서 단위 테스트로 작성해야 합니다.
 
+## 직접 확인하는 예제
+
+```rust runnable
+fn double(value: i32) -> i32 {
+    value * 2
+}
+
+fn main() {
+    assert_eq!(double(3), 6);
+    assert_eq!(double(0), 0);
+    println!("Both assertions passed.");
+}
+```
+
+
+## 연습
+
+두 어설션을 각각 `#[test]` 함수로 옮기고 `cargo test`를 실행하세요. 예상값 하나를 일부러 바꿔 실패 결과도 확인하세요.
+
+<details>
+<summary>풀이 방향 확인</summary>
+
+수정한 다음 실패했던 테스트의 이름을 지정해 다시 실행하세요.
+
+</details>
+
 ## 다음 챕터 미리보기
 
-다음 챕터에서는 6개월 학습 로드맵과 추천 리소스를 다룹니다. 지금까지 배운 Rust의 핵심 개념들을 어떤 순서로, 어떤 자료로 심화 학습할지 안내합니다.
+다음 챕터: [Ch.14: 학습 로드맵](/ko/ch5-roadmap/)에서 이어서 학습하세요.

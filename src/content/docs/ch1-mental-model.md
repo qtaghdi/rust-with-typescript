@@ -1,11 +1,11 @@
 ---
-title: "Ch.2: Mental Models"
-description: "GC vs Ownership, compile-time safety vs runtime checks, the mental model shift every TypeScript developer needs before learning Rust syntax"
+title: "Ch.2: How Rust Works"
+description: "GC vs Ownership, compile-time safety vs runtime checks, the programming model shift every TypeScript developer needs before learning Rust syntax"
 ---
 
 When learning Rust, the first thing you need to change isn't the syntax. It's **how you think**.
 
-TypeScript and Rust are both strongly typed languages, but the way they achieve safety; and the philosophy behind it; are fundamentally different. Understanding this difference makes Rust's "strange" constraints feel logical rather than arbitrary.
+TypeScript and Rust are both strongly typed languages, but their approaches to safety are fundamentally different. Understanding this difference makes Rust's "strange" constraints feel logical rather than arbitrary.
 
 ---
 
@@ -22,7 +22,7 @@ function greet(name: string): string {
 }
 
 // What if it's called like this at runtime? → it just runs
-greet(42 as any); // prints "Hello, 42!"
+console.log(greet(42 as any)); // Hello, 42!
 ```
 
 TypeScript lets you bypass the type system with `as any` or type assertions. External data (API responses, localStorage, etc.) can't have its real type verified until runtime.
@@ -38,23 +38,26 @@ fn greet(name: &str) -> String {
 }
 
 greet(42); // compile error: expected `&str`, found integer
-           // there is no "workaround" (except unsafe blocks)
+           // unsafe blocks still enforce ordinary type checking
 ```
 
 | Aspect | TypeScript | Rust |
 |--------|-----------|------|
-| Type checking | Compile time (partial) | Compile time (comprehensive) |
-| Runtime type info | Erased (type erasure) | None (zero-cost) |
-| Can bypass? | Yes, via `any` or type assertions | `unsafe` block (intentionally difficult) |
-| Runtime errors possible | Yes | Extremely limited |
+| Type checking | Static type checks | Static type and ownership checks |
+| Type representation | Most annotations are erased | Concrete representations and tags may remain |
+| Check boundaries | `any` and assertions can weaken checks | `unsafe` retains ordinary type checking |
+| Runtime errors | Exceptions and logic errors | Panics and logic errors |
 
 ---
+
+
+![TypeScript and Rust both use static checks; external input still needs runtime parsing.](/diagrams/type-boundaries-en.svg)
 
 ## Axis 2: GC vs. Ownership
 
 ### TypeScript/JavaScript's approach: the Garbage Collector handles it
 
-In JavaScript, you don't think about memory. Allocate a variable, and when you're done with it, the GC eventually cleans it up.
+JavaScript manages memory automatically, although developers still need to consider allocation and retained references. Allocate a variable, and when you're done with it, the GC eventually cleans it up.
 
 ```typescript
 // TypeScript: memory? don't worry about it
@@ -79,7 +82,7 @@ Rust has no GC. Instead, the **[Ownership](/glossary/#memory--ownership)** syste
 ```rust
 // Rust: the compiler automatically inserts memory deallocation code
 fn create_users(count: usize) -> Vec<User> {
-    let mut users = Vec::new(); // allocate memory on the heap
+    let mut users = Vec::new(); // empty vector; no element allocation yet
     for i in 0..count {
         users.push(User { id: i, name: format!("User {}", i) });
     }
@@ -91,7 +94,7 @@ Without tracing GC pauses, latency can be easier to reason about. Values are nor
 
 | Aspect | TypeScript (GC) | Rust (Ownership) |
 |--------|----------------|-----------------|
-| When memory is freed | Whenever GC decides | Immediately at scope end |
+| When memory is freed | Determined by GC | Usually when the owner leaves scope |
 | Developer burden | None | Moderate (working with the Borrow Checker) |
 | Runtime overhead | GC cost | Allocations, drops, and other runtime work |
 | Memory leaks | Possible (if references are held) | Possible (e.g. reference cycles) |
@@ -99,7 +102,7 @@ Without tracing GC pauses, latency can be easier to reason about. Values are nor
 
 ---
 
-## Axis 3: Dynamic Feel vs. Zero-cost Abstractions
+## Axis 3: Type erasure and generic implementation
 
 ### TypeScript's approach: convenience and flexibility
 
@@ -122,12 +125,12 @@ function createResponse<T>(data: T, status: Status = "active"): ApiResponse<T> {
 
 But these abstractions run at runtime too. Generic functions execute without type information at runtime, and some abstractions carry a performance cost.
 
-### Rust's approach: abstractions with no runtime cost
+### Rust's approach: minimizing abstraction overhead
 
-Rust's "zero-cost abstractions" mean that writing high-level code produces the same compiled output as manually optimized low-level code.
+Zero-cost abstractions aim to avoid unnecessary runtime overhead compared with a direct implementation. They do not guarantee identical machine code or performance.
 
 ```rust
-// Rust: high-level code with no runtime cost
+// Rust: generic code can be specialized for concrete types
 #[derive(Debug, Serialize)]
 struct ApiResponse<T> {
     data: T,
@@ -146,23 +149,13 @@ fn create_response<T>(data: T, status: Status) -> ApiResponse<T> {
 }
 ```
 
-Rust's iterator chains produce the same assembly as C-style for loops. You can use abstractions freely without worrying about performance.
+Iterator chains can optimize similarly to handwritten loops. Measure representative workloads rather than assuming identical assembly or performance.
 
 ---
 
 ## Summary: The Core Philosophy of Each Language
 
-```
-TypeScript:
-"We need to be able to build things quickly.
- Put up a safety net with types,
- and catch problems at runtime if needed."
-
-Rust:
-"If the build passes, it should work correctly.
- Runtime errors are unacceptable.
- Sacrificing performance is also unacceptable."
-```
+TypeScript adds static types to JavaScript's execution model. Rust combines static typing with ownership and lifetime rules to check resource management and memory safety.
 
 Neither philosophy is wrong. TypeScript excels at development speed and has a massive ecosystem; Rust excels at safety and performance. Choose based on what you need.
 
@@ -188,8 +181,13 @@ Starting in the next chapter, we'll compare specific syntax side by side. Once y
 
 ```rust runnable
 fn main() {
-    let name = "Rust";
-    println!("Hello, {}!", name);
+    let input = ["42", "hello"];
+    for text in input {
+        match text.parse::<u32>() {
+            Ok(value) => println!("{value}"),
+            Err(_) => println!("Invalid number: {text}"),
+        }
+    }
 }
 ```
 
@@ -199,12 +197,17 @@ fn main() {
 - Assuming that any language without a GC must be difficult.
 - Misreading Rust code under the assumption that "abstraction = slow."
 
-## Exercises
+## Practice
 
-1. Think of a performance bottleneck you've encountered in a React app.
-2. Classify whether that bottleneck was rooted in runtime execution, memory, or concurrency.
+Predict the output of the parsing example before opening it. Explain why invalid input is still a runtime concern.
+
+<details>
+<summary>Check your approach</summary>
+
+`parse` returns `Result`; the compiler checks how you handle the possible error, not that the input is valid.
+
+</details>
 
 ## Chapter Connections
 
-The previous chapter covered the reasons to learn Rust.
-The next chapter compares TypeScript and Rust syntax side by side.
+Continue with [Ch.3: Syntax basics](/ch2-syntax/).
