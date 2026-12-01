@@ -1,0 +1,31 @@
+---
+import groups from '../data/cheat-sheet.json';
+const { section, locale = 'en' } = Astro.props as { section: string; locale?: 'en' | 'ko' };
+const ko = locale === 'ko';
+const group = groups.find((item) => item[0] === section);
+const rows = (group?.[4] ?? []) as string[][];
+---
+<div class="comparison">
+  {rows.map(([en, kr, ts, rust, note, noteKo]) => (
+    <section class="entry">
+      <h3>{ko ? kr : en}</h3>
+      <div class="pair">
+        <div><span>TypeScript</span><pre data-juliya-ignore><code>{ts}</code></pre></div>
+        <div><span>Rust</span><pre data-juliya-ignore><code>{rust}</code></pre></div>
+      </div>
+      <p>{ko ? noteKo : note}</p>
+    </section>
+  ))}
+</div>
+<style>
+  .comparison { margin-block: 1rem 2rem; }
+  .entry { padding-block: 1rem; border-bottom: 1px solid var(--sl-color-gray-5); }
+  .entry h3 { font-size: 1rem; margin: 0 0 .65rem; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .pair > div { min-width: 0; }
+  .pair span { display: block; font-size: .75rem; font-weight: 600; color: var(--sl-color-gray-2); margin-bottom: .25rem; }
+  .pair pre { margin: 0; padding: .65rem; border: 1px solid var(--sl-color-gray-5); border-radius: .4rem; background: var(--sl-color-gray-6); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pair code { font-size: .82rem; background: none; padding: 0; }
+  .entry p { margin: .6rem 0 0; font-size: .9rem; color: var(--sl-color-gray-2); }
+  @media (max-width: 40rem) { .pair { grid-template-columns: 1fr; } }
+</style>

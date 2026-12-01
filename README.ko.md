@@ -53,7 +53,7 @@ new owner = Alice
 | 타입 시스템 | [6. 열거형과 패턴 매칭](https://rust-with-typescript.qtaghdi.workers.dev/ko/ch6-enums/) · [7. 컬렉션](https://rust-with-typescript.qtaghdi.workers.dev/ko/ch7-collections/) · [8. 이터레이터와 클로저](https://rust-with-typescript.qtaghdi.workers.dev/ko/ch8-iterators/) · [9. 트레이트](https://rust-with-typescript.qtaghdi.workers.dev/ko/ch9-traits/) |
 | 실전 응용 | [10. 스마트 포인터](https://rust-with-typescript.qtaghdi.workers.dev/ko/ch12-smart-pointers/) · [11. 동시성](https://rust-with-typescript.qtaghdi.workers.dev/ko/ch13-concurrency/) · [12. 실전 예제](https://rust-with-typescript.qtaghdi.workers.dev/ko/ch4-practical/) · [13. 테스트](https://rust-with-typescript.qtaghdi.workers.dev/ko/ch11-testing/) · [14. 학습 로드맵](https://rust-with-typescript.qtaghdi.workers.dev/ko/ch5-roadmap/) |
 
-[용어 사전](https://rust-with-typescript.qtaghdi.workers.dev/ko/glossary/)도 참고할 수 있습니다.
+[Rust 치트시트](https://rust-with-typescript.qtaghdi.workers.dev/ko/cheat-sheet/)와 [용어 사전](https://rust-with-typescript.qtaghdi.workers.dev/ko/glossary/)에서 빠르게 찾아보고 인쇄용 PDF를 내려받을 수 있습니다.
 
 ## 기여 및 라이선스
 
