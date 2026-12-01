@@ -202,13 +202,21 @@ const syncToc = () => {
     }
     for (const root of roots) {
       let currentLabel = "";
+      let changedLink: HTMLAnchorElement | undefined;
       for (const link of root.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
         let id: string;
         try { id = decodeURIComponent(link.hash.slice(1)); } catch { continue; }
         if (id === active) {
-          if (link.getAttribute("aria-current") !== "true") link.setAttribute("aria-current", "true");
+          if (link.getAttribute("aria-current") !== "true") { link.setAttribute("aria-current", "true"); changedLink = link; }
           currentLabel = link.textContent?.trim() ?? "";
         } else if (link.hasAttribute("aria-current")) link.removeAttribute("aria-current");
+      }
+      const rail = root.closest<HTMLElement>(".right-sidebar");
+      if (changedLink && rail && rail.scrollHeight > rail.clientHeight) {
+        const item = changedLink.getBoundingClientRect();
+        const bounds = rail.getBoundingClientRect();
+        if (item.top < bounds.top + 12) rail.scrollTop += item.top - bounds.top - 12;
+        else if (item.bottom > bounds.bottom - 12) rail.scrollTop += item.bottom - bounds.bottom + 12;
       }
       const label = root.closest("mobile-starlight-toc")?.querySelector(".display-current");
       if (label && currentLabel && label.textContent?.trim() !== currentLabel) label.textContent = currentLabel;
@@ -235,6 +243,7 @@ const mountMobileMenu = () => {
   const host = document.querySelector<HTMLElement>("starlight-menu-button");
   const button = host?.querySelector<HTMLButtonElement>("button");
   const main = document.querySelector<HTMLElement>(".main-frame");
+  const pane = document.querySelector<HTMLElement>(".sidebar-pane");
   if (!host || !button || !main) return () => undefined;
   const controller = new AbortController();
   const narrow = matchMedia("(max-width: 49.999rem)");
@@ -242,6 +251,7 @@ const mountMobileMenu = () => {
     const expanded = host.getAttribute("aria-expanded") === "true";
     button.setAttribute("aria-expanded", String(expanded && narrow.matches));
     main.inert = expanded && narrow.matches;
+    if (pane) pane.inert = narrow.matches && !expanded;
     if (expanded && !narrow.matches) {
       host.setAttribute("aria-expanded", "false");
       document.body.removeAttribute("data-mobile-menu-expanded");
@@ -251,7 +261,7 @@ const mountMobileMenu = () => {
   observer.observe(host, { attributes: true, attributeFilter: ["aria-expanded"] });
   narrow.addEventListener("change", sync, { signal: controller.signal });
   sync();
-  return () => { observer.disconnect(); controller.abort(); main.inert = false; };
+  return () => { observer.disconnect(); controller.abort(); main.inert = false; if (pane) pane.inert = false; };
 };
 
 export const mountNavigationMotion = () => {
