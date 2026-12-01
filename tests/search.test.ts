@@ -17,6 +17,11 @@ describe("document search", () => {
   test("does not invent matches across separate paragraphs", () => {
     expect(searchArticles(docs, "읽습니다. 소유권은")).toHaveLength(0);
   });
+  test("a matching heading outranks an incidental roadmap mention", () => {
+    const roadmap = { ...docs[1], id: "roadmap", title: "A roadmap", keywords: [], sections: [{ title: "Learning steps", text: "Result returns a value.", blocks: ["Result returns a value."] }] };
+    const syntax = { ...docs[1], keywords: [], sections: [{ title: "Result returns a value", text: "Result returns a value.", blocks: ["Result returns a value."] }] };
+    expect(searchArticles([roadmap, syntax], "returns a value")[0]?.article.id).toBe("ch2-syntax");
+  });
   test("related queries exclude the active query", () => {
     expect(relatedQueries(docs, "Option")).toContain("Result");
     expect(relatedQueries(docs, "Option")).not.toContain("Option");

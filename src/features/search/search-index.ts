@@ -61,7 +61,9 @@ export const articleKeywords: Record<string, [string[], string[]]> = {
       "Option",
       "Result",
       "syntax",
-      "types"
+      "types",
+      "Option<T>",
+      "Result<T, E>"
     ],
     [
       "변수",
@@ -70,7 +72,9 @@ export const articleKeywords: Record<string, [string[], string[]]> = {
       "Option",
       "Result",
       "가변성",
-      "타입"
+      "타입",
+      "Option<T>",
+      "Result<T, E>"
     ]
   ],
   "ch3-ownership": [
@@ -113,7 +117,8 @@ export const articleKeywords: Record<string, [string[], string[]]> = {
       "match",
       "pattern matching",
       "union",
-      "Option"
+      "Option",
+      "Option<T>"
     ],
     [
       "열거형",
@@ -121,7 +126,8 @@ export const articleKeywords: Record<string, [string[], string[]]> = {
       "enum",
       "match",
       "Union",
-      "Option"
+      "Option",
+      "Option<T>"
     ]
   ],
   "ch7-collections": [
@@ -259,13 +265,17 @@ export const articleKeywords: Record<string, [string[], string[]]> = {
       "cheat sheet",
       "reference",
       "syntax",
-      "PDF"
+      "PDF",
+      "Option<T>",
+      "Result<T, E>"
     ],
     [
       "치트시트",
       "문법 비교",
       "PDF",
-      "레퍼런스"
+      "레퍼런스",
+      "Option<T>",
+      "Result<T, E>"
     ]
   ],
   "glossary": [
@@ -369,7 +379,9 @@ export const searchArticles = (articles: SearchArticle[], value: string) => {
     if (!titleMatches && !matchedKeywords.length && !descriptionMatches && !categoryMatches && !section) return [];
     const score = (titleMatches ? 90 : 0) + (matchedKeywords.length ? 28 : 0) +
       (matchedKeywords.some(keyword => projection(keyword, query.initial) === query.term) ? 35 : 0) +
-      (descriptionMatches ? 16 : 0) + (categoryMatches ? 5 : 0) + (section ? 2 : 0);
+      (descriptionMatches ? 16 : 0) + (categoryMatches ? 5 : 0) +
+      (sections.some(item => item.headingMatches) ? 24 : 0) + (section ? 2 : 0) +
+      Math.min(8, sections.filter(item => item.matchedBlock).length);
     const bodyMatches = Boolean(section?.matchedBlock !== undefined || section?.headingMatches);
     const snippet = section?.matchedBlock ?? (section?.headingMatches ? section.entry.title : article.description);
     const target = !titleMatches && section ? section.entry.anchor : undefined;
