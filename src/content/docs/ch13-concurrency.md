@@ -338,3 +338,36 @@ let result = tokio::task::spawn_blocking(|| heavy_cpu_work()).await.unwrap();
 | Async I/O | `tokio` |
 
 **The key takeaway**: Thanks to the `Send` and `Sync` traits, Rust catches data races **at compile time**. The subtle bugs you encountered writing multithreaded TypeScript simply won't compile in Rust.
+
+
+## Verified example
+
+```rust runnable
+use std::thread;
+
+fn main() {
+    let left = thread::spawn(|| (1..=3).sum::<i32>());
+    let right = thread::spawn(|| (4..=6).sum::<i32>());
+    let total = left.join().unwrap() + right.join().unwrap();
+    println!("total = {total}");
+}
+```
+
+
+## Practice
+
+Split the range 1 through 6 into two independent tasks and combine their sums. Explain why joining fixes the output order but not execution order.
+
+<details>
+<summary>Check your approach</summary>
+
+Join waits for completion; scheduling order remains nondeterministic.
+
+</details>
+
+
+![Concurrent tasks can alternate on a single thread, while parallel tasks can run at the same time on separate threads. This is an illustrative schedule, not a timing measurement.](/diagrams/concurrency-parallelism-en.svg)
+
+## Next chapter
+
+Continue with [Ch.12: Practical examples](/ch4-practical/).

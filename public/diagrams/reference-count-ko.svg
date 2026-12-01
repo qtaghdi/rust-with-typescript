@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 258" role="img" aria-labelledby="title desc">
+<title id="title">reference-count</title><desc id="desc">Rc::clone은 같은 할당을 가리키는 소유자를 추가합니다. 마지막 강한 소유자가 사라지면 값이 드롭됩니다.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#64748b"/></marker><marker id="red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#9b342b"/></marker></defs>
+<rect width="360" height="258" rx="14" fill="#fbfcfe"/>
+<rect x="21" y="22" width="108" height="40" rx="8" fill="#e9f2fc" stroke="#285d9a" stroke-width="1.5"/>
+<text x="75" y="47" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">first</text>
+<rect x="21" y="92" width="108" height="40" rx="8" fill="#e9f2fc" stroke="#285d9a" stroke-width="1.5"/>
+<text x="75" y="117" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">second</text>
+<rect x="215" y="49" width="124" height="70" rx="8" fill="#e8f4eb" stroke="#20644c" stroke-width="1.5"/>
+<text x="277" y="76" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">&quot;shared&quot;</text>
+<text x="277" y="99" font-family="system-ui, sans-serif" font-size="15" font-weight="450" fill="#526176" text-anchor="middle">강한 참조 = 2</text>
+<path d="M129 42 L215 68" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<path d="M129 112 L215 99" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+<path d="M15 151 L345 151" fill="none" stroke="#c9d4e0" stroke-width="1.5" />
+<text x="180" y="177" font-family="system-ui, sans-serif" font-size="15" font-weight="450" fill="#526176" text-anchor="middle">drop(second)</text>
+<rect x="21" y="197" width="108" height="40" rx="8" fill="#e9f2fc" stroke="#285d9a" stroke-width="1.5"/>
+<text x="75" y="222" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">first</text>
+<rect x="215" y="191" width="124" height="59" rx="8" fill="#e8f4eb" stroke="#20644c" stroke-width="1.5"/>
+<text x="277" y="215" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="650" fill="#1e293b" text-anchor="middle">&quot;shared&quot;</text>
+<text x="277" y="237" font-family="system-ui, sans-serif" font-size="15" font-weight="450" fill="#526176" text-anchor="middle">강한 참조 = 1</text>
+<path d="M129 217 L215 217" fill="none" stroke="#64748b" stroke-width="1.8"  marker-end="url(#arrow)"/>
+</svg>

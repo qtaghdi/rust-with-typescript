@@ -3,7 +3,7 @@ title: "Ch.3: Syntax Basics"
 description: "Variables, functions, structs, traits, Option, Result, async/await, every core Rust concept mapped 1:1 to TypeScript equivalents with runnable examples"
 ---
 
-## 2-1. Variables and Types
+## 3-1. Variables and Types
 
 ### Basic Declarations
 
@@ -87,7 +87,7 @@ Shadowing is useful when "transforming a value that represents the same concept.
 
 ---
 
-## 2-2. Functions
+## 3-2. Functions
 
 ### Basic Function Syntax
 
@@ -142,7 +142,7 @@ log("Server started", None);
 
 ### Return Types: return vs. Last Expression
 
-In Rust, `return` is only used for early returns. The last expression in a function is automatically returned.
+Rust supports explicit `return` and implicit returns from the final expression of a function.
 
 ```rust
 fn classify(n: i32) -> &'static str {
@@ -181,7 +181,7 @@ let sum: i32 = numbers.iter().fold(0, |acc, n| acc + n);
 
 ---
 
-## 2-3. interface → struct / trait
+## 3-3. interface → struct / trait
 
 ### TypeScript interface vs. Rust struct
 
@@ -296,7 +296,7 @@ impl Serializable for User {
 
 ---
 
-## 2-4. null/undefined → Option\<T\>
+## 3-4. null/undefined → Option\<T\>
 
 ### TypeScript's null/undefined
 
@@ -375,7 +375,7 @@ fn get_city(user_id: u32) -> Option<String> {
 
 ---
 
-## 2-5. try/catch → Result\<T, E\>
+## 3-5. try/catch → Result\<T, E\>
 
 ### TypeScript's Exception Handling
 
@@ -491,7 +491,7 @@ async fn load_config() -> Result<Config, AppError> {
 
 ---
 
-## 2-6. async/await
+## 3-6. async/await
 
 ### TypeScript's Async
 
@@ -510,7 +510,7 @@ async function main() {
   console.log(user.name);
 }
 
-// Promise.all: parallel execution
+// Promise.all: concurrent execution
 const [user, posts] = await Promise.all([
   fetchUser(1),
   fetchPosts(1),
@@ -539,7 +539,7 @@ async fn main() {
     println!("{}", user.name);
 }
 
-// parallel execution: tokio::join!
+// concurrent execution: tokio::join!
 let (user, posts) = tokio::join!(
     fetch_user(1),
     fetch_posts(1),
@@ -555,7 +555,7 @@ let (user, posts) = tokio::join!(
 | Awaiting | `await` | `.await` |
 | Eager execution | Yes (starts on creation) | No (only runs when polled) |
 | Runtime | Node.js (built-in) | Tokio, async-std, etc. (your choice) |
-| Parallel execution | `Promise.all()` | `tokio::join!()` |
+| Concurrent waiting | `Promise.all()` | `tokio::join!()` |
 | Error handling | `try/catch` | `?` + `Result` |
 
 **An important difference**: JavaScript's `Promise` starts executing as soon as it's created. Rust's `Future` does nothing until it's polled with `.await` (lazy evaluation).
@@ -569,7 +569,7 @@ let user = fetch_user(1).await?; // this is what actually runs it
 
 ---
 
-## 2-7. Generics
+## 3-7. Generics
 
 ### TypeScript Generics
 
@@ -726,12 +726,17 @@ fn main() {
 - Adding a semicolon to the last line of a function, causing the return value to disappear.
 - Trying to use an `Option` value directly and hitting a compile error.
 
-## Exercises
+## Practice
 
-1. Convert a TypeScript `try/catch` block to use `Result`.
-2. Create a simple `struct` with an `impl` block and add a method to it.
+Write a function taking `Option<u32>` and returning the value doubled or zero. Test `Some(4)` and `None`.
+
+<details>
+<summary>Check your approach</summary>
+
+Use `map` with `unwrap_or(0)`, or an exhaustive `match`.
+
+</details>
 
 ## Chapter Connections
 
-The previous chapter covered the differences in mental models.
-The next chapter dives into Ownership and Borrowing in earnest.
+Continue with [Ch.4: Ownership and borrowing](/ch3-ownership/).

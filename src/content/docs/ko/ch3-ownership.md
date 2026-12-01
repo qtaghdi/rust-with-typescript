@@ -7,7 +7,7 @@ Rust를 처음 배울 때 가장 많이 막히는 부분이 바로 여기입니�
 
 ---
 
-## 3-1. 메모리 기초: 스택, 힙, 그리고 GC
+## 4-1. 메모리 기초: 스택, 힙, 그리고 GC
 
 Rust의 Ownership을 이해하려면 먼저 메모리가 어떻게 작동하는지 알아야 합니다. JavaScript 개발자 입장에서 직접 몰라도 되는 개념이었지만, 여기서 한 번 짚고 가겠습니다.
 
@@ -91,7 +91,7 @@ fn main() {
 
 ---
 
-## 3-2. Ownership의 3가지 규칙
+## 4-2. Ownership의 3가지 규칙
 
 Rust의 [Ownership](/ko/glossary/#메모리--소유권) 시스템은 딱 세 가지 규칙으로 이루어집니다.
 
@@ -174,7 +174,10 @@ print_user(user);            // 소유권 이전
 
 ---
 
-## 3-3. Borrowing과 References
+
+![빌리기 전후 name은 문자열의 소유자입니다. 이동 후에는 new_owner가 소유하고 name은 사용할 수 없습니다.](/diagrams/move-and-borrow-ko.svg)
+
+## 4-3. Borrowing과 References
 
 소유권을 넘기지 않고 값을 잠깐 "빌려주는" 개념이 **Borrowing**입니다. `&`(앰퍼샌드)를 붙여 참조(reference)를 만듭니다.
 
@@ -298,7 +301,7 @@ fn get_string() -> String {
 
 ---
 
-## 3-4. Lifetimes 맛보기
+## 4-4. Lifetimes 맛보기
 
 [Lifetime(수명)](/ko/glossary/#메모리--소유권)은 Rust에서 가장 어렵게 느껴지는 개념입니다. 깊이 들어가기 전에 핵심 아이디어만 잡겠습니다.
 
@@ -368,7 +371,7 @@ function longest(a: string, b: string): string {
 | 참조 유효기간 관리 | GC (자동) | Lifetime (컴파일 타임) |
 | 명시 필요 | 없음 | 대부분 불필요, 일부 필요 |
 | 무효 참조(dangling) | GC가 방지 | 컴파일러가 방지 |
-| 런타임 비용 | GC 비용 있음 | 없음 (zero-cost) |
+| 런타임 비용 | GC 비용 | 할당, 해제 및 실제 실행 비용 |
 
 ### Lifetime, 처음엔 어렵습니다
 
@@ -400,7 +403,7 @@ help: consider introducing a named lifetime parameter
 
 Rust의 Ownership 시스템은 처음에는 답답하게 느껴집니다. JS처럼 자유롭게 참조를 넘기고 수정하던 습관을 고쳐야 하니까요. 하지만 이 규칙들 덕분에 Rust는:
 
-- **메모리 안전성**을 런타임 비용 없이 보장
+- 소유권과 빌림을 정적으로 검사해 안전한 Rust의 메모리 안전성을 확보
 - **데이터 레이스**를 컴파일 타임에 방지
 - **Null 포인터 역참조**, **Use-after-free**, **Double-free** 같은 고전적 버그를 원천 차단
 
@@ -410,14 +413,14 @@ Borrow Checker와 싸우다 지칠 때, 이 규칙들이 "당신을 괴롭히려
 
 ## 프론트 관점 매핑
 
-- React에서 state를 직접 mutate 하면 버그가 난다 → Rust의 `&mut` 규칙이 그 버그를 컴파일 단계에서 막는다.
-- 컴포넌트가 같은 객체를 참조하면 예측 불가능하다 → Rust는 "동시에 하나의 가변 소유자"로 강제한다.
+- React의 직접 상태 변경 문제는 렌더링 모델과 관련 있습니다. Rust의 `&mut` 규칙은 별칭과 가변 접근을 제한하는 별개의 원리입니다.
+- 공유 객체를 여러 위치에서 변경하는 상황과 비교하면, Rust는 활성 가변 참조와 다른 참조가 동시에 존재하는 것을 제한합니다.
 - 상태를 전달할 때 복사/참조를 의식해야 한다 → Rust의 move/borrow가 그대로 대응된다.
 
 ## 요약
 
 - Ownership은 "누가 이 값을 책임지는가"를 명확히 한다.
-- 소유자는 동시에 하나만 존재한다.
+- 일반적인 값은 하나의 소유자가 관리하며, `Rc`나 `Arc`로 공유 소유권을 표현할 수 있습니다.
 - 참조는 빌리기이며, 규칙을 어기면 컴파일이 실패한다.
 - `&mut`는 강력하지만 동시성 안전을 위해 제한된다.
 - 이 모델이 데이터 레이스와 use-after-free를 막는다.
@@ -425,10 +428,19 @@ Borrow Checker와 싸우다 지칠 때, 이 규칙들이 "당신을 괴롭히려
 ## 핵심 코드
 
 ```rust runnable
+fn length(text: &str) -> usize {
+    text.len()
+}
+
 fn main() {
-    let s = String::from("hello");
-    let len = s.len();
-    println!("len = {}", len);
+    let name = String::from("Alice");
+    println!("length = {}", length(&name));
+    // The original owner can still use the value.
+    println!("owner = {name}");
+
+    let new_owner = name;
+    println!("new owner = {new_owner}");
+    // println!("{name}"); // E0382: use after move
 }
 ```
 
@@ -440,10 +452,15 @@ fn main() {
 
 ## 연습
 
-1. `String`을 함수에 넘긴 뒤 다시 쓰는 코드를 작성해보고 컴파일 에러를 확인하자.
-2. 같은 코드를 `&str` 참조로 바꿔서 에러를 해결해보자.
+마지막 `name` 사용 주석을 해제해 오류를 확인하세요. 복제하지 않고 컴파일되도록 수정해 보세요.
+
+<details>
+<summary>풀이 방향 확인</summary>
+
+읽기만 필요하다면 `String`을 이동하지 않고 참조를 빌리세요.
+
+</details>
 
 ## 챕터 연결
 
-이전 챕터에서는 문법을 훑었다.
-다음 챕터에서는 enum/match 같은 제어 흐름 패턴을 더 깊게 본다.
+다음 챕터: [Ch.5: Cargo와 모듈](/ko/ch10-cargo/)에서 이어서 학습하세요.

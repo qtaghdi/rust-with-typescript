@@ -125,7 +125,7 @@ cargo test -- --test-threads=1
 cargo test tests::
 
 # re-run only failed tests
-cargo test -- --failed
+cargo test test_add
 ```
 
 Compared to Jest:
@@ -289,7 +289,7 @@ This is a unique Rust feature. Code examples inside doc comments (`///`) are aut
 ///
 /// # Panics
 ///
-/// This function does not panic.
+/// Integer addition can panic on overflow when checks are enabled.
 pub fn add(a: i32, b: i32) -> i32 {
     a + b
 }
@@ -524,6 +524,32 @@ use my_crate::public_api; // works fine
 
 Integration tests (in the `tests/` directory) are the same as using the library from the outside. To test internal implementation functions, write unit tests inside a `#[cfg(test)]` block in the same file.
 
+## Verified example
+
+```rust runnable
+fn double(value: i32) -> i32 {
+    value * 2
+}
+
+fn main() {
+    assert_eq!(double(3), 6);
+    assert_eq!(double(0), 0);
+    println!("Both assertions passed.");
+}
+```
+
+
+## Practice
+
+Turn the two assertions into `#[test]` functions, run `cargo test`, and deliberately change one expected value.
+
+<details>
+<summary>Check your approach</summary>
+
+Run a specific failing test by its name after fixing it.
+
+</details>
+
 ## What's Next
 
-The next chapter covers a 6-month learning roadmap and recommended resources. It guides you on how to deepen your knowledge of the core Rust concepts covered so far; in what order and with what materials.
+Continue with [Ch.14: Learning roadmap](/ch5-roadmap/).

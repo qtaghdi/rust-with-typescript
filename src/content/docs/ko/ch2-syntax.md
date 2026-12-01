@@ -3,7 +3,7 @@ title: "Ch.3: 문법 기초"
 description: "변수, 함수, 타입, async/await 등 핵심 문법 대조"
 ---
 
-## 2-1. 변수와 타입
+## 3-1. 변수와 타입
 
 ### 기본 선언
 
@@ -87,7 +87,7 @@ Shadowing은 "같은 개념의 값을 변환할 때" 유용합니다. `mut`과 �
 
 ---
 
-## 2-2. 함수
+## 3-2. 함수
 
 ### 기본 함수 문법
 
@@ -142,7 +142,7 @@ log("Server started", None);
 
 ### 반환 타입: return vs 마지막 표현식
 
-Rust에서 `return`은 조기 반환(early return)에만 씁니다. 함수 마지막 표현식은 자동으로 반환됩니다.
+Rust에서는 `return`으로 명시적으로 반환하거나 함수 본문의 마지막 표현식을 반환값으로 사용할 수 있습니다.
 
 ```rust
 fn classify(n: i32) -> &'static str {
@@ -181,7 +181,7 @@ let sum: i32 = numbers.iter().fold(0, |acc, n| acc + n);
 
 ---
 
-## 2-3. 인터페이스 → struct / trait
+## 3-3. 인터페이스 → struct / trait
 
 ### TypeScript interface vs Rust struct
 
@@ -296,7 +296,7 @@ impl Serializable for User {
 
 ---
 
-## 2-4. null/undefined → Option\<T\>
+## 3-4. null/undefined → Option\<T\>
 
 ### TypeScript의 null/undefined
 
@@ -375,7 +375,7 @@ fn get_city(user_id: u32) -> Option<String> {
 
 ---
 
-## 2-5. try/catch → Result\<T, E\>
+## 3-5. try/catch → Result\<T, E\>
 
 ### TypeScript의 예외 처리
 
@@ -491,7 +491,7 @@ async fn load_config() -> Result<Config, AppError> {
 
 ---
 
-## 2-6. async/await
+## 3-6. async/await
 
 ### TypeScript의 비동기
 
@@ -510,7 +510,7 @@ async function main() {
   console.log(user.name);
 }
 
-// Promise.all: 병렬 실행
+// Promise.all: 동시 대기
 const [user, posts] = await Promise.all([
   fetchUser(1),
   fetchPosts(1),
@@ -539,7 +539,7 @@ async fn main() {
     println!("{}", user.name);
 }
 
-// 병렬 실행: tokio::join!
+// 동시 실행: tokio::join!
 let (user, posts) = tokio::join!(
     fetch_user(1),
     fetch_posts(1),
@@ -555,8 +555,10 @@ let (user, posts) = tokio::join!(
 | 기다리기 | `await` | `.await` |
 | 즉시 실행 | O (생성 시 실행) | X (폴링될 때 실행) |
 | 런타임 | Node.js (내장) | Tokio, async-std 등 (선택) |
-| 병렬 실행 | `Promise.all()` | `tokio::join!()` |
+| 동시 대기 | `Promise.all()` | `tokio::join!()` |
 | 에러 처리 | `try/catch` | `?` + `Result` |
+
+`tokio::join!`은 같은 태스크에서 여러 Future를 함께 폴링합니다. 자체적으로 여러 스레드에서 병렬 실행하지는 않습니다.
 
 **중요한 차이**: JavaScript의 `Promise`는 생성되자마자 실행을 시작합니다. Rust의 `Future`는 `.await`로 폴링될 때까지 아무것도 하지 않습니다(lazy evaluation).
 
@@ -569,7 +571,7 @@ let user = fetch_user(1).await?; // 이래야 실제로 실행됨
 
 ---
 
-## 2-7. 제네릭
+## 3-7. 제네릭
 
 ### TypeScript 제네릭
 
@@ -724,14 +726,19 @@ fn main() {
 
 - `let`이 기본 불변이라는 사실을 잊고 재할당한다.
 - 함수 마지막 줄에 세미콜론을 붙여 반환값이 사라진다.
-- `Option`을 바로 꺼내 쓰려다 컴파일 에러를 본다.
+- `Option`을 바로 꺼내 쓰려다 컴파일 오류를 본다.
 
 ## 연습
 
-1. TypeScript의 `try/catch` 코드를 `Result`로 바꿔보자.
-2. 간단한 `struct`와 `impl`을 만들어 메서드를 추가해보자.
+`Option<u32>`를 받아 값이 있으면 두 배를, 없으면 0을 반환하는 함수를 작성하고 `Some(4)`와 `None`을 확인하세요.
+
+<details>
+<summary>풀이 방향 확인</summary>
+
+`map`과 `unwrap_or(0)` 또는 `match`를 활용하세요.
+
+</details>
 
 ## 챕터 연결
 
-이전 챕터에서는 멘탈 모델 차이를 정리했다.
-다음 챕터에서는 Ownership과 Borrowing을 본격적으로 다룬다.
+다음 챕터: [Ch.4: 소유권과 빌림](/ko/ch3-ownership/)에서 이어서 학습하세요.

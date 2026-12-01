@@ -114,7 +114,7 @@ fn main() {
 | Accidental implementation | Possible (same name = auto-satisfied) | Impossible (explicit declaration required) |
 | Default implementations | Not possible (need abstract class) | Possible (written inside the trait) |
 | Extending external types | Not possible (declaration merging aside) | Possible (within the orphan rule) |
-| Compile-time guarantees | Partial | Complete |
+| Implementation check | Structural compatibility | Explicit trait implementations and bounds |
 
 Rust's explicit implementation approach makes it clear to anyone reading the code which traits a given type implements. Bugs from coincidental name matches are completely prevented at the source.
 
@@ -778,6 +778,41 @@ Rust's trait system is significantly more powerful and strict than TypeScript's 
 
 ---
 
+## Verified example
+
+```rust runnable
+trait Label {
+    fn label(&self) -> &str;
+}
+struct User(String);
+
+impl Label for User {
+    fn label(&self) -> &str {
+        &self.0
+    }
+}
+
+fn print_label(item: &impl Label) {
+    println!("{}", item.label());
+}
+
+fn main() {
+    print_label(&User(String::from("Alice")));
+}
+```
+
+
+## Practice
+
+Implement `Label` for a second type and pass it to the same `print_label` function without changing that function.
+
+<details>
+<summary>Check your approach</summary>
+
+The trait bound describes the behavior the function needs.
+
+</details>
+
 ## Chapter Navigation
 
-After covering iterators and closures for advanced syntax in the previous chapter, here you learned how to structure code with traits. The next chapter moves on to practical examples to integrate everything you've learned.
+Continue with [Ch.10: Smart pointers](/ch12-smart-pointers/).

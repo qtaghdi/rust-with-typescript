@@ -125,7 +125,7 @@ export default defineConfig({
 					translations: { ko: '시작하기' },
 					items: [
 						{ label: 'Ch.1: Introduction',  translations: { ko: 'Ch.1: 들어가며' },  slug: 'ch0-intro' },
-						{ label: 'Ch.2: Mental Model',  translations: { ko: 'Ch.2: 멘탈 모델' }, slug: 'ch1-mental-model' },
+						{ label: 'Ch.2: How Rust Works',  translations: { ko: 'Ch.2: Rust의 동작 원리' }, slug: 'ch1-mental-model' },
 					],
 				},
 				{

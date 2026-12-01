@@ -124,7 +124,7 @@ fn main() {
 
 ## Rc&lt;T&gt;: Shared Ownership in a Single Thread
 
-`Rc` stands for Reference Counting. It works the same way Python and Swift manage memory; it counts references and frees memory when the count reaches zero.
+`Rc` uses reference counting. The value is dropped when its strong count reaches zero; cycles require separate consideration.
 
 :::note
 `Rc<T>` is **single-threaded only**. Use `Arc<T>` for multithreaded scenarios.
@@ -157,6 +157,9 @@ fn main() {
 Data wrapped in `Rc<T>` is immutable. Because multiple references exist, simultaneous mutation would be unsafe. If mutation is also needed, use `RefCell` together with `Rc`.
 
 ---
+
+
+![Rc::clone creates another owner of the same allocation. Dropping the last strong owner drops the value.](/diagrams/reference-count-en.svg)
 
 ## RefCell&lt;T&gt;: Runtime Borrow Checking
 
@@ -343,3 +346,34 @@ Do you need to share data from multiple places?
 - **`Rc<RefCell<T>>`**: Single-thread shared + mutable
 - **`Arc<T>`**: Shared read access across threads
 - **`Arc<Mutex<T>>`**: Multithreaded shared + mutable
+
+
+## Verified example
+
+```rust runnable
+use std::rc::Rc;
+
+fn main() {
+    let first = Rc::new(String::from("shared"));
+    let second = Rc::clone(&first);
+    println!("owners = {}", Rc::strong_count(&first));
+    drop(second);
+    println!("owners = {}", Rc::strong_count(&first));
+}
+```
+
+
+## Practice
+
+Predict the strong reference count after another `Rc::clone` and after dropping both extra owners.
+
+<details>
+<summary>Check your approach</summary>
+
+Cloning the Rc adds an owner without copying the underlying String.
+
+</details>
+
+## Next chapter
+
+Continue with [Ch.11: Concurrency](/ch13-concurrency/).

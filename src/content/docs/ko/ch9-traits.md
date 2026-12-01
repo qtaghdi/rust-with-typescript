@@ -114,7 +114,7 @@ fn main() {
 | 우발적 구현 | 가능 (이름이 같으면 자동) | 불가 (명시적 선언 필수) |
 | 기본 구현 | 불가 (abstract class 필요) | 가능 (trait 내부에 작성) |
 | 외부 타입 확장 | 불가 (선언 병합 예외) | 가능 (orphan rule 내에서) |
-| 컴파일 타임 보장 | 부분적 | 완전함 |
+| 구현 검사 | 구조적 타입 호환성 | 명시적 trait 구현과 제약 |
 
 Rust의 명시적 구현 방식은 코드를 읽는 사람이 "이 타입이 어떤 trait을 구현하는지" 를 명확하게 알 수 있게 해 준다. 우연의 일치로 인한 버그가 원천 차단된다.
 
@@ -778,7 +778,41 @@ Rust의 trait 시스템은 TypeScript의 interface보다 훨씬 강력하고 엄
 
 ---
 
+## 직접 확인하는 예제
+
+```rust runnable
+trait Label {
+    fn label(&self) -> &str;
+}
+struct User(String);
+
+impl Label for User {
+    fn label(&self) -> &str {
+        &self.0
+    }
+}
+
+fn print_label(item: &impl Label) {
+    println!("{}", item.label());
+}
+
+fn main() {
+    print_label(&User(String::from("Alice")));
+}
+```
+
+
+## 연습
+
+다른 타입에도 `Label`을 구현하고 `print_label` 함수를 수정하지 않은 채 전달하세요.
+
+<details>
+<summary>풀이 방향 확인</summary>
+
+트레이트 제약은 함수에 필요한 동작을 표현합니다.
+
+</details>
+
 ## 챕터 연결
 
-이전 챕터에서 이터레이터/클로저로 고급 문법을 다뤘다면, 여기서는 trait로 구조화하는 방법을 익힌 것이다.
-다음 챕터에서는 실전 예제로 넘어가 지식을 통합한다.
+다음 챕터: [Ch.10: 스마트 포인터](/ko/ch12-smart-pointers/)에서 이어서 학습하세요.

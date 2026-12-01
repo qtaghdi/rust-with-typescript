@@ -1,9 +1,9 @@
 ---
 title: "Ch.8: Iterators & Closures"
-description: ".map().filter().collect() chains that compile to the same assembly as a C for-loop, why Rust iterators are both ergonomic and zero-cost"
+description: "How iterator adapters compose lazily and can avoid unnecessary intermediate allocations"
 ---
 
-If you enjoy writing `array.filter().map().reduce()` in TypeScript, Rust's iterators will feel very familiar. The syntax is a little different, but the concept is nearly identical. And thanks to **zero-cost abstractions**, Rust iterators never create intermediate arrays. Let's find out how that's possible.
+If you enjoy writing `array.filter().map().reduce()` in TypeScript, Rust's iterators will feel very familiar. The syntax is a little different, but the concept is nearly identical. And thanks to **zero-cost abstractions**, Rust's lazy adapters can avoid materializing intermediate collections. Let's find out how that's possible.
 
 ---
 
@@ -284,6 +284,9 @@ fn main() {
 Thanks to lazy evaluation, no intermediate collections are created at all. Elements pass through the pipeline one at a time.
 
 ---
+
+
+![A lazy filter and map process values one at a time; collect materializes only the final vector.](/diagrams/lazy-iterator-en.svg)
 
 ## 3. Iterator Adapters (1:1 Comparison with TypeScript Array Methods)
 
@@ -707,10 +710,21 @@ Once you implement just `next()` from the `Iterator` trait, dozens of methods in
 | Consuming adapters | `.reduce()` etc. | `.collect()`, `.fold()`, `.sum()` etc. |
 | Custom iterators | `Symbol.iterator`, generators | Implement the `Iterator` trait |
 
-Rust iterators may feel slightly unfamiliar in syntax compared to TypeScript array methods, but the underlying principle is the same. And thanks to zero-cost abstractions, they deliver the same performance as explicit `for` loops. Combining high-level expressiveness with low-level performance is the essence of Rust iterators.
+Rust iterators may feel slightly unfamiliar in syntax compared to TypeScript array methods, but the underlying principle is the same. Optimized iterators can perform similarly to explicit `for` loops, but actual performance must be measured. Combining high-level expressiveness with low-level performance is the essence of Rust iterators.
 
 ---
 
+## Practice
+
+Filter `[1, 2, 3, 4, 5]` to even numbers, multiply each by ten, and collect into a vector. Predict the result before running.
+
+<details>
+<summary>Check your approach</summary>
+
+`filter`, `map`, and `collect` produce `[20, 40]`.
+
+</details>
+
 ## Chapter Navigation
 
-After seeing collections and ownership in the previous chapter, this chapter showed how to work with those collections efficiently. The next chapter expands into the trait system.
+Continue with [Ch.9: Traits in depth](/ch9-traits/).

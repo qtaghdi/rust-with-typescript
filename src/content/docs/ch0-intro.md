@@ -7,6 +7,10 @@ You're already doing great work with TypeScript; so why bother learning Rust?
 
 Honestly? You don't have to. You can build excellent services with Node.js and TypeScript, and countless production servers are running just fine right now. But have you ever run into situations like these?
 
+## How to use this guide
+
+Read the comparisons, predict output before revealing it, and try the exercises. Some snippets are fragments that belong in `fn main()` or the documented project context. View output reveals output verified during the build.
+
 ## Things Every TypeScript Developer Has Experienced
 
 ### "Why is this undefined?"
@@ -106,12 +110,17 @@ fn main() {
 - Missing the premise that "if it compiles, it's safe."
 - Viewing Ownership as a syntax problem rather than understanding the philosophy.
 
-## Exercises
+## Practice
 
-1. Think of one example from TypeScript where you've seen a runtime error.
-2. Write out in plain language what compile-time error Rust would give you for the same situation.
+Find one bug that TypeScript's static checks cannot catch in unvalidated API data. Describe where runtime validation belongs.
+
+<details>
+<summary>Check your approach</summary>
+
+Use unknown input and distinguish a type assertion from a runtime check.
+
+</details>
 
 ## Preview of the Next Chapter
 
-This chapter laid out the reasons for choosing Rust.
-The next chapter systematically compares the mental models of TypeScript and Rust.
+Continue with [Ch.2: How Rust works](/ch1-mental-model/).

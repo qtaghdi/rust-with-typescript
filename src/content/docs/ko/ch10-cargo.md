@@ -1,6 +1,6 @@
 ---
 title: "Ch.5: Cargo & 모듈 시스템"
-description: "npm/package.json에서 Cargo.toml로, Rust의 패키지 매니저와 모듈 시스템 완전 정복"
+description: "npm/package.json에서 Cargo.toml로, Rust의 패키지 매니저와 모듈 시스템 핵심 개념"
 ---
 
 TypeScript 개발자에게 npm/yarn은 일상입니다. 의존성 설치, 스크립트 실행, 빌드, 모두 npm을 통해 처리하죠. Rust의 **[Cargo](/ko/glossary/#패키지--도구)**는 그 역할을 훨씬 통합적으로 수행하는 공식 패키지 매니저이자 빌드 도구입니다. npm + tsc + jest + typedoc을 하나로 합쳐놓은 것이라고 생각하면 됩니다. 그리고 Cargo는 단순한 도구가 아니라 Rust의 **모듈 시스템**과 긴밀하게 연결되어 있습니다.
@@ -570,23 +570,17 @@ pub struct Config {
 
 ---
 
+## 연습
+
+라이브러리 크레이트에 공개 함수 하나를 가진 `math` 모듈을 만들고 바이너리에서 가져온 뒤 `cargo test`를 실행하세요.
+
+<details>
+<summary>풀이 방향 확인</summary>
+
+`mod`로 모듈을 등록하고 공개할 항목에만 `pub`을 붙이세요.
+
+</details>
+
 ## 다음 챕터 미리보기
 
-다음 챕터에서는 TypeScript `union type`의 Rust 버전인 **Enum과 패턴 매칭**을 다룹니다.
-
-```typescript
-// TypeScript
-type Shape =
-  | { kind: 'circle'; radius: number }
-  | { kind: 'rectangle'; width: number; height: number };
-```
-
-```rust
-// Rust: 이걸 훨씬 우아하게 표현할 수 있습니다
-enum Shape {
-    Circle { radius: f64 },
-    Rectangle { width: f64, height: f64 },
-}
-```
-
-Rust의 `enum`은 TypeScript의 discriminated union을 언어 레벨에서 완벽하게 지원합니다. `match` 표현식과 결합하면 컴파일러가 모든 케이스를 처리했는지 강제로 확인해주는, 매우 강력한 패턴이 됩니다.
+다음 챕터: [Ch.6: 열거형과 패턴 매칭](/ko/ch6-enums/)에서 이어서 학습하세요.

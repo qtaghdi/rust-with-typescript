@@ -1,6 +1,6 @@
 ---
 title: "Ch.7: 컬렉션"
-description: "Array/Map/String vs Vec/HashMap/String, Rust의 컬렉션 타입 완전 정복"
+description: "Array/Map/String vs Vec/HashMap/String, Rust의 컬렉션 타입 핵심 개념"
 ---
 
 TypeScript에서 배열, 문자열, Map을 자유자재로 다뤘다면, Rust에서도 비슷한 컬렉션 타입들이 있습니다. 다만 소유권 시스템 때문에 동작 방식이 조금 다릅니다. 이 챕터에서는 TypeScript 개발자 눈높이에서 Rust의 세 가지 핵심 컬렉션을 비교해봅니다.
@@ -222,7 +222,7 @@ let s = String::from("한글");
 // s[0]이 첫 번째 바이트인지 첫 번째 문자인지 모호함
 ```
 
-왜 그럴까요? "한"은 UTF-8로 인코딩하면 `0xED 0xB5 0x9C` 세 바이트를 차지합니다. 만약 `s[0]`을 허용한다면 바이트를 반환할지, 문자를 반환할지 불명확합니다. Rust는 이 모호함을 컴파일 에러로 차단합니다.
+왜 그럴까요? "한"은 UTF-8로 인코딩하면 `0xED 0xB5 0x9C` 세 바이트를 차지합니다. 만약 `s[0]`을 허용한다면 바이트를 반환할지, 문자를 반환할지 불명확합니다. Rust는 이 모호함을 컴파일 오류로 차단합니다.
 
 ### `chars()` / `bytes()` 이터레이션
 
@@ -506,7 +506,28 @@ Rust 컬렉션을 쓸 때 기억할 세 가지:
 
 ---
 
+## 직접 확인하는 예제
+
+```rust runnable
+fn main() {
+    let names = vec!["Alice", "Bob"];
+    println!("{:?}", names.get(0));
+    println!("{:?}", names.get(9));
+}
+```
+
+
+## 연습
+
+이름 세 개가 담긴 벡터에서 범위를 벗어난 인덱스를 `get`으로 읽고, 패닉 없이 반환되는 결과를 설명하세요.
+
+<details>
+<summary>풀이 방향 확인</summary>
+
+인덱스가 범위를 벗어나면 `get`은 `None`을 반환합니다.
+
+</details>
+
 ## 챕터 연결
 
-이전 챕터에서 enum과 match를 익혔다면, 이제 컬렉션에서 그 개념이 어떻게 쓰이는지 본 것이다.
-다음 챕터에서는 trait 시스템으로 확장한다.
+다음 챕터: [Ch.8: 이터레이터와 클로저](/ko/ch8-iterators/)에서 이어서 학습하세요.

@@ -7,9 +7,9 @@ When first learning Rust, this is the part where most people get stuck. Many giv
 
 ---
 
-## 3-1. Memory Basics: Stack, Heap, and GC
+## 4-1. Memory Basics: Stack, Heap, and GC
 
-To understand Rust's Ownership, you first need to understand how memory works. As a JavaScript developer, this may be something you've never had to think about directly; but let's cover it here.
+To understand Rust's Ownership, you first need to understand how memory works. As a JavaScript developer, this may be something you've never had to think about directly, but let's cover it here.
 
 ### Stack: Fast and Predictable Memory
 
@@ -91,7 +91,7 @@ fn main() {
 
 ---
 
-## 3-2. The 3 Rules of Ownership
+## 4-2. The 3 Rules of Ownership
 
 Rust's [Ownership](/glossary/#memory--ownership) system is built on exactly three rules.
 
@@ -174,7 +174,10 @@ The solution to this problem is **Borrowing**, covered in the next section.
 
 ---
 
-## 3-3. Borrowing and References
+
+![Before a move, name owns the String. After borrowing it still owns the value; moving transfers ownership to new_owner.](/diagrams/move-and-borrow-en.svg)
+
+## 4-3. Borrowing and References
 
 **Borrowing** is the concept of letting someone use a value temporarily without transferring ownership. You use `&` (ampersand) to create a reference.
 
@@ -298,7 +301,7 @@ fn get_string() -> String {
 
 ---
 
-## 3-4. A Taste of Lifetimes
+## 4-4. A Taste of Lifetimes
 
 [Lifetimes](/glossary/#memory--ownership) are the concept most people find hardest in Rust. Before going deep, let's just grasp the core idea.
 
@@ -368,7 +371,7 @@ function longest(a: string, b: string): string {
 | Reference lifetime management | GC (automatic) | Lifetime (compile time) |
 | Explicit annotation needed | No | Rarely, sometimes needed |
 | Dangling references | Prevented by GC | Prevented by compiler |
-| Runtime cost | GC overhead | None (zero-cost) |
+| Runtime cost | GC overhead | Allocation, destruction and execution costs |
 
 ### Lifetimes Are Hard at First
 
@@ -400,7 +403,7 @@ The compiler even suggests the fix. It's like having a reliable pair programmer 
 
 Rust's Ownership system feels frustrating at first. You have to unlearn the habit of freely passing and mutating references like in JS. But thanks to these rules, Rust:
 
-- Guarantees **memory safety** with no runtime cost
+- Statically checks ownership and borrowing to enforce safe Rust's memory safety
 - Prevents **data races** at compile time
 - Eliminates classic bugs like **null pointer dereferences**, **use-after-free**, and **double-free**
 
@@ -425,10 +428,19 @@ When you're exhausted from fighting the Borrow Checker, remember: these rules ar
 ## Key Code
 
 ```rust runnable
+fn length(text: &str) -> usize {
+    text.len()
+}
+
 fn main() {
-    let s = String::from("hello");
-    let len = s.len();
-    println!("len = {}", len);
+    let name = String::from("Alice");
+    println!("length = {}", length(&name));
+    // The original owner can still use the value.
+    println!("owner = {name}");
+
+    let new_owner = name;
+    println!("new owner = {new_owner}");
+    // println!("{name}"); // E0382: use after move
 }
 ```
 
@@ -438,12 +450,17 @@ fn main() {
 - Trying to use `&mut` in multiple places at the same time and hitting a wall.
 - Treating lifetime issues as purely a "syntax" problem.
 
-## Exercises
+## Practice
 
-1. Write code that passes a `String` to a function and tries to use it again afterward; then see the compile error.
-2. Change the same code to use a `&str` reference and resolve the error.
+In the example, uncomment the final use of `name`. Explain the compiler error, then make it compile without cloning.
+
+<details>
+<summary>Check your approach</summary>
+
+Avoid moving the `String` if both operations only need to read it; borrow it instead.
+
+</details>
 
 ## Chapter Connections
 
-The previous chapter covered basic syntax.
-The next chapter takes a deeper look at control flow patterns like enum/match.
+Continue with [Ch.5: Cargo and modules](/ch10-cargo/).
