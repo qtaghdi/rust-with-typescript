@@ -1,9 +1,9 @@
 ---
-title: "Ch.12 — Practical Examples"
+title: "Ch.12: Practical Examples"
 description: "React vs Leptos, Zod vs Serde, error handling patterns"
 ---
 
-Enough theory — let's write some actual code. We'll implement the same things in both TypeScript and Rust to feel the differences firsthand.
+Enough theory; let's write some actual code. We'll implement the same things in both TypeScript and Rust to feel the differences firsthand.
 
 ---
 
@@ -11,7 +11,7 @@ Enough theory — let's write some actual code. We'll implement the same things 
 
 We'll build a simple user list/add UI in both languages.
 
-### TypeScript — React
+### TypeScript: React
 
 ```typescript
 import React, { useState } from "react";
@@ -104,7 +104,7 @@ export function UserList() {
 }
 ```
 
-### Rust — Leptos
+### Rust: Leptos
 
 ```toml
 # Cargo.toml
@@ -191,7 +191,7 @@ fn UserList() -> impl IntoView {
 
 ## 4-2. JSON Parsing: Zod vs Serde
 
-### TypeScript — Type-Safe Parsing with Zod
+### TypeScript: Type-Safe Parsing with Zod
 
 ```typescript
 import { z } from "zod";
@@ -235,7 +235,7 @@ const user: User = { /* ... */ };
 const json = JSON.stringify(user); // just works
 ```
 
-### Rust — Compile-Time Safety with Serde
+### Rust: Runtime Deserialization with Serde
 
 ```toml
 # Cargo.toml
@@ -346,7 +346,7 @@ struct Config {
 
 A common real-world scenario: read a file → parse JSON → save to DB.
 
-### TypeScript — Nested try/catch Hell
+### TypeScript: Nested try/catch Hell
 
 ```typescript
 import fs from "fs/promises";
@@ -356,7 +356,7 @@ interface UserData {
   email: string;
 }
 
-// approach 1: nested try/catch — hard to tell where it failed
+// approach 1: nested try/catch: hard to tell where it failed
 async function loadAndSaveUser_v1(filePath: string): Promise<void> {
   let rawData: string;
   try {
@@ -379,7 +379,7 @@ async function loadAndSaveUser_v1(filePath: string): Promise<void> {
   }
 }
 
-// approach 2: single try/catch — hard to distinguish error types
+// approach 2: single try/catch: hard to distinguish error types
 async function loadAndSaveUser_v2(filePath: string): Promise<void> {
   try {
     const rawData = await fs.readFile(filePath, "utf-8");
@@ -424,14 +424,14 @@ async function loadAndSaveUser_v3(filePath: string): Promise<void> {
 }
 ```
 
-### Rust — Clean Error Chaining with the ? Operator
+### Rust: Clean Error Chaining with the ? Operator
 
 ```rust
 use std::fs;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;  // convenience crate for defining errors
 
-// error type definition — the function signature makes clear what errors can occur
+// error type definition: the function signature makes clear what errors can occur
 #[derive(Debug, Error)]
 enum AppError {
     #[error("File read failed: {0}")]
@@ -450,7 +450,7 @@ struct UserData {
     email: String,
 }
 
-// ? operator chaining — error propagation without try/catch
+// ? operator chaining: error propagation without try/catch
 async fn load_and_save_user(file_path: &str) -> Result<(), AppError> {
     let raw = fs::read_to_string(file_path)?;  // io::Error → AppError::FileRead
     let user: UserData = serde_json::from_str(&raw)?;  // serde_json::Error → AppError::Parse
@@ -472,7 +472,7 @@ async fn main_handler() {
 ### More Complex Scenario: Error Conversion and Adding Context
 
 ```typescript
-// TypeScript — adding context to errors
+// TypeScript: adding context to errors
 async function processUserFile(filePath: string): Promise<ProcessResult> {
   try {
     const user = await loadAndSaveUser_v3(filePath);
@@ -488,7 +488,7 @@ async function processUserFile(filePath: string): Promise<ProcessResult> {
 ```
 
 ```rust
-// Rust — convenient context via the anyhow crate
+// Rust: convenient context via the anyhow crate
 use anyhow::{Context, Result};  // anyhow::Result = Result<T, anyhow::Error>
 
 async fn process_user_file(file_path: &str) -> Result<ProcessResult> {

@@ -1,6 +1,6 @@
 ---
-title: "Ch.11 — 동시성"
-description: 스레드, 채널, Mutex — Rust가 데이터 레이스를 컴파일 타임에 막는 방법
+title: "Ch.11: 동시성"
+description: 스레드, 채널, Mutex, Rust가 데이터 레이스를 컴파일 타임에 막는 방법
 ---
 
 Node.js는 **싱글 스레드 + 이벤트 루프**입니다. 비동기 I/O는 잘 처리하지만, CPU를 여러 코어에 분산시키려면 `worker_threads`나 별도 프로세스가 필요합니다.
@@ -60,7 +60,7 @@ fn main() {
 
 ---
 
-## 채널 (Channel) — 스레드 간 메시지 전달
+## 채널 (Channel): 스레드 간 메시지 전달
 
 Go의 채널, Node.js의 `postMessage`와 유사합니다. **"소유권을 넘기며 통신"**하는 방식입니다.
 
@@ -79,7 +79,7 @@ fn main() {
         }
     });
 
-    // rx는 Iterator처럼 동작 — 채널이 닫힐 때까지 대기
+    // rx는 Iterator처럼 동작: 채널이 닫힐 때까지 대기
     for received in rx {
         println!("받음: {}", received);
     }
@@ -112,7 +112,7 @@ fn main() {
 
 ---
 
-## Mutex&lt;T&gt; — 공유 메모리 안전하게 변경
+## Mutex&lt;T&gt;: 공유 메모리 안전하게 변경
 
 채널이 "소유권을 넘기는" 방식이라면, `Mutex`는 "공유하되 한 번에 하나씩만 접근"하는 방식입니다.
 
@@ -135,7 +135,7 @@ fn main() {
 두 Mutex를 역순으로 lock하면 데드락이 발생합니다. `lock()`은 다른 스레드가 해제할 때까지 블로킹됩니다.
 :::
 
-### [`Arc<Mutex<T>>`](/glossary/#boxt-vs-rct-vs-arct) — 실전 패턴
+### [`Arc<Mutex<T>>`](/ko/glossary/#boxt-vs-rct-vs-arct): 실전 패턴
 
 여러 스레드가 같은 데이터를 변경해야 할 때:
 
@@ -180,7 +180,7 @@ console.log(counter); // 10 (but: 실제 멀티스레드였다면 race condition
 
 ## Send와 Sync 트레이트
 
-Rust가 데이터 레이스를 컴파일 타임에 막는 핵심 메커니즘입니다. `Send`와 `Sync`는 [`Ownership`](/glossary/#메모리--소유권) 시스템의 연장선으로, 스레드 간 안전성을 컴파일러가 보장합니다.
+Rust가 데이터 레이스를 컴파일 타임에 막는 핵심 메커니즘입니다. `Send`와 `Sync`는 [`Ownership`](/ko/glossary/#메모리--소유권) 시스템의 연장선으로, 스레드 간 안전성을 컴파일러가 보장합니다.
 
 | 트레이트 | 의미 | 예시 |
 |----------|------|------|
@@ -209,11 +209,11 @@ fn main() {
 }
 ```
 
-컴파일러가 `Rc<T>`를 스레드로 보내려 하면 **"Rc&lt;i32&gt; cannot be sent between threads safely"** 라는 에러를 냅니다. 런타임 크래시 대신 빌드 단계에서 막습니다.
+컴파일러가 `Rc<T>`를 스레드로 보내려 하면 **"Rc&lt;i32&gt, cannot be sent between threads safely"** 라는 에러를 냅니다. 런타임 크래시 대신 빌드 단계에서 막습니다.
 
 ---
 
-## RwLock&lt;T&gt; — 읽기/쓰기 분리
+## RwLock&lt;T&gt;: 읽기/쓰기 분리
 
 `Mutex`는 읽기도 독점합니다. 읽기가 많고 쓰기가 드문 경우 `RwLock`이 더 효율적입니다:
 

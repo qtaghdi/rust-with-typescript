@@ -1,6 +1,6 @@
 ---
-title: "Ch.8 — Iterators & Closures"
-description: ".map().filter().collect() chains that compile to the same assembly as a C for-loop — why Rust iterators are both ergonomic and zero-cost"
+title: "Ch.8: Iterators & Closures"
+description: ".map().filter().collect() chains that compile to the same assembly as a C for-loop, why Rust iterators are both ergonomic and zero-cost"
 ---
 
 If you enjoy writing `array.filter().map().reduce()` in TypeScript, Rust's iterators will feel very familiar. The syntax is a little different, but the concept is nearly identical. And thanks to **zero-cost abstractions**, Rust iterators never create intermediate arrays. Let's find out how that's possible.
@@ -45,7 +45,7 @@ Rust closures have powerful type inference, so types can usually be omitted.
 ```rust
 let numbers = vec![1, 2, 3, 4, 5];
 let doubled: Vec<i32> = numbers.iter().map(|x| x * 2).collect();
-// No need to write |x: &i32| (*x) * 2 — the compiler infers it
+// No need to write |x: &i32| (*x) * 2: the compiler infers it
 ```
 
 ### Try It Out
@@ -209,19 +209,19 @@ The three methods look similar but have important differences.
 fn main() {
     let mut numbers = vec![1, 2, 3, 4, 5];
 
-    // iter(): iterates by immutable reference (&T) — original is preserved
+    // iter(): iterates by immutable reference (&T): original is preserved
     for n in numbers.iter() {
         print!("{} ", n); // n: &i32
     }
     println!(); // numbers is still usable
 
-    // iter_mut(): iterates by mutable reference (&mut T) — values can be modified
+    // iter_mut(): iterates by mutable reference (&mut T): values can be modified
     for n in numbers.iter_mut() {
         *n *= 2; // n: &mut i32, dereference to modify value
     }
     println!("{:?}", numbers); // [2, 4, 6, 8, 10]
 
-    // into_iter(): takes ownership (T) — original is consumed
+    // into_iter(): takes ownership (T): original is consumed
     for n in numbers.into_iter() {
         print!("{} ", n); // n: i32 (owned)
     }
@@ -249,7 +249,7 @@ fn main() {
 
 ### Lazy Evaluation
 
-TypeScript array methods use **eager evaluation** — each step creates a new array.
+TypeScript array methods use **eager evaluation**; each step creates a new array.
 
 ```typescript
 const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -263,7 +263,7 @@ const result = numbers
 console.log(result); // [4, 8]
 ```
 
-Rust iterators use **lazy evaluation** — nothing executes until a consuming adapter like `.collect()` is called.
+Rust iterators use **lazy evaluation**; nothing executes until a consuming adapter like `.collect()` is called.
 
 ```rust
 fn main() {
@@ -491,7 +491,7 @@ let even_sum: i32 = vec![1, 2, 3, 4, 5]
 println!("{}", even_sum); // 6 (2 + 4)
 ```
 
-### fold() — Compared to TypeScript reduce
+### fold(): Compared to TypeScript reduce
 
 ```typescript
 // TypeScript reduce
@@ -636,7 +636,7 @@ The moment `take(5)` collects 5 items, the entire iterator terminates immediatel
 Let's implement the `Iterator` trait ourselves. We'll create a Fibonacci sequence iterator.
 
 ```typescript
-// TypeScript — implemented with a generator
+// TypeScript: implemented with a generator
 function* fibonacci(): Generator<number> {
     let [a, b] = [0, 1];
     while (true) {
@@ -651,7 +651,7 @@ console.log(first10); // [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
 ```
 
 ```rust
-// Rust — directly implementing the Iterator trait
+// Rust: directly implementing the Iterator trait
 struct Fibonacci {
     a: u64,
     b: u64,

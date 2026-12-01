@@ -1,9 +1,9 @@
 # Rust with TypeScript
 
-> A practical Rust guide written for TypeScript developers — side-by-side code comparisons, runnable examples, and no C/C++ background required.
+> A practical Rust guide written for TypeScript developers; side-by-side code comparisons, runnable examples, and no C/C++ background required.
 
 **Live site:** [rust-with-typescript](https://rust-with-typescript.qtaghdi.workers.dev/)
-<h6>We support English, Korean</h6>
+Available in English and Korean.
 
 ---
 
@@ -40,7 +40,7 @@ bun run dev        # → http://localhost:4321
 ```
 
 ```bash
-bun run build      # Generates code hashes + builds
+bun run build      # Generates social images and code hashes, then builds
 bun run preview    # Preview production build
 ```
 
@@ -67,4 +67,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to add chapters, fix errors, or
 
 ## License
 
-MIT
+[CC BY-NC-ND 4.0](./LICENSE)

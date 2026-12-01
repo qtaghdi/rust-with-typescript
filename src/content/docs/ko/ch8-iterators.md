@@ -1,6 +1,6 @@
 ---
-title: "Ch.8 — 이터레이터 & 클로저"
-description: "Array 메서드 체이닝 vs Rust 이터레이터 — 제로코스트 추상화의 힘"
+title: "Ch.8: 이터레이터 & 클로저"
+description: "Array 메서드 체이닝 vs Rust 이터레이터, 제로코스트 추상화의 힘"
 ---
 
 TypeScript에서 `array.filter().map().reduce()`를 즐겨 쓰신다면, Rust의 이터레이터가 굉장히 친숙하게 느껴질 겁니다. 문법만 조금 다를 뿐, 개념은 거의 같습니다. 그리고 Rust 이터레이터는 **제로코스트 추상화(zero-cost abstraction)** 덕분에 중간 배열을 전혀 만들지 않습니다. 어떻게 그게 가능한지 함께 알아봅시다.
@@ -209,19 +209,19 @@ console.log(iter.next()); // { value: undefined, done: true }
 fn main() {
     let mut numbers = vec![1, 2, 3, 4, 5];
 
-    // iter(): 불변 참조(&T)로 이터레이션 — 원본 유지
+    // iter(): 불변 참조(&T)로 이터레이션: 원본 유지
     for n in numbers.iter() {
         print!("{} ", n); // n: &i32
     }
     println!(); // numbers는 여전히 사용 가능
 
-    // iter_mut(): 가변 참조(&mut T)로 이터레이션 — 값 수정 가능
+    // iter_mut(): 가변 참조(&mut T)로 이터레이션: 값 수정 가능
     for n in numbers.iter_mut() {
         *n *= 2; // n: &mut i32, 역참조로 값 수정
     }
     println!("{:?}", numbers); // [2, 4, 6, 8, 10]
 
-    // into_iter(): 소유권(T)을 가져감 — 원본 소비
+    // into_iter(): 소유권(T)을 가져감: 원본 소비
     for n in numbers.into_iter() {
         print!("{} ", n); // n: i32 (소유)
     }
@@ -491,7 +491,7 @@ let even_sum: i32 = vec![1, 2, 3, 4, 5]
 println!("{}", even_sum); // 6 (2 + 4)
 ```
 
-### fold() — TypeScript reduce와 비교
+### fold(): TypeScript reduce와 비교
 
 ```typescript
 // TypeScript reduce
@@ -636,7 +636,7 @@ fn main() {
 직접 `Iterator` 트레이트를 구현해 봅시다. 피보나치 수열 이터레이터를 만들겠습니다.
 
 ```typescript
-// TypeScript — 제너레이터로 구현
+// TypeScript: 제너레이터로 구현
 function* fibonacci(): Generator<number> {
     let [a, b] = [0, 1];
     while (true) {
@@ -651,7 +651,7 @@ console.log(first10); // [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
 ```
 
 ```rust
-// Rust — Iterator 트레이트 직접 구현
+// Rust: Iterator 트레이트 직접 구현
 struct Fibonacci {
     a: u64,
     b: u64,

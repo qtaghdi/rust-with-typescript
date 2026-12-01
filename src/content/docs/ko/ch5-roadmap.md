@@ -1,5 +1,5 @@
 ---
-title: "Ch.14 — 학습 로드맵"
+title: "Ch.14: 학습 로드맵"
 description: "TypeScript 개발자를 위한 6개월 Rust 로드맵"
 ---
 
@@ -11,7 +11,7 @@ Rust는 배우는 데 시간이 걸립니다. "일주일이면 배울 수 있어
 
 ## 월별 로드맵
 
-### Month 1 — 기초 문법 & 멘탈 모델 전환
+### Month 1: 기초 문법 & 멘탈 모델 전환
 
 **목표**: Rust 코드를 읽을 수 있고, 기본적인 프로그램을 컴파일할 수 있다.
 
@@ -25,8 +25,8 @@ Rust는 배우는 데 시간이 걸립니다. "일주일이면 배울 수 있어
 - struct와 impl
 
 **추천 리소스**:
-- [The Rust Book (공식)](https://doc.rust-lang.org/book/) — Chapter 1~6
-- [Rustlings](https://github.com/rust-lang/rustlings) — 처음 20~30 문제
+- [The Rust Book (공식)](https://doc.rust-lang.org/book/): Chapter 1~6
+- [Rustlings](https://github.com/rust-lang/rustlings): 처음 20~30 문제
 - 이 책의 Ch.0~Ch.2
 
 **이 달의 프로젝트**: CLI 계산기
@@ -51,7 +51,7 @@ stdin에서 입력을 받아 사칙연산을 수행하는 CLI 툴입니다. 기�
 
 ---
 
-### Month 2 — Ownership 완전 정복
+### Month 2: Ownership 완전 정복
 
 **목표**: Borrow Checker와 싸우지 않고 협력할 수 있다.
 
@@ -65,10 +65,10 @@ stdin에서 입력을 받아 사칙연산을 수행하는 CLI 툴입니다. 기�
 - Clone, Copy trait
 
 **추천 리소스**:
-- [The Rust Book](https://doc.rust-lang.org/book/) — Chapter 4~5
+- [The Rust Book](https://doc.rust-lang.org/book/): Chapter 4~5
 - 이 책의 Ch.3
-- [Rust by Example](https://doc.rust-lang.org/rust-by-example/) — Ownership 섹션
-- [Jon Gjengset - Crust of Rust](https://www.youtube.com/c/JonGjengset) — Lifetimes 영상
+- [Rust by Example](https://doc.rust-lang.org/rust-by-example/): Ownership 섹션
+- [Jon Gjengset - Crust of Rust](https://www.youtube.com/c/JonGjengset): Lifetimes 영상
 
 **이 달의 프로젝트**: 주소록 CLI
 ```
@@ -90,7 +90,7 @@ Vec\<Contact\>를 여러 함수에 참조로 넘기면서 Ownership 개념을 �
 
 ---
 
-### Month 3 — 타입 시스템 심화 & 에러 처리
+### Month 3: 타입 시스템 심화 & 에러 처리
 
 **목표**: Rust의 타입 시스템을 TypeScript만큼 자유롭게 다룰 수 있다.
 
@@ -104,9 +104,9 @@ Vec\<Contact\>를 여러 함수에 참조로 넘기면서 Ownership 개념을 �
 - Closure 심화
 
 **추천 리소스**:
-- [The Rust Book](https://doc.rust-lang.org/book/) — Chapter 6, 9, 10, 13
-- [Rustlings](https://github.com/rust-lang/rustlings) — enums, error_handling, iterators
-- [Exercism Rust Track](https://exercism.org/tracks/rust) — 꾸준히
+- [The Rust Book](https://doc.rust-lang.org/book/): Chapter 6, 9, 10, 13
+- [Rustlings](https://github.com/rust-lang/rustlings): enums, error_handling, iterators
+- [Exercism Rust Track](https://exercism.org/tracks/rust): 꾸준히
 
 **이 달의 프로젝트**: JSON 파일 처리 CLI
 
@@ -125,7 +125,7 @@ Vec\<Contact\>를 여러 함수에 참조로 넘기면서 Ownership 개념을 �
 
 ---
 
-### Month 4 — 비동기 프로그래밍 & HTTP
+### Month 4: 비동기 프로그래밍 & HTTP
 
 **목표**: async Rust로 실제 HTTP 서버를 만들 수 있다.
 
@@ -142,7 +142,7 @@ Vec\<Contact\>를 여러 함수에 참조로 넘기면서 Ownership 개념을 �
 - [Tokio 공식 튜토리얼](https://tokio.rs/tokio/tutorial)
 - [Axum 공식 예제](https://github.com/tokio-rs/axum/tree/main/examples)
 - 이 책의 Ch.9 (UI 컴포넌트 섹션)
-- [Zero To Production In Rust](https://www.zero2prod.com/) — 5~7장 (선택)
+- [Zero To Production In Rust](https://www.zero2prod.com/): 5~7장 (선택)
 
 **이 달의 프로젝트**: Todo REST API
 
@@ -166,7 +166,7 @@ PostgreSQL 연동까지 도전한다면 `sqlx` 크레이트를 사용합니다.
 
 ---
 
-### Month 5 — 성능 최적화 & 고급 패턴
+### Month 5: 성능 최적화 & 고급 패턴
 
 **목표**: Rust의 강점인 성능을 의식하면서 코드를 짤 수 있다.
 
@@ -180,10 +180,10 @@ PostgreSQL 연동까지 도전한다면 `sqlx` 크레이트를 사용합니다.
 - Lifetime 심화
 
 **추천 리소스**:
-- [The Rust Book](https://doc.rust-lang.org/book/) — Chapter 15, 16
-- [Rust for Rustaceans](https://nostarch.com/rust-rustaceans) (Jon Gjengset) — 중급서
-- [Exercism](https://exercism.org/tracks/rust) — 고급 문제
-- [This Week in Rust](https://this-week-in-rust.org/) — 뉴스레터 구독
+- [The Rust Book](https://doc.rust-lang.org/book/): Chapter 15, 16
+- [Rust for Rustaceans](https://nostarch.com/rust-rustaceans) (Jon Gjengset): 중급서
+- [Exercism](https://exercism.org/tracks/rust): 고급 문제
+- [This Week in Rust](https://this-week-in-rust.org/): 뉴스레터 구독
 
 **이 달의 프로젝트**: 멀티스레드 파일 처리기
 
@@ -206,7 +206,7 @@ Rayon 크레이트를 활용하면 TypeScript의 `Promise.all`처럼 병렬 처�
 
 ---
 
-### Month 6 — 실전 프로젝트 & 생태계 탐색
+### Month 6: 실전 프로젝트 & 생태계 탐색
 
 **목표**: Rust로 혼자서 의미 있는 프로젝트를 완성할 수 있다.
 
@@ -220,10 +220,10 @@ Rayon 크레이트를 활용하면 TypeScript의 `Promise.all`처럼 병렬 처�
 - WebAssembly (선택)
 
 **추천 리소스**:
-- [The Rust Book](https://doc.rust-lang.org/book/) — Chapter 11, 14
-- [crates.io](https://crates.io) — 크레이트 탐색
-- [Are We Web Yet?](https://www.arewewebyet.org/) — Rust 웹 생태계
-- [Awesome Rust](https://github.com/rust-unofficial/awesome-rust) — 큐레이션 목록
+- [The Rust Book](https://doc.rust-lang.org/book/): Chapter 11, 14
+- [crates.io](https://crates.io): 크레이트 탐색
+- [Are We Web Yet?](https://www.arewewebyet.org/): Rust 웹 생태계
+- [Awesome Rust](https://github.com/rust-unofficial/awesome-rust): 큐레이션 목록
 
 **이 달의 최종 프로젝트**: 선택 항목 중 하나
 
@@ -256,24 +256,24 @@ WebSocket을 이용한 채팅 서버. Axum + tokio-tungstenite 활용.
 ## 핵심 리소스 요약
 
 ### 필수 (이 순서로)
-1. **이 책** — TypeScript와 비교하며 개념 잡기
-2. **[The Rust Book](https://doc.rust-lang.org/book/)** — 공식 입문서, 무료, 한국어 번역본 있음
-3. **[Rustlings](https://github.com/rust-lang/rustlings)** — 소규모 실습 문제 100개+
-4. **[Rust by Example](https://doc.rust-lang.org/rust-by-example/)** — 코드 중심 레퍼런스
+1. **이 책**, TypeScript와 비교하며 개념 잡기
+2. **[The Rust Book](https://doc.rust-lang.org/book/)**, 공식 입문서, 무료, 한국어 번역본 있음
+3. **[Rustlings](https://github.com/rust-lang/rustlings)**, 소규모 실습 문제 100개+
+4. **[Rust by Example](https://doc.rust-lang.org/rust-by-example/)**, 코드 중심 레퍼런스
 
 ### 중급 도약
-5. **[Exercism Rust Track](https://exercism.org/tracks/rust)** — 멘토링 포함 실습
-6. **[Rust for Rustaceans](https://nostarch.com/rust-rustaceans)** — Jon Gjengset의 중급서
-7. **[Zero To Production In Rust](https://www.zero2prod.com/)** — 실전 백엔드 개발
+5. **[Exercism Rust Track](https://exercism.org/tracks/rust)**, 멘토링 포함 실습
+6. **[Rust for Rustaceans](https://nostarch.com/rust-rustaceans)**, Jon Gjengset의 중급서
+7. **[Zero To Production In Rust](https://www.zero2prod.com/)**, 실전 백엔드 개발
 
 ### 영상
-8. **[Jon Gjengset YouTube](https://www.youtube.com/c/JonGjengset)** — Crust of Rust 시리즈
-9. **[Let's Get Rusty](https://www.youtube.com/c/LetsGetRusty)** — The Rust Book 영상 강의
+8. **[Jon Gjengset YouTube](https://www.youtube.com/c/JonGjengset)**, Crust of Rust 시리즈
+9. **[Let's Get Rusty](https://www.youtube.com/c/LetsGetRusty)**, The Rust Book 영상 강의
 
 ### 커뮤니티
-10. **[users.rust-lang.org](https://users.rust-lang.org/)** — 공식 포럼
-11. **[r/rust](https://www.reddit.com/r/rust/)** — Reddit 커뮤니티
-12. **Rust Korea Discord** — 한국어 커뮤니티
+10. **[users.rust-lang.org](https://users.rust-lang.org/)**, 공식 포럼
+11. **[r/rust](https://www.reddit.com/r/rust/)**, Reddit 커뮤니티
+12. **Rust Korea Discord**, 한국어 커뮤니티
 
 ---
 

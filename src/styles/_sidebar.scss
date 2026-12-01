@@ -40,7 +40,7 @@
     font-weight: 600;
   }
 
-  // Hover — same color as active
+  // Hover; same color as active
   a:not([aria-current=page]):hover {
     color: var(--sl-color-accent-high) !important;
     background: color-mix(in srgb, var(--sl-color-accent) 6%, transparent);

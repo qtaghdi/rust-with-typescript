@@ -1,5 +1,5 @@
 ---
-title: "Ch.2 — 멘탈 모델"
+title: "Ch.2: 멘탈 모델"
 description: "TypeScript와 Rust의 철학 차이"
 ---
 
@@ -16,7 +16,7 @@ TypeScript와 Rust는 둘 다 강타입 언어지만, 안전성을 달성하는 
 TypeScript는 JavaScript에 타입을 얹은 언어입니다. 컴파일하면 `.js` 파일이 나오고, 실제 실행은 JavaScript 엔진이 합니다. 이 말은 TypeScript의 타입 정보가 런타임에는 사라진다는 뜻입니다.
 
 ```typescript
-// TypeScript — 컴파일은 통과
+// TypeScript: 컴파일은 통과
 function greet(name: string): string {
   return `Hello, ${name}!`;
 }
@@ -27,12 +27,12 @@ greet(42 as any); // "Hello, 42!" 출력
 
 TypeScript는 `as any`나 타입 단언(type assertion)으로 타입 시스템을 우회할 수 있습니다. 외부 데이터(API 응답, localStorage 등)는 런타임까지 실제 타입을 알 수 없습니다.
 
-### Rust의 방식: 컴파일이 통과하면 런타임이 보장됨
+### Rust의 방식: 더 강한 컴파일 타임 보장
 
-Rust는 컴파일러가 훨씬 더 강하게 검사합니다. 컴파일이 성공하면 메모리 안전성, null 참조 없음, 데이터 레이스 없음이 **보장**됩니다.
+안전한 Rust는 타입 시스템과 소유권을 통해 메모리 안전성 위반과 데이터 레이스를 방지합니다. 하지만 컴파일에 성공해도 패닉, 데드락, 메모리 누수, 논리 오류는 발생할 수 있으며 `unsafe` 코드에서는 별도의 안전 조건을 지켜야 합니다.
 
 ```rust
-// Rust — 타입이 맞지 않으면 컴파일 자체가 안 됨
+// Rust: 타입이 맞지 않으면 컴파일 자체가 안 됨
 fn greet(name: &str) -> String {
     format!("Hello, {}!", name)
 }
@@ -57,7 +57,7 @@ greet(42); // 컴파일 에러: expected `&str`, found integer
 JavaScript는 메모리를 신경 쓰지 않아도 됩니다. 변수를 만들면 메모리가 할당되고, 더 이상 쓰지 않으면 GC가 나중에 정리합니다.
 
 ```typescript
-// TypeScript — 메모리? 신경 쓰지 않아도 됨
+// TypeScript: 메모리? 신경 쓰지 않아도 됨
 function createUsers(count: number): User[] {
   const users: User[] = [];
   for (let i = 0; i < count; i++) {
@@ -74,10 +74,10 @@ function createUsers(count: number): User[] {
 
 ### Rust의 방식: Ownership으로 컴파일러가 메모리 관리
 
-Rust는 GC가 없습니다. 대신 **[Ownership](/glossary/#메모리--소유권)** 시스템으로 컴파일러가 어느 시점에 메모리를 해제할지를 빌드 타임에 결정하고, 그 해제 코드를 자동으로 삽입합니다.
+Rust는 GC가 없습니다. 대신 **[Ownership](/ko/glossary/#메모리--소유권)** 시스템으로 컴파일러가 어느 시점에 메모리를 해제할지를 빌드 타임에 결정하고, 그 해제 코드를 자동으로 삽입합니다.
 
 ```rust
-// Rust — 컴파일러가 메모리 해제 코드를 자동 삽입
+// Rust: 컴파일러가 메모리 해제 코드를 자동 삽입
 fn create_users(count: usize) -> Vec<User> {
     let mut users = Vec::new(); // 힙에 메모리 할당
     for i in 0..count {
@@ -87,15 +87,15 @@ fn create_users(count: usize) -> Vec<User> {
 } // 이 블록을 벗어나면 users의 메모리가 해제됨 (단, 소유권이 이전되지 않았다면)
 ```
 
-GC pause가 없으니 레이턴시가 안정적입니다. 메모리 해제 시점이 코드를 보면 바로 알 수 있습니다.
+추적형 GC에 의한 일시 정지가 없어 지연 시간을 예측하기 쉬워질 수 있습니다. 값은 보통 소유자의 스코프가 끝날 때 해제되지만, 공유 소유권이나 다른 런타임 동작에 따라 해제 시점이 달라질 수 있습니다.
 
 | 관점 | TypeScript (GC) | Rust (Ownership) |
 |------|----------------|-----------------|
 | 메모리 해제 시점 | GC 마음대로 | 스코프 종료 시 즉시 |
 | 개발자 부담 | 없음 | 중간 (Borrow Checker와 협력) |
-| 런타임 오버헤드 | GC 비용 | 없음 |
-| 메모리 누수 | 가능 (참조 유지 시) | 거의 불가능 |
-| 레이턴시 예측성 | GC pause로 불안정 | 안정적 |
+| 런타임 오버헤드 | GC 비용 | 할당과 해제 등의 비용 |
+| 메모리 누수 | 가능 (참조 유지 시) | 가능 (순환 참조 등) |
+| 레이턴시 예측성 | GC에 의한 일시 정지 가능 | 추적형 GC에 의한 일시 정지 없음 |
 
 ---
 
@@ -106,7 +106,7 @@ GC pause가 없으니 레이턴시가 안정적입니다. 메모리 해제 시�
 TypeScript는 JavaScript의 유연함을 최대한 살리면서 타입을 추가했습니다. Union 타입, 조건부 타입, 템플릿 리터럴 타입 등 표현력이 풍부합니다.
 
 ```typescript
-// TypeScript — 유연한 타입 시스템
+// TypeScript: 유연한 타입 시스템
 type Status = "pending" | "active" | "inactive";
 type ApiResponse<T> = {
   data: T;
@@ -127,7 +127,7 @@ function createResponse<T>(data: T, status: Status = "active"): ApiResponse<T> {
 Rust의 "제로코스트 추상화(zero-cost abstraction)"는 고수준 코드를 써도 컴파일된 결과가 수동으로 최적화한 저수준 코드와 동일하다는 의미입니다.
 
 ```rust
-// Rust — 고수준 코드지만 런타임 비용 없음
+// Rust: 고수준 코드지만 런타임 비용 없음
 #[derive(Debug, Serialize)]
 struct ApiResponse<T> {
     data: T,
@@ -173,13 +173,13 @@ Rust:
 ## 프론트 관점 매핑
 
 - React state 업데이트는 "누가 이 데이터를 소유하는가"의 문제다 → Rust의 Ownership/가변 참조 규칙과 연결된다.
-- 비동기 작업 후 UI 상태 갱신은 "실패/성공"을 분기한다 → Rust의 [`Result<T, E>`](/glossary/#에러-처리) 모델과 유사하다.
+- 비동기 작업 후 UI 상태 갱신은 "실패/성공"을 분기한다 → Rust의 [`Result<T, E>`](/ko/glossary/#에러-처리) 모델과 유사하다.
 - 불변성을 유지하면 리렌더 버그가 줄어든다 → Rust의 기본 불변(immutable) 모델과 철학이 맞닿아 있다.
 
 ## 요약
 
 - TypeScript는 런타임이 JS이므로 타입 안정성이 제한된다.
-- Rust는 컴파일이 통과하면 런타임 안전성이 강하게 보장된다.
+- 안전한 Rust는 메모리 안전성을 보장하지만 프로그램의 정확성까지 보장하지는 않는다.
 - GC는 편하지만 예측 불가한 지연을 만든다.
 - Ownership은 GC 없이도 안전성을 확보하는 방법이다.
 - Rust의 추상화는 성능 비용이 없다.

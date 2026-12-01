@@ -1,6 +1,6 @@
 ---
 title: Rust with TypeScript
-description: Learn Rust from a TypeScript perspective. Side-by-side code comparisons, ownership explained with JS mental models, and runnable code examples. Free, open-source, 14 chapters.
+description: Learn Rust from a TypeScript perspective. Side-by-side code comparisons, ownership explained with JS mental models, and runnable code examples. Free to read, 14 chapters.
 template: splash
 hero:
   tagline: If you know TypeScript, Rust is closer than you think.
@@ -15,7 +15,7 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, Badge, Aside, Steps } from '@astrojs/starlight/components';
+import { Card, CardGrid, Aside, Steps } from '@astrojs/starlight/components';
 
 <div class="code-compare">
 
@@ -31,8 +31,8 @@ async function getUser(id: string) {
 ```rust title="Rust"
 // Errors are explicit in the type signature
 async fn get_user(id: &str) -> Result<String, Error> {
-  let user: User = fetch_user(id).await?; // validated at compile time
-  Ok(user.name.to_uppercase()) // None case caught at compile time
+  let user: User = fetch_user(id).await?; // propagates a runtime error
+  Ok(user.name.to_uppercase()) // User.name is a String
 }
 ```
 
@@ -42,7 +42,7 @@ async fn get_user(id: &str) -> Result<String, Error> {
 
 <Aside type="tip" title="Who is this guide for?">
 Written for developers who build production software with TypeScript and want to learn Rust.
-If you avoid `any`, value the safety net that types provide, and want predictable performance — Rust will feel like a natural next step.
+If you avoid `any`, value the safety net that types provide, and want predictable performance; Rust will feel like a natural next step.
 </Aside>
 
 ---
@@ -50,40 +50,46 @@ If you avoid `any`, value the safety net that types provide, and want predictabl
 ## Chapters
 
 <CardGrid stagger>
-  <Card title="Ch.1 — Introduction" icon="open-book">
-    TypeScript is already good enough — so why Rust? Runtime errors, performance ceilings, GC pauses. Real pain points every TypeScript developer has hit.
+  <Card title="Ch.1: Introduction" icon="open-book">
+    TypeScript is already good enough; so why Rust? Runtime errors, performance ceilings, GC pauses. Real pain points every TypeScript developer has hit.
   </Card>
-  <Card title="Ch.2 — Mental Model" icon="puzzle">
+  <Card title="Ch.2: Mental Model" icon="puzzle">
     GC vs Ownership, runtime vs compile-time safety, zero-cost abstractions. Before syntax, you need to shift **how you think**.
   </Card>
-  <Card title="Ch.3 — Syntax Basics" icon="document">
-    Variables, functions, structs, traits, Option, Result, async/await, generics — TypeScript and Rust side by side.
+  <Card title="Ch.3: Syntax Basics" icon="document">
+    Variables, functions, structs, traits, Option, Result, async/await, generics; TypeScript and Rust side by side.
   </Card>
-  <Card title="Ch.4 — Ownership & Borrowing" icon="warning">
+  <Card title="Ch.4: Ownership & Borrowing" icon="warning">
     Why the borrow checker says no, stack vs heap, lifetimes. Direct answers to **"why does this work in JS but not Rust?"**
   </Card>
-  <Card title="Ch.5 — Cargo & Modules" icon="seti:config">
-    From npm and package.json to Cargo.toml. Package manager, module declarations, pub/use — compared to TypeScript import/export.
+  <Card title="Ch.5: Cargo & Modules" icon="seti:config">
+    From npm and package.json to Cargo.toml. Package manager, module declarations, pub/use; compared to TypeScript import/export.
   </Card>
-  <Card title="Ch.6 — Enums & Pattern Matching" icon="list-format">
-    TypeScript union types, Rust-style. Why `match`'s exhaustiveness requirement makes your code safer — shown through a state machine example.
+  <Card title="Ch.6: Enums & Pattern Matching" icon="list-format">
+    TypeScript union types, Rust-style. Why `match`'s exhaustiveness requirement makes your code safer; shown through a state machine example.
   </Card>
-  <Card title="Ch.7 — Collections" icon="seti:db">
+  <Card title="Ch.7: Collections" icon="seti:db">
     Array/Map/String vs Vec/HashMap/String. How ownership interacts with collections, and when to clone vs borrow.
   </Card>
-  <Card title="Ch.8 — Iterators & Closures" icon="rocket">
-    Why `.map().filter().collect()` chains compile down to the same assembly as a C for-loop — zero-cost abstractions in action.
+  <Card title="Ch.8: Iterators & Closures" icon="rocket">
+    Why `.map().filter().collect()` chains can optimize similarly to handwritten loops; zero-cost abstractions in action.
   </Card>
-  <Card title="Ch.9 — Traits in Depth" icon="star">
-    `dyn Trait`, `Display`, `From/Into`, trait objects. What TypeScript interfaces can't do — and how Rust traits fill that gap.
+  <Card title="Ch.9: Traits in Depth" icon="star">
+    `dyn Trait`, `Display`, `From/Into`, trait objects. What TypeScript interfaces can't do; and how Rust traits fill that gap.
   </Card>
-  <Card title="Ch.10 — Smart Pointers" icon="laptop">
-    Box, Rc, Arc, RefCell — when to use each, and how they map to familiar JavaScript reference patterns.
+  <Card title="Ch.10: Smart Pointers" icon="laptop">
+    Box, Rc, Arc, RefCell; when to use each, and how they map to familiar JavaScript reference patterns.
   </Card>
-  <Card title="Ch.11 — Concurrency" icon="approve-check-circle">
-    Threads, channels, Mutex, async runtimes. How Rust prevents data races at compile time — something no JS runtime can do.
+  <Card title="Ch.11: Concurrency" icon="approve-check-circle">
+    Threads, channels, Mutex, async runtimes. How Rust prevents data races at compile time; something no JS runtime can do.
   </Card>
-  <Card title="Ch.14 — Learning Roadmap" icon="moon">
+  <Card title="Ch.12: Practical Examples" icon="document">
+    Compare React with Leptos, Zod with Serde, and error handling patterns.
+  </Card>
+  <Card title="Ch.13: Testing" icon="approve-check-circle">
+    Learn built-in tests, cargo test, and documentation tests.
+  </Card>
+  <Card title="Ch.14: Learning Roadmap" icon="moon">
     A 6-month curriculum, curated resources, and tips for TypeScript developers. How to stop fighting the borrow checker and start working with it.
   </Card>
 </CardGrid>
@@ -100,7 +106,7 @@ If you avoid `any`, value the safety net that types provide, and want predictabl
 
 2. **Learn the core language** (Ch.3–5)
 
-   Rust syntax mapped 1:1 to TypeScript concepts, **Ownership & Borrowing**, and the **Cargo module system** — in sequence.
+   Rust syntax with familiar TypeScript comparisons, **Ownership & Borrowing**, and the **Cargo module system**; in sequence.
 
 3. **Master the type system** (Ch.6–9)
 
@@ -118,16 +124,16 @@ If you avoid `any`, value the safety net that types provide, and want predictabl
 
 | | TypeScript | Rust |
 |--|--|--|
-| Type safety | Compile-time (partial) | Compile-time (comprehensive) |
+| Type safety | Compile-time (partial) | Compile-time and runtime checks |
 | Null safety | `T \| null` + optional chaining | `Option<T>` + exhaustive match |
 | Error handling | `try/catch` (untyped) | `Result<T, E>` (typed, enforced) |
-| Memory | GC (automatic, with pauses) | Ownership (zero-cost) |
-| Performance | Node.js level | C/C++ level |
+| Memory | GC (automatic, with pauses) | Ownership and deterministic destruction |
+| Performance | Depends on workload and runtime | Depends on workload and optimization |
 | Concurrency safety | Checked at runtime | Data races blocked at compile time |
 
-Rust often feels like the **completed version of what TypeScript was reaching for**.
+The languages serve different goals. Rust extends static guarantees to resource management; TypeScript brings type checking to JavaScript.
 
 <Aside type="caution" title="On the learning curve">
 Ownership and the borrow checker feel like fighting the compiler at first.
-But once you win that fight, you can ship with the confidence that **if it compiles, it's correct**.
+Safe Rust rules out memory safety violations and data races, but tests are still necessary for logic errors, panics, and other runtime behavior.
 </Aside>

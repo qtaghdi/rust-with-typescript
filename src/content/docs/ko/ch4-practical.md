@@ -1,5 +1,5 @@
 ---
-title: "Ch.12 — 실전 예제"
+title: "Ch.12: 실전 예제"
 description: "React vs Leptos, Zod vs Serde, 에러 핸들링 패턴"
 ---
 
@@ -11,7 +11,7 @@ description: "React vs Leptos, Zod vs Serde, 에러 핸들링 패턴"
 
 간단한 사용자 목록/추가 UI를 두 언어로 구현합니다.
 
-### TypeScript — React
+### TypeScript: React
 
 ```typescript
 import React, { useState } from "react";
@@ -104,7 +104,7 @@ export function UserList() {
 }
 ```
 
-### Rust — Leptos
+### Rust: Leptos
 
 ```toml
 # Cargo.toml
@@ -191,7 +191,7 @@ fn UserList() -> impl IntoView {
 
 ## 4-2. JSON 파싱: Zod vs Serde
 
-### TypeScript — Zod로 타입 안전한 파싱
+### TypeScript: Zod로 타입 안전한 파싱
 
 ```typescript
 import { z } from "zod";
@@ -235,7 +235,7 @@ const user: User = { /* ... */ };
 const json = JSON.stringify(user); // 그냥 됨
 ```
 
-### Rust — Serde로 컴파일 타임 안전성
+### Rust: Serde를 이용한 런타임 역직렬화
 
 ```toml
 # Cargo.toml
@@ -346,7 +346,7 @@ struct Config {
 
 실제 서비스에서 자주 보이는 시나리오: 파일 읽기 → JSON 파싱 → DB 저장을 예로 들겠습니다.
 
-### TypeScript — try/catch 중첩 지옥
+### TypeScript: try/catch 중첩 지옥
 
 ```typescript
 import fs from "fs/promises";
@@ -356,7 +356,7 @@ interface UserData {
   email: string;
 }
 
-// 방법 1: 중첩 try/catch — 어디서 실패했는지 파악 어려움
+// 방법 1: 중첩 try/catch: 어디서 실패했는지 파악 어려움
 async function loadAndSaveUser_v1(filePath: string): Promise<void> {
   let rawData: string;
   try {
@@ -379,7 +379,7 @@ async function loadAndSaveUser_v1(filePath: string): Promise<void> {
   }
 }
 
-// 방법 2: 하나의 try/catch — 에러 구분 어려움
+// 방법 2: 하나의 try/catch: 에러 구분 어려움
 async function loadAndSaveUser_v2(filePath: string): Promise<void> {
   try {
     const rawData = await fs.readFile(filePath, "utf-8");
@@ -424,14 +424,14 @@ async function loadAndSaveUser_v3(filePath: string): Promise<void> {
 }
 ```
 
-### Rust — ? 연산자로 깔끔한 에러 체이닝
+### Rust: ? 연산자로 깔끔한 에러 체이닝
 
 ```rust
 use std::fs;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;  // 에러 정의 편의 크레이트
 
-// 에러 타입 정의 — 함수 시그니처에서 어떤 에러가 나올지 명시
+// 에러 타입 정의: 함수 시그니처에서 어떤 에러가 나올지 명시
 #[derive(Debug, Error)]
 enum AppError {
     #[error("File read failed: {0}")]
@@ -450,7 +450,7 @@ struct UserData {
     email: String,
 }
 
-// ? 연산자 체이닝 — try/catch 없이도 에러 전파
+// ? 연산자 체이닝: try/catch 없이도 에러 전파
 async fn load_and_save_user(file_path: &str) -> Result<(), AppError> {
     let raw = fs::read_to_string(file_path)?;  // io::Error → AppError::FileRead
     let user: UserData = serde_json::from_str(&raw)?;  // serde_json::Error → AppError::Parse
@@ -472,7 +472,7 @@ async fn main_handler() {
 ### 더 복잡한 시나리오: 에러 변환과 컨텍스트 추가
 
 ```typescript
-// TypeScript — 에러에 컨텍스트 추가
+// TypeScript: 에러에 컨텍스트 추가
 async function processUserFile(filePath: string): Promise<ProcessResult> {
   try {
     const user = await loadAndSaveUser_v3(filePath);
@@ -488,7 +488,7 @@ async function processUserFile(filePath: string): Promise<ProcessResult> {
 ```
 
 ```rust
-// Rust — anyhow 크레이트로 편리한 컨텍스트 추가
+// Rust: anyhow 크레이트로 편리한 컨텍스트 추가
 use anyhow::{Context, Result};  // anyhow::Result = Result<T, anyhow::Error>
 
 async fn process_user_file(file_path: &str) -> Result<ProcessResult> {

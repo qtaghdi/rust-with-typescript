@@ -1,13 +1,13 @@
 ---
-title: "Ch.7 — 컬렉션"
-description: "Array/Map/String vs Vec/HashMap/String — Rust의 컬렉션 타입 완전 정복"
+title: "Ch.7: 컬렉션"
+description: "Array/Map/String vs Vec/HashMap/String, Rust의 컬렉션 타입 완전 정복"
 ---
 
 TypeScript에서 배열, 문자열, Map을 자유자재로 다뤘다면, Rust에서도 비슷한 컬렉션 타입들이 있습니다. 다만 소유권 시스템 때문에 동작 방식이 조금 다릅니다. 이 챕터에서는 TypeScript 개발자 눈높이에서 Rust의 세 가지 핵심 컬렉션을 비교해봅니다.
 
 ---
 
-## 1. `Vec<T>` — TypeScript Array와 비교
+## 1. `Vec<T>`: TypeScript Array와 비교
 
 `Vec<T>`는 TypeScript의 `Array<T>`와 가장 비슷한 타입입니다. 힙에 데이터를 저장하며, 크기를 동적으로 늘리거나 줄일 수 있습니다.
 
@@ -58,7 +58,7 @@ if let Some(last) = arr.pop() {
 
 또한 `Vec`을 수정하려면 반드시 `mut`를 붙여야 합니다. TypeScript에서 `const arr = []`로 선언해도 `arr.push()`가 가능한 것과 다릅니다.
 
-### 읽기 — 인덱싱 vs `.get()`
+### 읽기: 인덱싱 vs `.get()`
 
 ```typescript
 // TypeScript
@@ -71,10 +71,10 @@ console.log(arr[99]);   // undefined (런타임 에러 없음)
 // Rust
 let arr = vec![10, 20, 30];
 
-// 방법 1: 직접 인덱싱 — 범위 초과 시 패닉(panic) 발생!
+// 방법 1: 직접 인덱싱: 범위 초과 시 패닉(panic) 발생!
 println!("{}", arr[1]);   // 20
 
-// 방법 2: .get() — Option<&T> 반환, 안전함
+// 방법 2: .get(): Option<&T> 반환, 안전함
 match arr.get(99) {
     Some(val) => println!("값: {}", val),
     None      => println!("범위를 벗어났습니다"),
@@ -118,7 +118,7 @@ for x in &mut arr2 {
 // arr2 == [2, 4, 6]
 ```
 
-### 슬라이스 `&[T]` — TypeScript에는 없는 개념
+### 슬라이스 `&[T]`: TypeScript에는 없는 개념
 
 Rust에는 `&[T]`라는 슬라이스 타입이 있습니다. 벡터나 배열의 일부를 복사 없이 빌려오는 방법입니다.
 
@@ -141,7 +141,7 @@ TypeScript에서 `Array.prototype.slice()`는 새 배열을 복사해서 반환�
 
 ---
 
-## 2. `String` — TypeScript string과의 차이
+## 2. `String`: TypeScript string과의 차이
 
 Rust의 문자열은 TypeScript보다 복잡합니다. 핵심은 두 가지 타입이 있다는 것입니다.
 
@@ -153,7 +153,7 @@ Rust의 문자열은 TypeScript보다 복잡합니다. 핵심은 두 가지 타�
 ### `&str` vs `String`
 
 ```typescript
-// TypeScript — 문자열은 항상 불변 값 타입
+// TypeScript: 문자열은 항상 불변 값 타입
 const greeting: string = "안녕하세요";
 let mutable = "Hello";
 mutable = mutable + " World"; // 새 문자열 생성
@@ -208,13 +208,13 @@ let s5 = format!("{}, {}!", s4, s2); // s4, s2 모두 이후에도 사용 가능
 TypeScript의 문자열은 UTF-16으로 인코딩되고, Rust의 `String`은 UTF-8로 인코딩됩니다. 때문에 Rust에서는 바이트 인덱스로 문자를 직접 가져올 수 없습니다.
 
 ```typescript
-// TypeScript — 인덱싱 가능
+// TypeScript: 인덱싱 가능
 const s = "한글";
 console.log(s[0]); // "한"
 ```
 
 ```rust
-// Rust — 인덱스 접근 불가 (컴파일 에러)
+// Rust: 인덱스 접근 불가 (컴파일 에러)
 let s = String::from("한글");
 // let c = s[0]; // 에러! String은 인덱싱 불가
 
@@ -247,7 +247,7 @@ let third = s.chars().nth(2); // Some('R')
 
 ---
 
-## 3. HashMap\<K, V\> — TypeScript Map/Record와 비교
+## 3. HashMap\<K, V\>: TypeScript Map/Record와 비교
 
 `HashMap<K, V>`는 TypeScript의 `Map<K, V>` 또는 `Record<string, V>`와 대응되는 타입입니다.
 
@@ -278,7 +278,7 @@ let map2: HashMap<&str, i32> = [("apple", 3), ("banana", 5)]
 
 `HashMap`은 표준 라이브러리에 있지만 `use`로 가져와야 합니다. `Vec`이나 `String`과 달리 자동으로 스코프에 포함되지 않습니다.
 
-### 값 읽기 — `get()` → `Option<&V>`
+### 값 읽기: `get()` → `Option<&V>`
 
 ```typescript
 // TypeScript
@@ -308,7 +308,7 @@ if let Some(count) = map.get("apple") {
 
 TypeScript의 `map.get()`은 `T | undefined`를 반환하고, Rust는 `Option<&V>`를 반환합니다. 개념은 같지만, Rust에서는 명시적으로 패턴 매칭이나 `if let`으로 처리해야 합니다.
 
-### entry API — TypeScript의 `||=` 대응
+### entry API: TypeScript의 `||=` 대응
 
 TypeScript에서 "없으면 기본값 설정, 있으면 업데이트" 패턴은 이렇게 씁니다.
 

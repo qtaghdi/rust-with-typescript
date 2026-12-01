@@ -1,6 +1,6 @@
 ---
 title: 기여하기
-description: Rust with TypeScript에 기여하는 방법 — 오류 수정, 챕터 추가, 번역
+description: Rust with TypeScript에 기여하는 방법, 오류 수정, 챕터 추가, 번역
 ---
 
 오탈자 수정부터 새 챕터 작성까지, 모든 종류의 기여를 환영합니다.
@@ -91,8 +91,8 @@ docs: lifetime 문법 설명 개선
 ## 이슈 등록
 
 GitHub 이슈 템플릿을 활용해 주세요:
-- **Content Error** — 잘못된 설명, 동작하지 않는 코드
-- **New Chapter Proposal** — 주제 제안
-- **Bug Report** — 사이트/UI 문제
+- **Content Error**: 잘못된 설명, 동작하지 않는 코드
+- **New Chapter Proposal**: 주제 제안
+- **Bug Report**: 사이트/UI 문제
 
 [이슈 등록하기 →](https://github.com/qtaghdi/rust-with-typescript/issues/new/choose)

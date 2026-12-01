@@ -4,11 +4,11 @@ Thank you for your interest in contributing! Here's how to get involved.
 
 ## Ways to Contribute
 
-- **Fix errors** — typos, incorrect code, outdated explanations
-- **Improve content** — clearer wording, better examples
-- **Add a chapter** — propose and write a new topic
-- **Translate** — English ↔ Korean, or add a new language
-- **Report issues** — broken code examples, missing sections
+- **Fix errors**: typos, incorrect code, outdated explanations
+- **Improve content**: clearer wording, better examples
+- **Add a chapter**: propose and write a new topic
+- **Translate**: English ↔ Korean, or add a new language
+- **Report issues**: broken code examples, missing sections
 
 ---
 
@@ -117,6 +117,8 @@ chore: update dependencies
 - [ ] Both English and Korean versions updated (or PR notes which is pending)
 - [ ] Runnable code blocks tested locally
 - [ ] No broken links
+- [ ] Use natural sentences instead of em dashes; preserve code and diagrams
+- [ ] Check paragraph wrapping, tables, inline code, and link affordances on narrow screens
 - [ ] Commit messages follow conventional commits style
 
 ---
@@ -124,4 +126,4 @@ chore: update dependencies
 ## Code of Conduct
 
 Be respectful. This project welcomes contributors of all experience levels.
-Constructive feedback only — no gatekeeping about language backgrounds or skill levels.
+Constructive feedback only; no gatekeeping about language backgrounds or skill levels.

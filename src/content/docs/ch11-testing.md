@@ -1,9 +1,9 @@
 ---
-title: "Ch.13 — Testing"
-description: "From Jest/Vitest to Rust's built-in tests — a complete guide to #[test] and cargo test"
+title: "Ch.13: Testing"
+description: "From Jest/Vitest to Rust's built-in tests, a complete guide to #[test] and cargo test"
 ---
 
-TypeScript developers write tests using external libraries like Jest or Vitest. Rust has a testing framework built directly into the language. No separate installation needed — you can start right away.
+TypeScript developers write tests using external libraries like Jest or Vitest. Rust has a testing framework built directly into the language. No separate installation needed; you can start right away.
 
 ## Jest vs Rust Testing Comparison
 
@@ -51,7 +51,7 @@ mod tests {
 
 The key difference: in Rust, tests live inside a `#[cfg(test)]` module in the same file. This module is only compiled when you run `cargo test`. It is not included in production builds.
 
-`use super::*` imports everything from the parent module — the same role as `import { add } from './add'` in Jest.
+`use super::*` imports everything from the parent module; the same role as `import { add } from './add'` in Jest.
 
 ## Assertion Macros
 
@@ -322,7 +322,7 @@ test src/lib.rs - add (line 5) ... ok
 test src/lib.rs - safe_divide (line 19) ... ok
 ```
 
-Documentation and tests stay in sync. If the code changes and a doc example breaks, the test fails — stale documentation examples are caught naturally.
+Documentation and tests stay in sync. If the code changes and a doc example breaks, the test fails; stale documentation examples are caught naturally.
 
 ## Practical Example: Calculator Tests
 
@@ -526,4 +526,4 @@ Integration tests (in the `tests/` directory) are the same as using the library 
 
 ## What's Next
 
-The next chapter covers a 6-month learning roadmap and recommended resources. It guides you on how to deepen your knowledge of the core Rust concepts covered so far — in what order and with what materials.
+The next chapter covers a 6-month learning roadmap and recommended resources. It guides you on how to deepen your knowledge of the core Rust concepts covered so far; in what order and with what materials.

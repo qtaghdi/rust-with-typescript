@@ -1,6 +1,6 @@
 ---
-title: "Ch.10 — Smart Pointers"
-description: Box, Rc, Arc, RefCell — Rust's core tools for safe memory control
+title: "Ch.10: Smart Pointers"
+description: Box, Rc, Arc, RefCell, Rust's core tools for safe memory control
 ---
 
 TypeScript has only one kind of reference. Every object lives on the heap, and the GC manages it all automatically.
@@ -20,7 +20,7 @@ There are three situations that a plain reference `&T` cannot handle:
 
 ---
 
-## Box&lt;T&gt; — Storing a Single Value on the Heap
+## Box&lt;T&gt;: Storing a Single Value on the Heap
 
 `Box<T>` is the simplest smart pointer in Rust. It places a value on the heap while the Box itself lives on the stack.
 
@@ -122,9 +122,9 @@ fn main() {
 
 ---
 
-## Rc&lt;T&gt; — Shared Ownership in a Single Thread
+## Rc&lt;T&gt;: Shared Ownership in a Single Thread
 
-`Rc` stands for Reference Counting. It works the same way Python and Swift manage memory — it counts references and frees memory when the count reaches zero.
+`Rc` stands for Reference Counting. It works the same way Python and Swift manage memory; it counts references and frees memory when the count reaches zero.
 
 :::note
 `Rc<T>` is **single-threaded only**. Use `Arc<T>` for multithreaded scenarios.
@@ -158,7 +158,7 @@ Data wrapped in `Rc<T>` is immutable. Because multiple references exist, simulta
 
 ---
 
-## RefCell&lt;T&gt; — Runtime Borrow Checking
+## RefCell&lt;T&gt;: Runtime Borrow Checking
 
 Rust's borrow checker operates at compile time. But sometimes **you only know at runtime** whether a particular borrow is safe.
 
@@ -201,7 +201,7 @@ fn main() {
 
 ---
 
-## Rc&lt;RefCell&lt;T&gt;&gt; — Shared + Mutable Pattern
+## Rc&lt;RefCell&lt;T&gt;&gt;: Shared + Mutable Pattern
 
 The core pattern for "shared from multiple places while also allowing mutation" in a single thread.
 
@@ -250,7 +250,7 @@ Because of Rust's ownership and borrow rules, the explicit `Rc<RefCell<T>>` patt
 
 ---
 
-## Arc&lt;T&gt; — Multithreaded Sharing
+## Arc&lt;T&gt;: Multithreaded Sharing
 
 The thread-safe version of `Rc<T>`. While `Rc` increments its count with plain operations, `Arc` uses **atomic operations**.
 
