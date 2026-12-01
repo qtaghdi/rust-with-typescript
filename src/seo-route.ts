@@ -45,6 +45,18 @@ export const onRequest = defineRouteMiddleware((context) => {
   const title = titles[path];
   if (!title || route.isFallback) return;
 
+  // Cloudflare's public beacon identifier is scoped to the production hostname.
+  if (context.url.hostname === 'rust-with-typescript.qtaghdi.workers.dev') {
+    route.head.push({
+      tag: 'script',
+      attrs: {
+        type: 'module',
+        src: 'https://static.cloudflareinsights.com/beacon.min.js',
+        'data-cf-beacon': JSON.stringify({ token: '496e73a57f464779a81239591ef5b5cf' }),
+      },
+    });
+  }
+
   const lang = path.startsWith('/ko/') ? 'ko' : 'en';
   const description = route.entry.data.description ?? '';
   const homepage = path === '/' || path === '/ko/';
