@@ -1,15 +1,15 @@
 ---
-title: "Ch.4 — Ownership & Borrowing"
-description: "Stack vs heap, move semantics, borrow checker, lifetimes — why Rust's ownership rules exist and how they map to JavaScript's garbage collector"
+title: "Ch.4: Ownership & Borrowing"
+description: "Stack vs heap, move semantics, borrow checker, lifetimes, why Rust's ownership rules exist and how they map to JavaScript's garbage collector"
 ---
 
-When first learning Rust, this is the part where most people get stuck. Many give up after battling the Borrow Checker. But these concepts aren't "Rust being weird" — they're a systematic approach to managing memory safely. Let's walk through it step by step.
+When first learning Rust, this is the part where most people get stuck. Many give up after battling the Borrow Checker. But these concepts aren't "Rust being weird"; they're a systematic approach to managing memory safely. Let's walk through it step by step.
 
 ---
 
 ## 3-1. Memory Basics: Stack, Heap, and GC
 
-To understand Rust's Ownership, you first need to understand how memory works. As a JavaScript developer, this may be something you've never had to think about directly — but let's cover it here.
+To understand Rust's Ownership, you first need to understand how memory works. As a JavaScript developer, this may be something you've never had to think about directly; but let's cover it here.
 
 ### Stack: Fast and Predictable Memory
 
@@ -93,7 +93,7 @@ fn main() {
 
 ## 3-2. The 3 Rules of Ownership
 
-Rust's [Ownership](/glossary/#메모리--소유권) system is built on exactly three rules.
+Rust's [Ownership](/glossary/#memory--ownership) system is built on exactly three rules.
 
 ### Rule 1: Every value has an owner
 
@@ -104,7 +104,7 @@ let s = String::from("hello"); // s is the owner of "hello"
 ### Rule 2: There can only be one owner at a time
 
 ```typescript
-// TypeScript — copying is free
+// TypeScript: copying is free
 let a = "hello";
 let b = a;       // both a and b point to "hello"
 console.log(a);  // OK
@@ -112,7 +112,7 @@ console.log(b);  // OK
 ```
 
 ```rust
-// Rust — ownership is transferred (move)
+// Rust: ownership is transferred (move)
 let a = String::from("hello");
 let b = a;       // ownership of "hello" is moved from a to b
 // println!("{}", a); // compile error! a is no longer the owner
@@ -123,7 +123,7 @@ This is the first case of "it works in JS but not in Rust."
 
 In Rust, `let b = a;` is not a simple copy. The **ownership of the heap value moves from a to b**. After that, a is no longer valid.
 
-> Why does this happen? If both a and b pointed to the same heap memory, they would both try to free the same memory when going out of scope — a **double free** bug. Rust eliminates this at the root by enforcing single ownership.
+> Why does this happen? If both a and b pointed to the same heap memory, they would both try to free the same memory when going out of scope; a **double free** bug. Rust eliminates this at the root by enforcing single ownership.
 
 Primitive types stored on the stack (`i32`, `f64`, `bool`, `char`) are cheap to copy, so **[Copy](/glossary/#clone-vs-copy)** happens instead of Move.
 
@@ -149,7 +149,7 @@ fn main() {
 ### Passing Values to Functions
 
 ```typescript
-// TypeScript — can still use original after passing to function
+// TypeScript: can still use original after passing to function
 function printUser(user: User): void {
   console.log(user.name);
 }
@@ -160,7 +160,7 @@ console.log(user.name); // still usable
 ```
 
 ```rust
-// Rust — ownership moves into the function
+// Rust: ownership moves into the function
 fn print_user(user: User) {    // ownership of user moves into this function
     println!("{}", user.name);
 } // user is dropped when function ends
@@ -181,7 +181,7 @@ The solution to this problem is **Borrowing**, covered in the next section.
 ### Immutable Reference: `&T`
 
 ```typescript
-// TypeScript — objects are passed by reference (by default)
+// TypeScript: objects are passed by reference (by default)
 function printUser(user: User): void {
   console.log(user.name);
   // modifying user here would also modify the original (it's a reference)
@@ -193,7 +193,7 @@ console.log(user.name); // OK
 ```
 
 ```rust
-// Rust — explicitly pass a reference (&)
+// Rust: explicitly pass a reference (&)
 fn print_user(user: &User) {  // receives a reference, not ownership
     println!("{}", user.name);
     // user.name = "Bob".to_string(); // error: cannot modify through an immutable reference
@@ -217,7 +217,7 @@ println!("{} {} {}", r1, r2, r3); // OK: multiple immutable references are fine
 ### Mutable Reference: `&mut T`
 
 ```typescript
-// TypeScript — modifying an object inside a function
+// TypeScript: modifying an object inside a function
 function updateUser(user: User): void {
   user.name = "Bob"; // original is also modified
 }
@@ -228,7 +228,7 @@ console.log(user.name); // "Bob"
 ```
 
 ```rust
-// Rust — explicit mutable reference
+// Rust: explicit mutable reference
 fn update_user(user: &mut User) {
     user.name = "Bob".to_string(); // OK: can modify through a mutable reference
 }
@@ -250,7 +250,7 @@ r1.push_str(" world");
 println!("{}", r1); // OK
 ```
 
-### Why These Restrictions? — Preventing Data Races
+### Why These Restrictions?: Preventing Data Races
 
 ```
 What if multiple mutable references existed simultaneously?
@@ -266,15 +266,15 @@ Rust's rules:
 
 | Situation | TypeScript | Rust |
 |------|-----------|------|
-| Read-only reference | No restriction | `&T` — multiple allowed |
-| Mutable reference | No restriction | `&mut T` — only one at a time |
+| Read-only reference | No restriction | `&T`; multiple allowed |
+| Mutable reference | No restriction | `&mut T`; only one at a time |
 | Mixed immutable + mutable | No restriction | Cannot coexist |
 | Original validity | Implicit | Guaranteed by compiler |
 
 ### Preventing Dangling References
 
 ```typescript
-// TypeScript — this situation can occur at runtime
+// TypeScript: this situation can occur at runtime
 function getRef(): { value: string } {
   const obj = { value: "hello" };
   return obj; // return a reference
@@ -283,7 +283,7 @@ function getRef(): { value: string } {
 ```
 
 ```rust
-// Rust — prevented at compile time
+// Rust: prevented at compile time
 fn get_ref() -> &String {
     let s = String::from("hello");
     &s  // compile error! s is dropped at end of this scope, cannot return a reference to it
@@ -300,7 +300,7 @@ fn get_string() -> String {
 
 ## 3-4. A Taste of Lifetimes
 
-[Lifetimes](/glossary/#메모리--소유권) are the concept most people find hardest in Rust. Before going deep, let's just grasp the core idea.
+[Lifetimes](/glossary/#memory--ownership) are the concept most people find hardest in Rust. Before going deep, let's just grasp the core idea.
 
 ### What Is a Lifetime?
 
@@ -355,7 +355,7 @@ fn main() {
 TypeScript has no concept of Lifetimes. JavaScript's GC tracks reference relationships and keeps objects that are "still referenced" in memory.
 
 ```typescript
-// TypeScript — GC manages reference lifetimes
+// TypeScript: GC manages reference lifetimes
 function longest(a: string, b: string): string {
   return a.length > b.length ? a : b;
 }
@@ -404,7 +404,7 @@ Rust's Ownership system feels frustrating at first. You have to unlearn the habi
 - Prevents **data races** at compile time
 - Eliminates classic bugs like **null pointer dereferences**, **use-after-free**, and **double-free**
 
-When you're exhausted from fighting the Borrow Checker, remember: these rules aren't trying to make your life difficult — they're making your code safe. Once you get used to it, you'll find it hard to go back to languages without a Borrow Checker.
+When you're exhausted from fighting the Borrow Checker, remember: these rules aren't trying to make your life difficult; they're making your code safe. Once you get used to it, you'll find it hard to go back to languages without a Borrow Checker.
 
 ---
 
@@ -440,7 +440,7 @@ fn main() {
 
 ## Exercises
 
-1. Write code that passes a `String` to a function and tries to use it again afterward — then see the compile error.
+1. Write code that passes a `String` to a function and tries to use it again afterward; then see the compile error.
 2. Change the same code to use a `&str` reference and resolve the error.
 
 ## Chapter Connections

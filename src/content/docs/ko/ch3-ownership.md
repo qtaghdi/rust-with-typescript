@@ -1,5 +1,5 @@
 ---
-title: "Ch.4 — Ownership & Borrowing"
+title: "Ch.4: Ownership & Borrowing"
 description: "Rust의 메모리 모델과 소유권 시스템"
 ---
 
@@ -93,7 +93,7 @@ fn main() {
 
 ## 3-2. Ownership의 3가지 규칙
 
-Rust의 [Ownership](/glossary/#메모리--소유권) 시스템은 딱 세 가지 규칙으로 이루어집니다.
+Rust의 [Ownership](/ko/glossary/#메모리--소유권) 시스템은 딱 세 가지 규칙으로 이루어집니다.
 
 ### 규칙 1: 모든 값은 소유자(owner)가 있다
 
@@ -104,7 +104,7 @@ let s = String::from("hello"); // s가 "hello"의 소유자
 ### 규칙 2: 소유자는 동시에 하나만 존재한다
 
 ```typescript
-// TypeScript — 복사가 자유로움
+// TypeScript: 복사가 자유로움
 let a = "hello";
 let b = a;       // a와 b 모두 "hello"를 가리킴
 console.log(a);  // OK
@@ -112,7 +112,7 @@ console.log(b);  // OK
 ```
 
 ```rust
-// Rust — 소유권 이전(move)
+// Rust: 소유권 이전(move)
 let a = String::from("hello");
 let b = a;       // "hello"의 소유권이 a에서 b로 이전됨
 // println!("{}", a); // 컴파일 에러! a는 더 이상 소유자가 아님
@@ -125,7 +125,7 @@ Rust에서 `let b = a;`는 단순 복사가 아닙니다. 힙에 있는 값의 *
 
 > 왜 이렇게 할까요? a와 b 둘 다 같은 힙 메모리를 가리킨다면, 둘 다 스코프를 벗어날 때 같은 메모리를 두 번 해제하는 **double free** 버그가 생깁니다. Rust는 이를 소유자가 하나라는 규칙으로 원천 차단합니다.
 
-스택에 저장되는 기본 타입(`i32`, `f64`, `bool`, `char`)은 복사가 저렴하므로 Move 대신 **[Copy](/glossary/#clone-vs-copy)**가 일어납니다.
+스택에 저장되는 기본 타입(`i32`, `f64`, `bool`, `char`)은 복사가 저렴하므로 Move 대신 **[Copy](/ko/glossary/#clone-vs-copy)**가 일어납니다.
 
 ```rust
 let x: i32 = 5;
@@ -149,7 +149,7 @@ fn main() {
 ### 함수에 값을 넘길 때
 
 ```typescript
-// TypeScript — 함수에 넘겨도 원본 사용 가능
+// TypeScript: 함수에 넘겨도 원본 사용 가능
 function printUser(user: User): void {
   console.log(user.name);
 }
@@ -160,7 +160,7 @@ console.log(user.name); // 여전히 사용 가능
 ```
 
 ```rust
-// Rust — 소유권이 함수로 이동됨
+// Rust: 소유권이 함수로 이동됨
 fn print_user(user: User) {    // user의 소유권이 이 함수로 이동
     println!("{}", user.name);
 } // 함수가 끝나면 user drop
@@ -181,7 +181,7 @@ print_user(user);            // 소유권 이전
 ### 불변 참조 (Immutable Reference): `&T`
 
 ```typescript
-// TypeScript — 객체는 참조로 전달됨 (기본)
+// TypeScript: 객체는 참조로 전달됨 (기본)
 function printUser(user: User): void {
   console.log(user.name);
   // user를 수정하면 원본도 수정됨 (참조이므로)
@@ -193,7 +193,7 @@ console.log(user.name); // OK
 ```
 
 ```rust
-// Rust — 명시적으로 참조를 전달 (&)
+// Rust: 명시적으로 참조를 전달 (&)
 fn print_user(user: &User) {  // 소유권이 아닌 참조를 받음
     println!("{}", user.name);
     // user.name = "Bob".to_string(); // 에러: 불변 참조로는 수정 불가
@@ -217,7 +217,7 @@ println!("{} {} {}", r1, r2, r3); // OK: 불변 참조는 여러 개 가능
 ### 가변 참조 (Mutable Reference): `&mut T`
 
 ```typescript
-// TypeScript — 함수 안에서 객체 수정
+// TypeScript: 함수 안에서 객체 수정
 function updateUser(user: User): void {
   user.name = "Bob"; // 원본도 수정됨
 }
@@ -228,7 +228,7 @@ console.log(user.name); // "Bob"
 ```
 
 ```rust
-// Rust — 가변 참조 명시
+// Rust: 가변 참조 명시
 fn update_user(user: &mut User) {
     user.name = "Bob".to_string(); // OK: 가변 참조로는 수정 가능
 }
@@ -250,7 +250,7 @@ r1.push_str(" world");
 println!("{}", r1); // OK
 ```
 
-### 왜 이런 제약이 있을까? — 데이터 레이스 방지
+### 왜 이런 제약이 있을까?: 데이터 레이스 방지
 
 ```
 동시에 가변 참조가 여러 개라면?
@@ -266,15 +266,15 @@ Rust의 규칙:
 
 | 상황 | TypeScript | Rust |
 |------|-----------|------|
-| 읽기만 하는 참조 | 제한 없음 | `&T` — 여러 개 가능 |
-| 수정 가능한 참조 | 제한 없음 | `&mut T` — 동시에 하나만 |
+| 읽기만 하는 참조 | 제한 없음 | `&T`, 여러 개 가능 |
+| 수정 가능한 참조 | 제한 없음 | `&mut T`, 동시에 하나만 |
 | 불변+가변 혼용 | 제한 없음 | 동시 존재 불가 |
 | 원본 유효성 | 암묵적 | 컴파일러가 보장 |
 
 ### Dangling Reference 방지
 
 ```typescript
-// TypeScript — 이런 상황이 런타임에 생길 수 있음
+// TypeScript: 이런 상황이 런타임에 생길 수 있음
 function getRef(): { value: string } {
   const obj = { value: "hello" };
   return obj; // 참조를 반환
@@ -283,7 +283,7 @@ function getRef(): { value: string } {
 ```
 
 ```rust
-// Rust — 컴파일 에러로 방지
+// Rust: 컴파일 에러로 방지
 fn get_ref() -> &String {
     let s = String::from("hello");
     &s  // 컴파일 에러! s가 이 함수 스코프에서 drop되는데 참조를 반환할 수 없음
@@ -300,7 +300,7 @@ fn get_string() -> String {
 
 ## 3-4. Lifetimes 맛보기
 
-[Lifetime(수명)](/glossary/#메모리--소유권)은 Rust에서 가장 어렵게 느껴지는 개념입니다. 깊이 들어가기 전에 핵심 아이디어만 잡겠습니다.
+[Lifetime(수명)](/ko/glossary/#메모리--소유권)은 Rust에서 가장 어렵게 느껴지는 개념입니다. 깊이 들어가기 전에 핵심 아이디어만 잡겠습니다.
 
 ### Lifetime이 뭔가요?
 
@@ -355,7 +355,7 @@ fn main() {
 TypeScript에는 Lifetime 개념이 없습니다. JavaScript의 GC가 참조 관계를 추적하여 "아직 참조되는" 객체를 메모리에 유지하기 때문입니다.
 
 ```typescript
-// TypeScript — GC가 참조 수명을 관리
+// TypeScript: GC가 참조 수명을 관리
 function longest(a: string, b: string): string {
   return a.length > b.length ? a : b;
 }

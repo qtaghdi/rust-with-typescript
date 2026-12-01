@@ -2,11 +2,17 @@
 
 .sl-markdown-content {
   line-height: 1.85;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+
+  p, li, blockquote, td {
+    text-wrap: pretty;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
 
   h2 {
-    border-bottom: 2px solid var(--sl-color-accent);
-    padding-bottom: 0.3em;
     margin-top: 2.5rem;
   }
 
@@ -20,7 +26,8 @@
     border-radius: 4px;
     padding: 0.1em 0.4em;
     font-size: 0.87em;
-    word-break: break-all;
+    word-break: normal;
+    overflow-wrap: anywhere;
   }
 
   // Table
@@ -70,16 +77,19 @@
   // Links
   a {
     color: var(--sl-color-accent);
-    text-decoration-color: color-mix(in srgb, var(--sl-color-accent) 35%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-skip-ink: auto;
+    text-decoration-color: currentColor;
 
     &:hover {
       color: var(--sl-color-accent-high);
       text-decoration-color: var(--sl-color-accent);
     }
 
-    // Links containing inline code — highlight border on hover
+    // Inline-code links keep a visible link affordance
     &:has(code) {
-      text-decoration: none;
+      text-decoration: underline;
 
       &:hover code {
         border-color: var(--sl-color-accent);
@@ -92,6 +102,7 @@
 // Korean pages only
 :lang(ko) .sl-markdown-content {
   word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 [data-theme='dark'] .sl-markdown-content {
@@ -107,8 +118,8 @@
   border-left-width: 3px;
 }
 
-// Hide heading anchor links
-.sl-anchor-link { display: none !important; }
+// Preserve heading permalink accessibility; do not underline the anchor icon.
+.sl-markdown-content .sl-anchor-link { text-decoration: none; }
 
 // Prev/next navigation
 .pagination-links a {

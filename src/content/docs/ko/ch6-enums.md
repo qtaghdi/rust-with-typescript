@@ -1,5 +1,5 @@
 ---
-title: "Ch.6 — Enum & 패턴 매칭"
+title: "Ch.6: Enum & 패턴 매칭"
 description: "TypeScript union type vs Rust enum, 그리고 match의 힘"
 ---
 
@@ -11,14 +11,14 @@ Rust의 `enum`은 그 개념을 한 단계 더 밀어붙인 것입니다. 그리
 
 ---
 
-## 6-1. Union Type vs Enum — 기본 비교
+## 6-1. Union Type vs Enum: 기본 비교
 
 TypeScript에서 "이 값은 여러 타입 중 하나다"라고 표현할 때는 union type을 씁니다. Rust에서는 같은 개념을 `enum`으로 표현하는데, 생김새는 비슷하지만 동작 방식이 다릅니다.
 
 ### TypeScript: union type
 
 ```typescript
-// TypeScript — 방향을 나타내는 union type
+// TypeScript: 방향을 나타내는 union type
 type Direction = "North" | "South" | "East" | "West";
 
 function move(dir: Direction): string {
@@ -34,7 +34,7 @@ string literal union을 쓰면 허용된 값만 들어올 수 있습니다. 하�
 ### Rust: enum
 
 ```rust
-// Rust — 방향을 나타내는 enum
+// Rust: 방향을 나타내는 enum
 enum Direction {
     North,
     South,
@@ -100,7 +100,7 @@ println!("{}", dir.is_vertical()); // true
 
 ---
 
-## 6-2. Enum에 데이터 담기 — Discriminated Union vs Rust Enum with Data
+## 6-2. Enum에 데이터 담기: Discriminated Union vs Rust Enum with Data
 
 이 부분이 Rust enum이 TypeScript union보다 훨씬 강력한 이유입니다.
 
@@ -110,7 +110,7 @@ TypeScript에서 각 케이스가 다른 데이터를 가져야 할 때 discrimi
 `kind` 또는 `type` 같은 공통 필드로 어떤 케이스인지 구분하는 방식입니다.
 
 ```typescript
-// TypeScript — discriminated union으로 도형 표현
+// TypeScript: discriminated union으로 도형 표현
 type Shape =
   | { kind: "circle"; radius: number }
   | { kind: "rectangle"; width: number; height: number }
@@ -143,7 +143,7 @@ Rust에서는 각 enum variant에 데이터를 직접 담을 수 있습니다.
 `kind` 같은 구분자 필드가 따로 필요 없습니다.
 
 ```rust
-// Rust — enum variant에 데이터를 직접 담기
+// Rust: enum variant에 데이터를 직접 담기
 enum Shape {
     Circle { radius: f64 },
     Rectangle { width: f64, height: f64 },
@@ -230,14 +230,14 @@ fn main() {
 
 ---
 
-## 6-3. [`match`](/glossary/#변수--제어-흐름) 표현식 — TypeScript switch vs Rust match
+## 6-3. [`match`](/ko/glossary/#변수--제어-흐름) 표현식: TypeScript switch vs Rust match
 
 ### TypeScript: switch 문
 
 TypeScript의 `switch`는 JavaScript에서 물려받은 문(statement)입니다. 값을 반환하려면 변수에 담아야 하고, `break`를 빠뜨리면 fall-through가 발생합니다.
 
 ```typescript
-// TypeScript — switch 문
+// TypeScript: switch 문
 type Color = "red" | "green" | "blue";
 
 function colorToHex(color: Color): string {
@@ -269,7 +269,7 @@ Rust의 `match`는 **표현식(expression)** 입니다.
 값을 직접 반환하고, 모든 케이스를 빠짐없이 처리해야만 컴파일됩니다.
 
 ```rust
-// Rust — match 표현식
+// Rust: match 표현식
 enum Color {
     Red,
     Green,
@@ -423,14 +423,14 @@ TypeScript 쪽은 `p.kind` 체크와 프로퍼티 접근이 분리되어 있고,
 
 ---
 
-## 6-4. Option\<T\>와 match — null 안전성의 핵심
+## 6-4. Option\<T\>와 match: null 안전성의 핵심
 
-Ch.2에서 잠깐 봤던 [`Option<T>`](/glossary/#타입-시스템)를 이제 더 깊이 살펴봅니다. Rust에는 `null`이나 `undefined`가 없습니다. "값이 없을 수 있다"는 상황은 항상 `Option<T>`로 표현합니다.
+Ch.2에서 잠깐 봤던 [`Option<T>`](/ko/glossary/#타입-시스템)를 이제 더 깊이 살펴봅니다. Rust에는 `null`이나 `undefined`가 없습니다. "값이 없을 수 있다"는 상황은 항상 `Option<T>`로 표현합니다.
 
 ### TypeScript: null / undefined
 
 ```typescript
-// TypeScript — null이 여기저기 숨어있을 수 있음
+// TypeScript: null이 여기저기 숨어있을 수 있음
 function findUser(id: number): { name: string } | null {
   if (id === 1) {
     return { name: "Alice" };
@@ -457,7 +457,7 @@ TypeScript strict 모드에서는 null 체크를 강제하지만, `as any`나 `!
 ### Rust: Option\<T\>
 
 ```rust
-// Rust — "값이 없을 수 있음"을 타입으로 표현
+// Rust: "값이 없을 수 있음"을 타입으로 표현
 struct User {
     name: String,
 }
@@ -472,7 +472,7 @@ fn find_user(id: u32) -> Option<User> {
 
 let user = find_user(2); // Option<User> 타입
 
-// Option을 무시하고 값을 쓸 수 없음 — 컴파일 에러
+// Option을 무시하고 값을 쓸 수 없음: 컴파일 에러
 // println!("{}", user.name);
 
 // match로 명시적 처리
@@ -540,7 +540,7 @@ if (maybeName !== null) {
 
 ---
 
-## 6-5. if let — match의 단축 문법
+## 6-5. if let: match의 단축 문법
 
 값이 하나의 특정 패턴일 때만 처리하고, 나머지는 무시하고 싶을 때가 있습니다. `match`를 쓰면 None 케이스도 명시해야 해서 조금 장황해집니다.
 
@@ -669,14 +669,14 @@ if (cfg.host !== null && cfg.port !== null) {
 
 ---
 
-## 6-6. 실전: 상태 머신 — HTTP 요청 상태
+## 6-6. 실전: 상태 머신: HTTP 요청 상태
 
 이제까지 배운 것을 모아서 실전 예제를 만들어봅니다. HTTP 요청의 상태를 표현하는 상태 머신입니다. 프론트엔드 개발에서 아주 흔한 패턴입니다.
 
 ### TypeScript 구현
 
 ```typescript
-// TypeScript — HTTP 요청 상태 관리
+// TypeScript: HTTP 요청 상태 관리
 
 // 상태 정의
 type RequestState<T> =
@@ -768,7 +768,7 @@ console.log(renderState(state)); // 완료! 사용자: Alice (...)
 ### Rust 구현
 
 ```rust
-// Rust — HTTP 요청 상태 관리
+// Rust: HTTP 요청 상태 관리
 
 use std::time::SystemTime;
 
@@ -780,7 +780,7 @@ struct User {
     email: String,
 }
 
-// 상태 enum — 각 variant에 데이터를 직접 담음
+// 상태 enum: 각 variant에 데이터를 직접 담음
 #[derive(Debug)]
 enum RequestState {
     Pending,
@@ -904,15 +904,15 @@ Rust의 `enum`과 `match`는 TypeScript의 discriminated union과 `switch`에서
 
 **핵심 포인트:**
 
-1. **Rust enum은 진짜 타입이다** — variant에 데이터를 직접 담을 수 있고, 메서드도 붙일 수 있습니다.
+1. **Rust enum은 진짜 타입이다**, variant에 데이터를 직접 담을 수 있고, 메서드도 붙일 수 있습니다.
 
-2. **match는 exhaustive가 기본이다** — 케이스를 빠뜨리면 컴파일 자체가 안 됩니다. `default: never` 보일러플레이트가 필요 없습니다.
+2. **match는 exhaustive가 기본이다**, 케이스를 빠뜨리면 컴파일 자체가 안 됩니다. `default: never` 보일러플레이트가 필요 없습니다.
 
-3. **Option\<T\>은 null의 안전한 대체재다** — `null`이나 `undefined` 대신 `Option<T>`를 쓰면 컴파일러가 null 처리를 강제합니다.
+3. **Option\<T\>은 null의 안전한 대체재다**, `null`이나 `undefined` 대신 `Option<T>`를 쓰면 컴파일러가 null 처리를 강제합니다.
 
-4. **if let은 match의 단축 문법이다** — 하나의 케이스만 관심 있을 때 쓰면 코드가 간결해집니다.
+4. **if let은 match의 단축 문법이다**, 하나의 케이스만 관심 있을 때 쓰면 코드가 간결해집니다.
 
-5. **상태 머신은 enum과 match의 최고 활용 사례다** — 상태 전환의 안전성을 컴파일 타임에 보장할 수 있습니다.
+5. **상태 머신은 enum과 match의 최고 활용 사례다**, 상태 전환의 안전성을 컴파일 타임에 보장할 수 있습니다.
 
 TypeScript에서 discriminated union 패턴을 자주 써봤다면, Rust의 enum과 match는 그 패턴을 언어 레벨에서 제대로 지원하는 것처럼 느껴질 것입니다. 한 번 익숙해지면 TypeScript로 돌아갔을 때 exhaustive 검사의 부재가 오히려 불안하게 느껴질 정도입니다.
 

@@ -1,9 +1,9 @@
 ---
-title: "Ch.5 — Cargo & Module System"
-description: "From npm/package.json to Cargo.toml — a complete guide to Rust's package manager and module system"
+title: "Ch.5: Cargo & Module System"
+description: "From npm/package.json to Cargo.toml, a complete guide to Rust's package manager and module system"
 ---
 
-For TypeScript developers, npm/yarn is part of daily life. Installing dependencies, running scripts, building — all handled through npm. Rust's **[Cargo](/glossary/#패키지--도구)** is the official package manager and build tool that covers all of that, in a far more integrated way. Think of it as npm + tsc + jest + typedoc rolled into one. And Cargo isn't just a tool — it's tightly coupled with Rust's **module system**.
+For TypeScript developers, npm/yarn is part of daily life. Installing dependencies, running scripts, building; all handled through npm. Rust's **[Cargo](/glossary/#packages--tools)** is the official package manager and build tool that covers all of that, in a far more integrated way. Think of it as npm + tsc + jest + typedoc rolled into one. And Cargo isn't just a tool; it's tightly coupled with Rust's **module system**.
 
 ---
 
@@ -20,7 +20,7 @@ For TypeScript developers, npm/yarn is part of daily life. Installing dependenci
 | Lint/format | `eslint` / `prettier` | `cargo clippy` / `cargo fmt` |
 | Package registry | npmjs.com | crates.io |
 
-The biggest advantage Cargo has over npm is **official integration**. No need to separately configure jest, prettier, or eslint — testing and formatting are built in from the start.
+The biggest advantage Cargo has over npm is **official integration**. No need to separately configure jest, prettier, or eslint; testing and formatting are built in from the start.
 
 ---
 
@@ -94,13 +94,13 @@ A few differences stand out.
 
 ### Key Command Descriptions
 
-**`cargo run`** — Compiles and immediately runs the project. Similar to `npm run dev`, but no separate script setup is needed.
+**`cargo run`**: Compiles and immediately runs the project. Similar to `npm run dev`, but no separate script setup is needed.
 
-**`cargo build --release`** — Unlike a development build (`cargo build`), this compiles with maximum optimization. Both file size and execution speed improve significantly. Always use this before deploying to production.
+**`cargo build --release`**: Unlike a development build (`cargo build`), this compiles with maximum optimization. Both file size and execution speed improve significantly. Always use this before deploying to production.
 
-**[`cargo clippy`](/glossary/#패키지--도구)** — Rust's official linter. It offers rich advice about writing more idiomatic Rust. It's far more proactive about code quality than TypeScript's ESLint.
+**[`cargo clippy`](/glossary/#packages--tools)**: Rust's official linter. It offers rich advice about writing more idiomatic Rust. It's far more proactive about code quality than TypeScript's ESLint.
 
-**`cargo doc --open`** — Automatically generates HTML documentation from code comments (`///`) and opens it in the browser. Documentation for dependencies is included as well.
+**`cargo doc --open`**: Automatically generates HTML documentation from code comments (`///`) and opens it in the browser. Documentation for dependencies is included as well.
 
 ---
 
@@ -113,10 +113,10 @@ A few differences stand out.
 npm create vite@latest my-app
 npx create-next-app@latest my-app
 
-# Rust — executable binary project
+# Rust: executable binary project
 cargo new my-project
 
-# Rust — library project
+# Rust: library project
 cargo new --lib my-lib
 ```
 
@@ -206,7 +206,7 @@ fn main() {
 
 TypeScript's `import` references file paths directly, but Rust's `use` references **module paths**. The module path `math` only exists once `mod math` has been declared.
 
-### The pub Keyword — Access Control
+### The pub Keyword: Access Control
 
 Just as something without `export` in TypeScript is inaccessible outside its file, something without `pub` in Rust is inaccessible outside its module.
 
@@ -351,7 +351,7 @@ fn main() {
 }
 ```
 
-`use serde::Serialize` follows the same pattern as TypeScript's `import { Serialize } from 'serde'`. However, in Rust, `use` alone is not enough — the dependency must first be registered in `Cargo.toml`.
+`use serde::Serialize` follows the same pattern as TypeScript's `import { Serialize } from 'serde'`. However, in Rust, `use` alone is not enough; the dependency must first be registered in `Cargo.toml`.
 
 ---
 
@@ -372,7 +372,7 @@ Use a Cargo workspace when you want to manage multiple crates in a single reposi
 ```
 
 ```toml
-# Cargo.toml (root — Cargo workspace)
+# Cargo.toml (root: Cargo workspace)
 [workspace]
 members = [
     "crates/core",
@@ -420,13 +420,13 @@ All crates in a workspace share a single `Cargo.lock`, so there are no dependenc
 
 ## Summary
 
-- **Cargo = npm + tsc + jest + prettier + typedoc** — all Rust ecosystem build tools unified in one.
-- **Cargo.toml = package.json** — defines project metadata and dependencies.
-- **crates.io = npmjs.com** — Rust's official package registry.
+- **Cargo = npm + tsc + jest + prettier + typedoc**: all Rust ecosystem build tools unified in one.
+- **Cargo.toml = package.json**: defines project metadata and dependencies.
+- **crates.io = npmjs.com**: Rust's official package registry.
 - **Creating a file does not automatically make it a module.** You must explicitly register it with `mod name;`.
-- **Without `pub`, a module's contents are inaccessible from outside** — equivalent to TypeScript's `export`.
+- **Without `pub`, a module's contents are inaccessible from outside**: equivalent to TypeScript's `export`.
 - **`use` is similar to `import`, but** uses module paths, not file paths.
-- **Cargo workspace = npm workspaces** — monorepo structure is officially supported.
+- **Cargo workspace = npm workspaces**: monorepo structure is officially supported.
 
 ---
 
@@ -444,7 +444,7 @@ mod greet {
         format!("Goodbye, {}!", name)
     }
 
-    // no pub — inaccessible from outside the module
+    // no pub: inaccessible from outside the module
     fn internal_helper() -> &'static str {
         "this can only be used inside the module"
     }
@@ -487,7 +487,7 @@ fn main() {
 ### 1. Trying to use `use` without declaring `mod` first
 
 ```rust
-// ❌ Wrong — even if math.rs exists, without a mod declaration it's a compile error
+// ❌ Wrong: even if math.rs exists, without a mod declaration it's a compile error
 use math::add;
 
 fn main() {
@@ -497,7 +497,7 @@ fn main() {
 ```
 
 ```rust
-// ✅ Correct — must register with mod first before using use
+// ✅ Correct: must register with mod first before using use
 mod math;
 use math::add;
 
@@ -572,7 +572,7 @@ Or, the more idiomatic Rust pattern is to provide a constructor function (`pub f
 
 ## Preview of the Next Chapter
 
-The next chapter covers **Enums and Pattern Matching** — Rust's version of TypeScript's `union type`.
+The next chapter covers **Enums and Pattern Matching**; Rust's version of TypeScript's `union type`.
 
 ```typescript
 // TypeScript
@@ -582,11 +582,11 @@ type Shape =
 ```
 
 ```rust
-// Rust — this can be expressed far more elegantly
+// Rust: this can be expressed far more elegantly
 enum Shape {
     Circle { radius: f64 },
     Rectangle { width: f64, height: f64 },
 }
 ```
 
-Rust's `enum` supports TypeScript's discriminated union pattern at the language level. Combined with the `match` expression — which forces the compiler to verify all cases are handled — it becomes an extremely powerful pattern.
+Rust's `enum` supports TypeScript's discriminated union pattern at the language level. Combined with the `match` expression; which forces the compiler to verify all cases are handled; it becomes an extremely powerful pattern.

@@ -1,6 +1,6 @@
 ---
-title: "Ch.9 — Traits In Depth"
-description: "dyn Trait, Display, From/Into, blanket implementations — how Rust traits go beyond TypeScript interfaces for truly reusable abstractions"
+title: "Ch.9: Traits In Depth"
+description: "dyn Trait, Display, From/Into, blanket implementations, how Rust traits go beyond TypeScript interfaces for truly reusable abstractions"
 ---
 
 ## 1. Trait Review & Differences from interface
@@ -124,7 +124,7 @@ Rust's explicit implementation approach makes it clear to anyone reading the cod
 
 The Rust standard library defines commonly needed behaviors as traits. Just as you use `console.log`, `===`, and type casting in TypeScript, in Rust you implement these traits to get the same behaviors.
 
-### Display / Debug — Equivalent to `console.log`
+### Display / Debug: Equivalent to `console.log`
 
 In TypeScript, `console.log(obj)` automatically prints the object. In Rust, you need to implement the `Display` and `Debug` traits.
 
@@ -215,7 +215,7 @@ fn main() {
 
 **Copy** is used for simple stack-only types (numbers, bool, etc.), while **Clone** is used for types that include heap data (`String`, `Vec`, etc.).
 
-### PartialEq / Eq / PartialOrd / Ord — Comparison Operators
+### PartialEq / Eq / PartialOrd / Ord: Comparison Operators
 
 ```typescript
 // TypeScript: the confusion of == and ===
@@ -250,7 +250,7 @@ fn main() {
 
 The difference between `PartialEq` and `Eq`: `f64` cannot guarantee total equality (`Eq`) because `NaN != NaN`. Only add `Eq` when complete equality is guaranteed, such as for integers.
 
-### Default — Default Values
+### Default: Default Values
 
 ```typescript
 // TypeScript: defaults via function parameters or the || operator
@@ -296,7 +296,7 @@ fn main() {
 }
 ```
 
-### From / Into — Type Conversion
+### From / Into: Type Conversion
 
 In TypeScript, type casting is done by forcing with `as` or writing your own conversion function. Rust standardizes **safe type conversion** through the `From` and `Into` traits.
 
@@ -339,7 +339,7 @@ fn main() {
 }
 ```
 
-Implementing `From` gives you `Into` **automatically** — no need to implement it in reverse. This is one of Rust's elegant design choices.
+Implementing `From` gives you `Into` **automatically**; no need to implement it in reverse. This is one of Rust's elegant design choices.
 
 ---
 
@@ -421,7 +421,7 @@ fn main() {
 
 Why `Box` is needed in [`Box<dyn Shape>`](/glossary/#boxt-vs-rct-vs-arct): the size of `dyn Shape` is not known at compile time (because `Circle` and `Rectangle` have different sizes). Wrapping in `Box` places it on the heap so it can be handled through a pointer (fixed size).
 
-### Generics vs [`dyn Trait`](/glossary/#impl-trait-vs-dyn-trait) — When to Use Which?
+### Generics vs [`dyn Trait`](/glossary/#impl-trait-vs-dyn-trait): When to Use Which?
 
 ```rust
 // option 1: generics (static dispatch, decided at compile time)

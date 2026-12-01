@@ -1,13 +1,13 @@
 ---
-title: "Ch.7 — Collections"
-description: "Vec, HashMap, String vs TypeScript Array/Map/string — how ownership interacts with collections, when to clone vs borrow"
+title: "Ch.7: Collections"
+description: "Vec, HashMap, String vs TypeScript Array/Map/string, how ownership interacts with collections, when to clone vs borrow"
 ---
 
 If you've worked freely with arrays, strings, and Maps in TypeScript, Rust has similar collection types. The behavior differs somewhat due to the ownership system, though. In this chapter, we compare Rust's three core collections from the perspective of a TypeScript developer.
 
 ---
 
-## 1. `Vec<T>` — Compared to TypeScript Array
+## 1. `Vec<T>`: Compared to TypeScript Array
 
 `Vec<T>` is the type most similar to TypeScript's `Array<T>`. It stores data on the heap and can grow or shrink dynamically.
 
@@ -58,7 +58,7 @@ if let Some(last) = arr.pop() {
 
 Also, you must attach `mut` to modify a `Vec`. This is different from TypeScript where `const arr = []` still allows `arr.push()`.
 
-### Reading — Indexing vs `.get()`
+### Reading: Indexing vs `.get()`
 
 ```typescript
 // TypeScript
@@ -71,10 +71,10 @@ console.log(arr[99]);   // undefined (no runtime error)
 // Rust
 let arr = vec![10, 20, 30];
 
-// Method 1: direct indexing — panics if out of bounds!
+// Method 1: direct indexing: panics if out of bounds!
 println!("{}", arr[1]);   // 20
 
-// Method 2: .get() — returns Option<&T>, safe
+// Method 2: .get(): returns Option<&T>, safe
 match arr.get(99) {
     Some(val) => println!("value: {}", val),
     None      => println!("out of bounds"),
@@ -118,7 +118,7 @@ for x in &mut arr2 {
 // arr2 == [2, 4, 6]
 ```
 
-### Slices `&[T]` — A Concept TypeScript Doesn't Have
+### Slices `&[T]`: A Concept TypeScript Doesn't Have
 
 Rust has a slice type `&[T]`. It's a way to borrow part of a vector or array without copying.
 
@@ -141,7 +141,7 @@ TypeScript's `Array.prototype.slice()` copies and returns a new array, but Rust'
 
 ---
 
-## 2. `String` — Differences from TypeScript string
+## 2. `String`: Differences from TypeScript string
 
 Rust strings are more complex than TypeScript's. The key is that there are two types.
 
@@ -153,7 +153,7 @@ Rust strings are more complex than TypeScript's. The key is that there are two t
 ### `&str` vs `String`
 
 ```typescript
-// TypeScript — strings are always immutable value types
+// TypeScript: strings are always immutable value types
 const greeting: string = "Hello";
 let mutable = "Hello";
 mutable = mutable + " World"; // creates a new string
@@ -201,20 +201,20 @@ let s4 = String::from("Hello");
 let s5 = format!("{}, {}!", s4, s2); // both s4 and s2 can still be used afterward
 ```
 
-Be careful with the `+` operator — ownership of the left operand (`s1`) is moved. When combining multiple strings, the `format!` macro is far more convenient and safe.
+Be careful with the `+` operator; ownership of the left operand (`s1`) is moved. When combining multiple strings, the `format!` macro is far more convenient and safe.
 
 ### Why UTF-8 Indexing Is Not Allowed
 
 TypeScript strings are encoded in UTF-16, while Rust's `String` is encoded in UTF-8. Because of this, you cannot directly retrieve a character in Rust using a byte index.
 
 ```typescript
-// TypeScript — indexing is allowed
+// TypeScript: indexing is allowed
 const s = "hello";
 console.log(s[0]); // "h"
 ```
 
 ```rust
-// Rust — index access not allowed (compile error)
+// Rust: index access not allowed (compile error)
 let s = String::from("hello");
 // let c = s[0]; // error! String cannot be indexed
 
@@ -247,7 +247,7 @@ Use `.chars()` when you need character-level processing, and `.bytes()` when you
 
 ---
 
-## 3. HashMap\<K, V\> — Compared to TypeScript Map/Record
+## 3. HashMap\<K, V\>: Compared to TypeScript Map/Record
 
 `HashMap<K, V>` corresponds to TypeScript's `Map<K, V>` or `Record<string, V>`.
 
@@ -278,7 +278,7 @@ let map2: HashMap<&str, i32> = [("apple", 3), ("banana", 5)]
 
 `HashMap` is in the standard library but must be brought in with `use`. Unlike `Vec` or `String`, it is not automatically in scope.
 
-### Reading Values — `get()` → `Option<&V>`
+### Reading Values: `get()` → `Option<&V>`
 
 ```typescript
 // TypeScript
@@ -308,7 +308,7 @@ if let Some(count) = map.get("apple") {
 
 TypeScript's `map.get()` returns `T | undefined`, while Rust returns `Option<&V>`. The concept is the same, but in Rust you must handle it explicitly with pattern matching or `if let`.
 
-### The entry API — Equivalent to TypeScript's `||=`
+### The entry API: Equivalent to TypeScript's `||=`
 
 In TypeScript, the "set a default if absent, update if present" pattern looks like this:
 

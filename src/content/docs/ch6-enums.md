@@ -1,5 +1,5 @@
 ---
-title: "Ch.6 — Enum & Pattern Matching"
+title: "Ch.6: Enum & Pattern Matching"
 description: "TypeScript union types vs Rust enums, exhaustive match, Option/Result patterns, and a real-world state machine example"
 ---
 
@@ -11,14 +11,14 @@ In this chapter, we'll explore Rust's `enum` and pattern matching through the ey
 
 ---
 
-## 6-1. Union Type vs Enum — Basic Comparison
+## 6-1. Union Type vs Enum: Basic Comparison
 
-In TypeScript, when you need to say "this value can be one of several types," you use union types. Rust expresses the same concept with `enum` — the shape is similar, but the behavior is different.
+In TypeScript, when you need to say "this value can be one of several types," you use union types. Rust expresses the same concept with `enum`; the shape is similar, but the behavior is different.
 
 ### TypeScript: union type
 
 ```typescript
-// TypeScript — union type representing directions
+// TypeScript: union type representing directions
 type Direction = "North" | "South" | "East" | "West";
 
 function move(dir: Direction): string {
@@ -29,12 +29,12 @@ move("North");  // OK
 move("Up");     // compile error: '"Up"' is not assignable to type 'Direction'
 ```
 
-Using a string literal union ensures only allowed values can be passed in. But this is a constraint that lives in the type system — at runtime, this value is just a `string`.
+Using a string literal union ensures only allowed values can be passed in. But this is a constraint that lives in the type system; at runtime, this value is just a `string`.
 
 ### Rust: enum
 
 ```rust
-// Rust — enum representing directions
+// Rust: enum representing directions
 enum Direction {
     North,
     South,
@@ -50,7 +50,7 @@ move_player(Direction::North);  // OK
 // move_player("Up");  // compile error: type mismatch
 ```
 
-Rust's `enum` is a **real type**. `Direction::North` is not a `string` — it's a value of type `Direction`, and that type information is preserved at runtime.
+Rust's `enum` is a **real type**. `Direction::North` is not a `string`; it's a value of type `Direction`, and that type information is preserved at runtime.
 
 ### Comparison
 
@@ -66,7 +66,7 @@ Rust's `enum` is a **real type**. `Direction::North` is not a `string` — it's 
 
 ### Adding Methods to Rust Enums
 
-Rust enums can have methods attached via `impl` blocks — something that's impossible with TypeScript's string unions.
+Rust enums can have methods attached via `impl` blocks; something that's impossible with TypeScript's string unions.
 
 ```rust
 enum Direction {
@@ -100,7 +100,7 @@ println!("{}", dir.is_vertical()); // true
 
 ---
 
-## 6-2. Embedding Data in Enums — Discriminated Union vs Rust Enum with Data
+## 6-2. Embedding Data in Enums: Discriminated Union vs Rust Enum with Data
 
 This is where Rust enums are far more powerful than TypeScript unions.
 
@@ -110,7 +110,7 @@ In TypeScript, when each case needs to carry different data, you use the discrim
 A common field like `kind` or `type` distinguishes which case it is.
 
 ```typescript
-// TypeScript — representing shapes with a discriminated union
+// TypeScript: representing shapes with a discriminated union
 type Shape =
   | { kind: "circle"; radius: number }
   | { kind: "rectangle"; width: number; height: number }
@@ -143,7 +143,7 @@ In Rust, each enum variant can carry its own data directly.
 No need for a separate discriminant field like `kind`.
 
 ```rust
-// Rust — embedding data directly in enum variants
+// Rust: embedding data directly in enum variants
 enum Shape {
     Circle { radius: f64 },
     Rectangle { width: f64, height: f64 },
@@ -230,14 +230,14 @@ fn main() {
 
 ---
 
-## 6-3. [`match`](/glossary/#변수--제어-흐름) Expression — TypeScript switch vs Rust match
+## 6-3. [`match`](/glossary/#variables--control-flow) Expression: TypeScript switch vs Rust match
 
 ### TypeScript: switch statement
 
 TypeScript's `switch` is a statement inherited from JavaScript. To return a value, you need an external variable, and forgetting `break` causes fall-through.
 
 ```typescript
-// TypeScript — switch statement
+// TypeScript: switch statement
 type Color = "red" | "green" | "blue";
 
 function colorToHex(color: Color): string {
@@ -269,7 +269,7 @@ Rust's `match` is an **expression**.
 It returns a value directly, and it only compiles if every case is handled.
 
 ```rust
-// Rust — match expression
+// Rust: match expression
 enum Color {
     Red,
     Green,
@@ -318,7 +318,7 @@ The compiler tells you exactly which case is missing. You're **forced** to updat
 
 ### Various match Patterns
 
-Rust's `match` goes beyond simple value comparison — it supports a wide variety of patterns.
+Rust's `match` goes beyond simple value comparison; it supports a wide variety of patterns.
 
 ```rust
 let num = 7;
@@ -423,14 +423,14 @@ The TypeScript version separates the `p.kind` check from property access, and ex
 
 ---
 
-## 6-4. Option\<T\> and match — The Core of Null Safety
+## 6-4. Option\<T\> and match: The Core of Null Safety
 
-We briefly saw [`Option<T>`](/glossary/#타입-시스템) back in Ch.2. Let's go deeper now. Rust has no `null` or `undefined`. Any situation where "a value might not exist" is always expressed as `Option<T>`.
+We briefly saw [`Option<T>`](/glossary/#type-system) back in Ch.2. Let's go deeper now. Rust has no `null` or `undefined`. Any situation where "a value might not exist" is always expressed as `Option<T>`.
 
 ### TypeScript: null / undefined
 
 ```typescript
-// TypeScript — null can be lurking anywhere
+// TypeScript: null can be lurking anywhere
 function findUser(id: number): { name: string } | null {
   if (id === 1) {
     return { name: "Alice" };
@@ -457,7 +457,7 @@ TypeScript strict mode enforces null checks, but they can be bypassed with `as a
 ### Rust: Option\<T\>
 
 ```rust
-// Rust — "might not have a value" expressed as a type
+// Rust: "might not have a value" expressed as a type
 struct User {
     name: String,
 }
@@ -472,7 +472,7 @@ fn find_user(id: u32) -> Option<User> {
 
 let user = find_user(2); // type is Option<User>
 
-// cannot use the value while ignoring Option — compile error
+// cannot use the value while ignoring Option: compile error
 // println!("{}", user.name);
 
 // explicit handling with match
@@ -492,7 +492,7 @@ enum Option<T> {
 }
 ```
 
-There are just two cases — `Some(value)` and `None` — and both must be handled with `match` for the code to compile.
+There are just two cases; `Some(value)` and `None`; and both must be handled with `match` for the code to compile.
 
 ### Useful Option Methods
 
@@ -540,7 +540,7 @@ if (maybeName !== null) {
 
 ---
 
-## 6-5. if let — Shorthand for match
+## 6-5. if let: Shorthand for match
 
 Sometimes you only want to handle one specific pattern and ignore everything else. Using `match` requires you to also write out the `None` case, which can feel verbose.
 
@@ -573,7 +573,7 @@ if (config !== null) {
 }
 ```
 
-But `if let` goes beyond simple null checks — it handles complex structures in one step.
+But `if let` goes beyond simple null checks; it handles complex structures in one step.
 
 ```rust
 // matching enum variants with if let
@@ -669,14 +669,14 @@ if (cfg.host !== null && cfg.port !== null) {
 
 ---
 
-## 6-6. Real-World Example: State Machine — HTTP Request States
+## 6-6. Real-World Example: State Machine: HTTP Request States
 
-Let's bring together everything we've learned in a practical example. We'll model an HTTP request state machine — a very common pattern in frontend development.
+Let's bring together everything we've learned in a practical example. We'll model an HTTP request state machine; a very common pattern in frontend development.
 
 ### TypeScript Implementation
 
 ```typescript
-// TypeScript — HTTP request state management
+// TypeScript: HTTP request state management
 
 // state definitions
 type RequestState<T> =
@@ -768,7 +768,7 @@ console.log(renderState(state)); // Done! User: Alice (...)
 ### Rust Implementation
 
 ```rust
-// Rust — HTTP request state management
+// Rust: HTTP request state management
 
 use std::time::SystemTime;
 
@@ -780,7 +780,7 @@ struct User {
     email: String,
 }
 
-// state enum — data is embedded directly in each variant
+// state enum: data is embedded directly in each variant
 #[derive(Debug)]
 enum RequestState {
     Pending,
@@ -904,15 +904,15 @@ Rust's `enum` and `match` build on TypeScript's discriminated union and `switch`
 
 **Key Points:**
 
-1. **Rust enums are real types** — variants can carry data directly, and methods can be attached.
+1. **Rust enums are real types**; variants can carry data directly, and methods can be attached.
 
-2. **match is exhaustive by default** — if any case is missing, the code won't compile. No need for `default: never` boilerplate.
+2. **match is exhaustive by default**; if any case is missing, the code won't compile. No need for `default: never` boilerplate.
 
-3. **Option\<T\> is a safe replacement for null** — using `Option<T>` instead of `null` or `undefined` means the compiler forces you to handle the null case.
+3. **Option\<T\> is a safe replacement for null**; using `Option<T>` instead of `null` or `undefined` means the compiler forces you to handle the null case.
 
-4. **if let is shorthand for match** — when you only care about one case, `if let` keeps the code concise.
+4. **if let is shorthand for match**; when you only care about one case, `if let` keeps the code concise.
 
-5. **State machines are the ideal use case for enum and match** — safety of state transitions can be guaranteed at compile time.
+5. **State machines are the ideal use case for enum and match**; safety of state transitions can be guaranteed at compile time.
 
 If you've used discriminated union patterns in TypeScript, Rust's enum and match will feel like the language is properly supporting that pattern natively. Once you get used to it, going back to TypeScript will make the absence of exhaustive checking feel unsettling.
 

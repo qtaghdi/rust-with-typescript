@@ -1,5 +1,5 @@
 ---
-title: "Ch.14 — Learning Roadmap"
+title: "Ch.14: Learning Roadmap"
 description: "A 6-month Rust roadmap for TypeScript developers"
 ---
 
@@ -11,7 +11,7 @@ With a 6-month investment, you can reach a level where you're writing production
 
 ## Month-by-Month Roadmap
 
-### Month 1 — Basic Syntax & Mental Model Shift
+### Month 1: Basic Syntax & Mental Model Shift
 
 **Goal**: Be able to read Rust code and compile basic programs.
 
@@ -25,8 +25,8 @@ With a 6-month investment, you can reach a level where you're writing production
 - `struct` and `impl`
 
 **Recommended Resources**:
-- [The Rust Book (official)](https://doc.rust-lang.org/book/) — Chapters 1–6
-- [Rustlings](https://github.com/rust-lang/rustlings) — First 20–30 exercises
+- [The Rust Book (official)](https://doc.rust-lang.org/book/): Chapters 1–6
+- [Rustlings](https://github.com/rust-lang/rustlings): First 20–30 exercises
 - Ch.0–Ch.2 of this book
 
 **This Month's Project**: CLI Calculator
@@ -51,7 +51,7 @@ A CLI tool that reads from stdin and performs arithmetic. Covers basic types, st
 
 ---
 
-### Month 2 — Mastering Ownership
+### Month 2: Mastering Ownership
 
 **Goal**: Cooperate with the Borrow Checker instead of fighting it.
 
@@ -65,10 +65,10 @@ A CLI tool that reads from stdin and performs arithmetic. Covers basic types, st
 - `Clone` and `Copy` traits
 
 **Recommended Resources**:
-- [The Rust Book](https://doc.rust-lang.org/book/) — Chapters 4–5
+- [The Rust Book](https://doc.rust-lang.org/book/): Chapters 4–5
 - Ch.3 of this book
-- [Rust by Example](https://doc.rust-lang.org/rust-by-example/) — Ownership section
-- [Jon Gjengset - Crust of Rust](https://www.youtube.com/c/JonGjengset) — Lifetimes video
+- [Rust by Example](https://doc.rust-lang.org/rust-by-example/): Ownership section
+- [Jon Gjengset - Crust of Rust](https://www.youtube.com/c/JonGjengset): Lifetimes video
 
 **This Month's Project**: Address Book CLI
 ```
@@ -90,7 +90,7 @@ Practice Ownership concepts by passing a `Vec<Contact>` to multiple functions by
 
 ---
 
-### Month 3 — Advanced Type System & Error Handling
+### Month 3: Advanced Type System & Error Handling
 
 **Goal**: Work with Rust's type system as fluently as TypeScript's.
 
@@ -104,9 +104,9 @@ Practice Ownership concepts by passing a `Vec<Contact>` to multiple functions by
 - Advanced closures
 
 **Recommended Resources**:
-- [The Rust Book](https://doc.rust-lang.org/book/) — Chapters 6, 9, 10, 13
-- [Rustlings](https://github.com/rust-lang/rustlings) — enums, error_handling, iterators
-- [Exercism Rust Track](https://exercism.org/tracks/rust) — ongoing practice
+- [The Rust Book](https://doc.rust-lang.org/book/): Chapters 6, 9, 10, 13
+- [Rustlings](https://github.com/rust-lang/rustlings): enums, error_handling, iterators
+- [Exercism Rust Track](https://exercism.org/tracks/rust): ongoing practice
 
 **This Month's Project**: JSON File Processing CLI
 
@@ -125,7 +125,7 @@ Parse a file with `serde_json`, filter/sort with iterators, and handle errors wi
 
 ---
 
-### Month 4 — Async Programming & HTTP
+### Month 4: Async Programming & HTTP
 
 **Goal**: Build a real HTTP server with async Rust.
 
@@ -142,7 +142,7 @@ Parse a file with `serde_json`, filter/sort with iterators, and handle errors wi
 - [Tokio official tutorial](https://tokio.rs/tokio/tutorial)
 - [Axum official examples](https://github.com/tokio-rs/axum/tree/main/examples)
 - Ch.9 of this book (UI components section)
-- [Zero To Production In Rust](https://www.zero2prod.com/) — Chapters 5–7 (optional)
+- [Zero To Production In Rust](https://www.zero2prod.com/): Chapters 5–7 (optional)
 
 **This Month's Project**: Todo REST API
 
@@ -166,7 +166,7 @@ For a PostgreSQL integration challenge, use the `sqlx` crate.
 
 ---
 
-### Month 5 — Performance Optimization & Advanced Patterns
+### Month 5: Performance Optimization & Advanced Patterns
 
 **Goal**: Write code with a conscious awareness of Rust's performance strengths.
 
@@ -180,10 +180,10 @@ For a PostgreSQL integration challenge, use the `sqlx` crate.
 - Advanced lifetimes
 
 **Recommended Resources**:
-- [The Rust Book](https://doc.rust-lang.org/book/) — Chapters 15, 16
-- [Rust for Rustaceans](https://nostarch.com/rust-rustaceans) (Jon Gjengset) — intermediate book
-- [Exercism](https://exercism.org/tracks/rust) — advanced problems
-- [This Week in Rust](https://this-week-in-rust.org/) — newsletter subscription
+- [The Rust Book](https://doc.rust-lang.org/book/): Chapters 15, 16
+- [Rust for Rustaceans](https://nostarch.com/rust-rustaceans) (Jon Gjengset): intermediate book
+- [Exercism](https://exercism.org/tracks/rust): advanced problems
+- [This Week in Rust](https://this-week-in-rust.org/): newsletter subscription
 
 **This Month's Project**: Multithreaded File Processor
 
@@ -206,7 +206,7 @@ Using the Rayon crate makes parallel processing as easy as `Promise.all` in Type
 
 ---
 
-### Month 6 — Real-World Projects & Exploring the Ecosystem
+### Month 6: Real-World Projects & Exploring the Ecosystem
 
 **Goal**: Complete a meaningful project entirely in Rust.
 
@@ -220,10 +220,10 @@ Using the Rayon crate makes parallel processing as easy as `Promise.all` in Type
 - WebAssembly (optional)
 
 **Recommended Resources**:
-- [The Rust Book](https://doc.rust-lang.org/book/) — Chapters 11, 14
-- [crates.io](https://crates.io) — explore crates
-- [Are We Web Yet?](https://www.arewewebyet.org/) — Rust web ecosystem
-- [Awesome Rust](https://github.com/rust-unofficial/awesome-rust) — curated list
+- [The Rust Book](https://doc.rust-lang.org/book/): Chapters 11, 14
+- [crates.io](https://crates.io): explore crates
+- [Are We Web Yet?](https://www.arewewebyet.org/): Rust web ecosystem
+- [Awesome Rust](https://github.com/rust-unofficial/awesome-rust): curated list
 
 **This Month's Final Project**: Pick one of the following
 
@@ -256,24 +256,24 @@ A chat server using WebSockets. Built with Axum + tokio-tungstenite.
 ## Core Resources Summary
 
 ### Essential (in this order)
-1. **This book** — Build intuition by comparing with TypeScript
-2. **[The Rust Book](https://doc.rust-lang.org/book/)** — Official introduction, free, available in multiple languages
-3. **[Rustlings](https://github.com/rust-lang/rustlings)** — 100+ small practice exercises
-4. **[Rust by Example](https://doc.rust-lang.org/rust-by-example/)** — Code-focused reference
+1. **This book**; Build intuition by comparing with TypeScript
+2. **[The Rust Book](https://doc.rust-lang.org/book/)**; Official introduction, free, available in multiple languages
+3. **[Rustlings](https://github.com/rust-lang/rustlings)**; 100+ small practice exercises
+4. **[Rust by Example](https://doc.rust-lang.org/rust-by-example/)**; Code-focused reference
 
 ### Intermediate Level
-5. **[Exercism Rust Track](https://exercism.org/tracks/rust)** — Practice with mentoring
-6. **[Rust for Rustaceans](https://nostarch.com/rust-rustaceans)** — Jon Gjengset's intermediate book
-7. **[Zero To Production In Rust](https://www.zero2prod.com/)** — Real-world backend development
+5. **[Exercism Rust Track](https://exercism.org/tracks/rust)**; Practice with mentoring
+6. **[Rust for Rustaceans](https://nostarch.com/rust-rustaceans)**; Jon Gjengset's intermediate book
+7. **[Zero To Production In Rust](https://www.zero2prod.com/)**; Real-world backend development
 
 ### Videos
-8. **[Jon Gjengset YouTube](https://www.youtube.com/c/JonGjengset)** — Crust of Rust series
-9. **[Let's Get Rusty](https://www.youtube.com/c/LetsGetRusty)** — Video lectures on The Rust Book
+8. **[Jon Gjengset YouTube](https://www.youtube.com/c/JonGjengset)**; Crust of Rust series
+9. **[Let's Get Rusty](https://www.youtube.com/c/LetsGetRusty)**; Video lectures on The Rust Book
 
 ### Community
-10. **[users.rust-lang.org](https://users.rust-lang.org/)** — Official forum
-11. **[r/rust](https://www.reddit.com/r/rust/)** — Reddit community
-12. **Rust Korea Discord** — Korean-language community
+10. **[users.rust-lang.org](https://users.rust-lang.org/)**; Official forum
+11. **[r/rust](https://www.reddit.com/r/rust/)**; Reddit community
+12. **Rust Korea Discord**; Korean-language community
 
 ---
 
@@ -301,13 +301,13 @@ Compiler error messages can feel intimidating at first. A few mindset shifts can
 1. **Read error messages all the way through.** The Rust compiler explains the error and suggests a fix.
 2. **Don't be afraid of `clone()`.** Copying to pass things along is fine at first. Optimize later.
 3. **Start small.** Write small functions first, then combine them incrementally.
-4. **Think of it as a conversation with the compiler.** Instead of "why won't this work?", ask "what is the compiler worried about?" — this framing accelerates learning enormously.
+4. **Think of it as a conversation with the compiler.** Instead of "why won't this work?", ask "what is the compiler worried about?"; this framing accelerates learning enormously.
 
 ### Don't Get Discouraged
 
 Everyone learning Rust goes through the same phases:
 
-1. **Excitement** → "Safe and fast — this looks great!"
+1. **Excitement** → "Safe and fast; this looks great!"
 2. **Frustration** → "Why is the compiler blocking this? It works fine in TS!"
 3. **Understanding** → "Oh, so that's why this rule exists..."
 4. **Fluency** → "I couldn't go back to coding without the Borrow Checker"

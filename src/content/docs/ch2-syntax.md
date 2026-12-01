@@ -1,6 +1,6 @@
 ---
-title: "Ch.3 — Syntax Basics"
-description: "Variables, functions, structs, traits, Option, Result, async/await — every core Rust concept mapped 1:1 to TypeScript equivalents with runnable examples"
+title: "Ch.3: Syntax Basics"
+description: "Variables, functions, structs, traits, Option, Result, async/await, every core Rust concept mapped 1:1 to TypeScript equivalents with runnable examples"
 ---
 
 ## 2-1. Variables and Types
@@ -69,14 +69,14 @@ let e: usize = 10;    // platform-sized integer (used for array indices)
 In Rust, you can declare a new variable with the same name (shadowing). TypeScript doesn't allow this within the same scope.
 
 ```typescript
-// TypeScript — cannot re-declare in the same scope
+// TypeScript: cannot re-declare in the same scope
 let value = "42";
 // let value = parseInt(value); // error: duplicate declaration
 let numValue = parseInt(value); // have to use a different name
 ```
 
 ```rust
-// Rust — Shadowing: same name, even a different type is fine
+// Rust: Shadowing: same name, even a different type is fine
 let value = "42";
 let value = value.parse::<i32>().unwrap(); // type changes from &str to i32
 // the previous value is gone, and the new value (i32) takes its place
@@ -185,7 +185,7 @@ let sum: i32 = numbers.iter().fold(0, |acc, n| acc + n);
 
 ### TypeScript interface vs. Rust struct
 
-TypeScript's `interface` defines the shape of an object. In Rust, data structures use [`struct`](/glossary/#타입-시스템), and behavior is separated into `impl` and [`trait`](/glossary/#타입-시스템).
+TypeScript's `interface` defines the shape of an object. In Rust, data structures use [`struct`](/glossary/#type-system), and behavior is separated into `impl` and [`trait`](/glossary/#type-system).
 
 ```typescript
 // TypeScript
@@ -323,7 +323,7 @@ if (user !== null && user !== undefined) {
 
 ### Rust's Option\<T\>
 
-Rust has no `null`. Instead, situations where a value may or may not be present are expressed with [`Option<T>`](/glossary/#타입-시스템).
+Rust has no `null`. Instead, situations where a value may or may not be present are expressed with [`Option<T>`](/glossary/#type-system).
 
 ```rust
 // Rust
@@ -339,17 +339,17 @@ match user {
     None => println!("User not found"),
 }
 
-// if let — only runs if a value is present
+// if let: only runs if a value is present
 if let Some(u) = find_user(1) {
     println!("{}", u.name);
 }
 
-// unwrap_or — provide a default (like nullish coalescing ??)
+// unwrap_or: provide a default (like nullish coalescing ??)
 let name = find_user(1)
     .map(|u| u.name.clone())
     .unwrap_or_else(|| "Anonymous".to_string());
 
-// ? operator — chains Options (similar to optional chaining)
+// ? operator: chains Options (similar to optional chaining)
 fn get_city(user_id: u32) -> Option<String> {
     let user = find_user(user_id)?;  // returns None immediately if None
     let profile = user.profile?;
@@ -404,13 +404,13 @@ async function processData(path: string): Promise<Data> {
 ```
 
 **The problems:**
-- `e` in `catch` is of type `unknown` — you don't know what you got
+- `e` in `catch` is of type `unknown`; you don't know what you got
 - The function signature carries no information that "this function can throw"
 - The compiler doesn't enforce that errors must be handled
 
 ### Rust's Result\<T, E\>
 
-[`Result<T, E>`](/glossary/#에러-처리) represents either success (`Ok(T)`) or failure (`Err(E)`) as a type. The function signature makes the possibility of error explicit, and the compiler forces you to handle it.
+[`Result<T, E>`](/glossary/#error-handling) represents either success (`Ok(T)`) or failure (`Err(E)`) as a type. The function signature makes the possibility of error explicit, and the compiler forces you to handle it.
 
 ```rust
 use std::fs;
@@ -447,7 +447,7 @@ let data = process_data("config.json").expect("Failed to load config");
 ### [The `?` Operator](/glossary/#unwrap-vs-expect-vs-): A Cleaner Alternative to Chained try/catch
 
 ```typescript
-// TypeScript — nested try/catch
+// TypeScript: nested try/catch
 async function loadConfig(): Promise<Config> {
   let raw: string;
   try {
@@ -468,7 +468,7 @@ async function loadConfig(): Promise<Config> {
 ```
 
 ```rust
-// Rust — clean with the ? operator
+// Rust: clean with the ? operator
 async fn load_config() -> Result<Config, AppError> {
     let raw = fs::read_to_string("config.json")?;  // returns Err immediately on failure
     let parsed: serde_json::Value = serde_json::from_str(&raw)?;
@@ -510,7 +510,7 @@ async function main() {
   console.log(user.name);
 }
 
-// Promise.all — parallel execution
+// Promise.all: parallel execution
 const [user, posts] = await Promise.all([
   fetchUser(1),
   fetchPosts(1),
@@ -539,7 +539,7 @@ async fn main() {
     println!("{}", user.name);
 }
 
-// parallel execution — tokio::join!
+// parallel execution: tokio::join!
 let (user, posts) = tokio::join!(
     fetch_user(1),
     fetch_posts(1),

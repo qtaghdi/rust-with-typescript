@@ -1,11 +1,11 @@
 ---
-title: "Ch.11 — Concurrency"
-description: Threads, channels, Mutex — how Rust prevents data races at compile time
+title: "Ch.11: Concurrency"
+description: Threads, channels, Mutex, how Rust prevents data races at compile time
 ---
 
 Node.js runs on a **single thread with an event loop**. It handles asynchronous I/O well, but distributing CPU work across multiple cores requires `worker_threads` or separate processes.
 
-Rust supports **true multithreading**. And unlike TypeScript — where data races are only caught at runtime — Rust **prevents data races at compile time**.
+Rust supports **true multithreading**. And unlike TypeScript; where data races are only caught at runtime; Rust **prevents data races at compile time**.
 
 ## Thread Basics
 
@@ -60,7 +60,7 @@ fn main() {
 
 ---
 
-## Channels — Message Passing Between Threads
+## Channels: Message Passing Between Threads
 
 Similar to Go channels and Node.js `postMessage`. This is the **"communicate by transferring ownership"** approach.
 
@@ -79,7 +79,7 @@ fn main() {
         }
     });
 
-    // rx acts like an Iterator — waits until the channel closes
+    // rx acts like an Iterator: waits until the channel closes
     for received in rx {
         println!("Received: {}", received);
     }
@@ -112,7 +112,7 @@ fn main() {
 
 ---
 
-## Mutex&lt;T&gt; — Safe Mutation of Shared Memory
+## Mutex&lt;T&gt;: Safe Mutation of Shared Memory
 
 While channels transfer ownership, a `Mutex` allows "sharing, but only one at a time."
 
@@ -135,7 +135,7 @@ fn main() {
 Locking two Mutexes in opposite orders causes a deadlock. `lock()` blocks until another thread releases the lock.
 :::
 
-### [`Arc<Mutex<T>>`](/glossary/#boxt-vs-rct-vs-arct) — The Practical Pattern
+### [`Arc<Mutex<T>>`](/glossary/#boxt-vs-rct-vs-arct): The Practical Pattern
 
 When multiple threads need to mutate shared data:
 
@@ -180,7 +180,7 @@ console.log(counter); // 10 (but: a real multithreaded version would have a race
 
 ## The Send and Sync Traits
 
-These are the core mechanism by which Rust prevents data races at compile time. `Send` and `Sync` are an extension of the [`Ownership`](/glossary/#메모리--소유권) system — the compiler guarantees thread safety.
+These are the core mechanism by which Rust prevents data races at compile time. `Send` and `Sync` are an extension of the [`Ownership`](/glossary/#memory--ownership) system; the compiler guarantees thread safety.
 
 | Trait | Meaning | Examples |
 |----------|------|------|
@@ -213,7 +213,7 @@ When you try to send `Rc<T>` to another thread, the compiler emits **"Rc&lt;i32&
 
 ---
 
-## RwLock&lt;T&gt; — Separate Read/Write Locking
+## RwLock&lt;T&gt;: Separate Read/Write Locking
 
 `Mutex` gives exclusive access even for reads. When reads are frequent and writes are rare, `RwLock` is more efficient:
 

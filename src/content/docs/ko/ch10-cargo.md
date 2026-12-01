@@ -1,9 +1,9 @@
 ---
-title: "Ch.5 — Cargo & 모듈 시스템"
-description: "npm/package.json에서 Cargo.toml로 — Rust의 패키지 매니저와 모듈 시스템 완전 정복"
+title: "Ch.5: Cargo & 모듈 시스템"
+description: "npm/package.json에서 Cargo.toml로, Rust의 패키지 매니저와 모듈 시스템 완전 정복"
 ---
 
-TypeScript 개발자에게 npm/yarn은 일상입니다. 의존성 설치, 스크립트 실행, 빌드 — 모두 npm을 통해 처리하죠. Rust의 **[Cargo](/glossary/#패키지--도구)**는 그 역할을 훨씬 통합적으로 수행하는 공식 패키지 매니저이자 빌드 도구입니다. npm + tsc + jest + typedoc을 하나로 합쳐놓은 것이라고 생각하면 됩니다. 그리고 Cargo는 단순한 도구가 아니라 Rust의 **모듈 시스템**과 긴밀하게 연결되어 있습니다.
+TypeScript 개발자에게 npm/yarn은 일상입니다. 의존성 설치, 스크립트 실행, 빌드, 모두 npm을 통해 처리하죠. Rust의 **[Cargo](/ko/glossary/#패키지--도구)**는 그 역할을 훨씬 통합적으로 수행하는 공식 패키지 매니저이자 빌드 도구입니다. npm + tsc + jest + typedoc을 하나로 합쳐놓은 것이라고 생각하면 됩니다. 그리고 Cargo는 단순한 도구가 아니라 Rust의 **모듈 시스템**과 긴밀하게 연결되어 있습니다.
 
 ---
 
@@ -94,13 +94,13 @@ assert_eq = "1.0"
 
 ### 핵심 명령어 설명
 
-**`cargo run`** — 컴파일 후 즉시 실행합니다. `npm run dev`와 비슷하지만 별도 스크립트 설정이 필요 없습니다.
+**`cargo run`**: 컴파일 후 즉시 실행합니다. `npm run dev`와 비슷하지만 별도 스크립트 설정이 필요 없습니다.
 
-**`cargo build --release`** — 개발 빌드(`cargo build`)와 달리 최적화를 최대로 켜서 컴파일합니다. 파일 크기와 실행 속도 모두 크게 개선됩니다. 프로덕션 배포 전에 반드시 사용하세요.
+**`cargo build --release`**: 개발 빌드(`cargo build`)와 달리 최적화를 최대로 켜서 컴파일합니다. 파일 크기와 실행 속도 모두 크게 개선됩니다. 프로덕션 배포 전에 반드시 사용하세요.
 
-**[`cargo clippy`](/glossary/#패키지--도구)** — Rust 공식 린터입니다. "이렇게 쓰면 더 관용적인 Rust다"라는 조언을 풍부하게 제공합니다. TypeScript의 ESLint보다 훨씬 적극적으로 코드 품질을 지적합니다.
+**[`cargo clippy`](/ko/glossary/#패키지--도구)**: Rust 공식 린터입니다. "이렇게 쓰면 더 관용적인 Rust다"라는 조언을 풍부하게 제공합니다. TypeScript의 ESLint보다 훨씬 적극적으로 코드 품질을 지적합니다.
 
-**`cargo doc --open`** — 코드의 주석(`///`)을 기반으로 HTML 문서를 자동 생성하고 브라우저로 엽니다. 의존성의 문서도 함께 포함됩니다.
+**`cargo doc --open`**: 코드의 주석(`///`)을 기반으로 HTML 문서를 자동 생성하고 브라우저로 엽니다. 의존성의 문서도 함께 포함됩니다.
 
 ---
 
@@ -113,10 +113,10 @@ assert_eq = "1.0"
 npm create vite@latest my-app
 npx create-next-app@latest my-app
 
-# Rust — 실행 가능한 바이너리 프로젝트
+# Rust: 실행 가능한 바이너리 프로젝트
 cargo new my-project
 
-# Rust — 라이브러리 프로젝트
+# Rust: 라이브러리 프로젝트
 cargo new --lib my-lib
 ```
 
@@ -206,7 +206,7 @@ fn main() {
 
 TypeScript의 `import`는 파일 경로를 직접 참조하지만, Rust의 `use`는 **모듈 경로**를 참조합니다. `mod math`가 선언되어야 비로소 `math`라는 모듈 경로가 존재하게 됩니다.
 
-### pub 키워드 — 접근 제어
+### pub 키워드: 접근 제어
 
 TypeScript에서 `export`가 없으면 해당 파일 외부에서 접근할 수 없듯이, Rust에서 `pub`가 없으면 모듈 외부에서 접근할 수 없습니다.
 
@@ -372,7 +372,7 @@ fn main() {
 ```
 
 ```toml
-# Cargo.toml (루트 — Cargo workspace)
+# Cargo.toml (루트: Cargo workspace)
 [workspace]
 members = [
     "crates/core",
@@ -420,13 +420,13 @@ tokio = { version = "1", features = ["full"] }
 
 ## 요약
 
-- **Cargo = npm + tsc + jest + prettier + typedoc** — Rust 생태계의 모든 빌드 도구를 하나로 통합합니다.
-- **Cargo.toml = package.json** — 프로젝트 메타데이터와 의존성을 정의합니다.
-- **crates.io = npmjs.com** — Rust의 공식 패키지 레지스트리입니다.
+- **Cargo = npm + tsc + jest + prettier + typedoc**: Rust 생태계의 모든 빌드 도구를 하나로 통합합니다.
+- **Cargo.toml = package.json**: 프로젝트 메타데이터와 의존성을 정의합니다.
+- **crates.io = npmjs.com**: Rust의 공식 패키지 레지스트리입니다.
 - **파일을 만들어도 자동으로 모듈이 되지 않습니다.** `mod 이름;`으로 명시적으로 등록해야 합니다.
-- **`pub` 없이는 모듈 외부에서 접근 불가** — TypeScript의 `export`에 해당합니다.
+- **`pub` 없이는 모듈 외부에서 접근 불가**: TypeScript의 `export`에 해당합니다.
 - **`use`는 `import`와 비슷하지만**, 파일 경로가 아닌 모듈 경로를 사용합니다.
-- **Cargo workspace = npm workspaces** — 모노레포 구조를 공식 지원합니다.
+- **Cargo workspace = npm workspaces**: 모노레포 구조를 공식 지원합니다.
 
 ---
 
@@ -444,7 +444,7 @@ mod greet {
         format!("Goodbye, {}!", name)
     }
 
-    // pub 없음 — 모듈 외부에서 접근 불가
+    // pub 없음: 모듈 외부에서 접근 불가
     fn internal_helper() -> &'static str {
         "이건 모듈 내부에서만 쓸 수 있어요"
     }
@@ -487,7 +487,7 @@ fn main() {
 ### 1. `mod` 선언 없이 `use`만 쓰려는 실수
 
 ```rust
-// ❌ 잘못된 예 — math.rs 파일이 있어도 mod 선언이 없으면 컴파일 에러
+// ❌ 잘못된 예: math.rs 파일이 있어도 mod 선언이 없으면 컴파일 에러
 use math::add;
 
 fn main() {
@@ -497,7 +497,7 @@ fn main() {
 ```
 
 ```rust
-// ✅ 올바른 예 — mod로 먼저 등록해야 use로 가져올 수 있음
+// ✅ 올바른 예: mod로 먼저 등록해야 use로 가져올 수 있음
 mod math;
 use math::add;
 
@@ -582,7 +582,7 @@ type Shape =
 ```
 
 ```rust
-// Rust — 이걸 훨씬 우아하게 표현할 수 있습니다
+// Rust: 이걸 훨씬 우아하게 표현할 수 있습니다
 enum Shape {
     Circle { radius: f64 },
     Rectangle { width: f64, height: f64 },

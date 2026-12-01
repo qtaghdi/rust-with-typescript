@@ -1,9 +1,9 @@
 ---
 title: Contributing
-description: How to contribute to Rust with TypeScript — fix errors, add chapters, translate content
+description: How to contribute to Rust with TypeScript, fix errors, add chapters, translate content
 ---
 
-Contributions of all kinds are welcome — from fixing a typo to writing a whole new chapter.
+Contributions of all kinds are welcome; from fixing a typo to writing a whole new chapter.
 
 ## Ways to Contribute
 
@@ -91,8 +91,8 @@ docs: improve lifetime syntax explanation
 ## Opening an Issue
 
 Use one of the issue templates on GitHub:
-- **Content Error** — incorrect explanation, broken code
-- **New Chapter Proposal** — suggest a topic
-- **Bug Report** — site/UI issues
+- **Content Error**: incorrect explanation, broken code
+- **New Chapter Proposal**: suggest a topic
+- **Bug Report**: site/UI issues
 
 [Open an issue →](https://github.com/qtaghdi/rust-with-typescript/issues/new/choose)

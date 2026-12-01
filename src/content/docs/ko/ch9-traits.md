@@ -1,6 +1,6 @@
 ---
-title: "Ch.9 — Trait 심화"
-description: "TypeScript interface의 한계와 Rust trait의 힘 — Display, Clone, From/Into까지"
+title: "Ch.9: Trait 심화"
+description: "TypeScript interface의 한계와 Rust trait의 힘, Display, Clone, From/Into까지"
 ---
 
 ## 1. Trait 복습 & interface와의 차이점
@@ -124,7 +124,7 @@ Rust의 명시적 구현 방식은 코드를 읽는 사람이 "이 타입이 어
 
 Rust 표준 라이브러리에는 자주 쓰는 동작들이 trait으로 정의되어 있다. TypeScript에서 `console.log`, `===`, 타입 캐스팅을 쓰듯이, Rust에서는 이 trait들을 구현해서 같은 동작을 얻는다.
 
-### Display / Debug — `console.log` 대응
+### Display / Debug: `console.log` 대응
 
 TypeScript에서 `console.log(obj)`를 하면 자동으로 객체를 출력해 준다. Rust에서는 `Display`와 `Debug` trait을 구현해야 한다.
 
@@ -182,7 +182,7 @@ struct Point {
 // 이제 println!("{:?}", p) 가능
 ```
 
-### [Clone / Copy](/glossary/#clone-vs-copy)
+### [Clone / Copy](/ko/glossary/#clone-vs-copy)
 
 TypeScript에서는 객체 복사가 참조 복사인지 값 복사인지 명확하지 않을 때가 많다. Rust는 명확하게 구분한다.
 
@@ -215,7 +215,7 @@ fn main() {
 
 **Copy**는 스택에만 있는 단순 타입(숫자, bool 등)에 쓰고, **Clone**은 힙 데이터(`String`, `Vec` 등)를 포함할 때 쓴다.
 
-### PartialEq / Eq / PartialOrd / Ord — 비교 연산자
+### PartialEq / Eq / PartialOrd / Ord: 비교 연산자
 
 ```typescript
 // TypeScript: == 와 === 의 혼란
@@ -250,7 +250,7 @@ fn main() {
 
 `PartialEq`와 `Eq`의 차이: `f64`는 `NaN != NaN`이라 완전한 동등성(`Eq`)을 보장할 수 없다. 정수처럼 완전한 동등성이 보장될 때만 `Eq`를 추가로 구현한다.
 
-### Default — 기본값
+### Default: 기본값
 
 ```typescript
 // TypeScript: 기본값은 함수 파라미터나 || 연산자로
@@ -296,7 +296,7 @@ fn main() {
 }
 ```
 
-### From / Into — 타입 변환
+### From / Into: 타입 변환
 
 TypeScript에서 타입 캐스팅은 `as`로 강제하거나, 변환 함수를 직접 만든다. Rust는 `From`과 `Into` trait으로 **안전한 타입 변환**을 표준화한다.
 
@@ -345,7 +345,7 @@ fn main() {
 
 ## 3. Trait 객체 (동적 디스패치)
 
-제네릭은 컴파일 타임에 타입이 결정되지만, 때로는 **런타임에 다양한 타입**을 다뤄야 할 때가 있다. TypeScript에서 interface를 타입으로 쓰는 것처럼, Rust에서는 [`dyn Trait`](/glossary/#impl-trait-vs-dyn-trait)을 사용한다.
+제네릭은 컴파일 타임에 타입이 결정되지만, 때로는 **런타임에 다양한 타입**을 다뤄야 할 때가 있다. TypeScript에서 interface를 타입으로 쓰는 것처럼, Rust에서는 [`dyn Trait`](/ko/glossary/#impl-trait-vs-dyn-trait)을 사용한다.
 
 ### TypeScript: interface를 타입으로 쓰기
 
@@ -419,9 +419,9 @@ fn main() {
 }
 ```
 
-[`Box<dyn Shape>`](/glossary/#boxt-vs-rct-vs-arct)에서 `Box`가 필요한 이유: `dyn Shape`는 크기를 컴파일 타임에 알 수 없다(`Circle`과 `Rectangle`의 크기가 다르니까). `Box`로 힙에 올려야 포인터(고정 크기)로 다룰 수 있다.
+[`Box<dyn Shape>`](/ko/glossary/#boxt-vs-rct-vs-arct)에서 `Box`가 필요한 이유: `dyn Shape`는 크기를 컴파일 타임에 알 수 없다(`Circle`과 `Rectangle`의 크기가 다르니까). `Box`로 힙에 올려야 포인터(고정 크기)로 다룰 수 있다.
 
-### 제네릭 vs [`dyn Trait`](/glossary/#impl-trait-vs-dyn-trait) — 언제 써야 하나?
+### 제네릭 vs [`dyn Trait`](/ko/glossary/#impl-trait-vs-dyn-trait): 언제 써야 하나?
 
 ```rust
 // 방법 1: 제네릭 (정적 디스패치, 컴파일 타임 결정)

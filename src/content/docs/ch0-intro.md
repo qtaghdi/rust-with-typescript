@@ -1,9 +1,9 @@
 ---
-title: "Ch.1 — Introduction"
+title: "Ch.1: Introduction"
 description: "Why TypeScript developers should learn Rust"
 ---
 
-You're already doing great work with TypeScript — so why bother learning Rust?
+You're already doing great work with TypeScript; so why bother learning Rust?
 
 Honestly? You don't have to. You can build excellent services with Node.js and TypeScript, and countless production servers are running just fine right now. But have you ever run into situations like these?
 
@@ -28,11 +28,11 @@ TypeScript checks types at compile time, but **it makes no guarantees about what
 
 ### "How much memory is this thing using?"
 
-Node.js servers tend to creep up in memory usage over time. The Garbage Collector decides when to clean up, and every time it runs, the server pauses briefly — those GC pauses are often the culprit behind P99 latency spikes.
+Node.js servers tend to creep up in memory usage over time. The Garbage Collector decides when to clean up, and every time it runs, the server pauses briefly; those GC pauses are often the culprit behind P99 latency spikes.
 
 ### "I wish just this one part were faster..."
 
-CPU-intensive work like image processing, encryption, or parsing hits a wall in TypeScript. You end up reaching for `worker_threads`, strapping on a C++ native addon, or making HTTP requests to a Python service — awkward architectures all around.
+CPU-intensive work like image processing, encryption, or parsing hits a wall in TypeScript. You end up reaching for `worker_threads`, strapping on a C++ native addon, or making HTTP requests to a Python service; awkward architectures all around.
 
 ---
 
@@ -40,9 +40,9 @@ CPU-intensive work like image processing, encryption, or parsing hits a wall in 
 
 Rust addresses these problems **at the language design level**.
 
-### 1. It catches almost everything at compile time
+### 1. More checks at compile time
 
-TypeScript's type checking verifies "this value should be a string" at compile time. Rust goes a step further — **memory access, null dereferences, and data races** are all checked at compile time too. Bugs that would only blow up at runtime get caught during the build.
+TypeScript's type checking verifies "this value should be a string" at compile time. Rust goes a step further; **memory access, null dereferences, and data races** are all checked at compile time too. Bugs that would only blow up at runtime get caught during the build.
 
 ```rust
 // This code won't even compile
@@ -51,9 +51,9 @@ println!("{}", x); // compile error: can't print an Option directly
                    // the compiler asks: "what do you want to do if it's None?"
 ```
 
-### 2. No GC — and still no memory leaks
+### 2. Memory safety without a garbage collector
 
-Rust manages memory without a Garbage Collector. Instead, its unique **Ownership** system lets the compiler automatically insert memory allocation and deallocation code. No GC pauses means predictable latency and stable memory usage.
+Rust uses ownership and deterministic destruction to manage resources without a tracing garbage collector. This avoids GC pauses, but allocation, locking, and other work can still affect latency. Memory leaks are also possible, for example through reference-counted cycles.
 
 ### 3. C/C++-level performance, modern syntax
 
@@ -63,7 +63,7 @@ Rust pursues "zero-cost abstractions." Writing high-level code still compiles do
 
 ## Why Rust Is a Natural Fit for TypeScript Developers
 
-If you write TypeScript, you already understand the value of the safety net that types provide. If you're the person who pushes back when teammates want to use `any`, and you prefer compile-time errors over runtime ones, **Rust's strictness won't feel alien.** It might even feel like the fully realized version of what TypeScript was trying to be.
+If you write TypeScript, you already understand the value of the safety net that types provide. If you're the person who pushes back when teammates want to use `any`, and you prefer compile-time errors over runtime ones, **Rust's strictness won't feel alien.** Rust extends this familiar idea to ownership and lifetimes, but it serves different goals from TypeScript.
 
 There is a learning curve, of course. Ownership and the Borrow Checker will make you feel like you're fighting the compiler at first. But once you win that fight, you can ship code with genuine confidence that it's safe.
 
@@ -85,7 +85,7 @@ Let's get started.
 
 ## Summary
 
-- TypeScript is only safe at compile time — at runtime, it's still JavaScript.
+- TypeScript is only safe at compile time; at runtime, it's still JavaScript.
 - Rust blocks memory and concurrency errors at compile time.
 - Safe memory management is possible without a GC.
 - Rust shines wherever you need performance.

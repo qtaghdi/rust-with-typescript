@@ -1,5 +1,5 @@
 ---
-title: "Ch.3 — 문법 기초"
+title: "Ch.3: 문법 기초"
 description: "변수, 함수, 타입, async/await 등 핵심 문법 대조"
 ---
 
@@ -69,14 +69,14 @@ let e: usize = 10;    // 플랫폼 크기 (배열 인덱스에 사용)
 Rust에서는 같은 이름으로 새 변수를 선언(shadowing)할 수 있습니다. TypeScript에서는 같은 스코프에서 불가능합니다.
 
 ```typescript
-// TypeScript — 같은 스코프에서 재선언 불가
+// TypeScript: 같은 스코프에서 재선언 불가
 let value = "42";
 // let value = parseInt(value); // 에러: 중복 선언
 let numValue = parseInt(value); // 다른 이름 써야 함
 ```
 
 ```rust
-// Rust — Shadowing: 같은 이름, 다른 타입도 OK
+// Rust: Shadowing: 같은 이름, 다른 타입도 OK
 let value = "42";
 let value = value.parse::<i32>().unwrap(); // 타입이 &str → i32로 바뀜
 // 이전 value는 사라지고 새 value(i32)가 됨
@@ -185,7 +185,7 @@ let sum: i32 = numbers.iter().fold(0, |acc, n| acc + n);
 
 ### TypeScript interface vs Rust struct
 
-TypeScript의 `interface`는 객체의 형태(shape)를 정의합니다. Rust에서 데이터 구조는 [`struct`](/glossary/#타입-시스템)로, 동작은 `impl`과 [`trait`](/glossary/#타입-시스템)으로 분리합니다.
+TypeScript의 `interface`는 객체의 형태(shape)를 정의합니다. Rust에서 데이터 구조는 [`struct`](/ko/glossary/#타입-시스템)로, 동작은 `impl`과 [`trait`](/ko/glossary/#타입-시스템)으로 분리합니다.
 
 ```typescript
 // TypeScript
@@ -323,7 +323,7 @@ if (user !== null && user !== undefined) {
 
 ### Rust의 Option\<T\>
 
-Rust에는 `null`이 없습니다. 대신 값이 있을 수도 없을 수도 있는 상황을 [`Option<T>`](/glossary/#타입-시스템)로 표현합니다.
+Rust에는 `null`이 없습니다. 대신 값이 있을 수도 없을 수도 있는 상황을 [`Option<T>`](/ko/glossary/#타입-시스템)로 표현합니다.
 
 ```rust
 // Rust
@@ -339,17 +339,17 @@ match user {
     None => println!("User not found"),
 }
 
-// if let — 값이 있을 때만 실행
+// if let: 값이 있을 때만 실행
 if let Some(u) = find_user(1) {
     println!("{}", u.name);
 }
 
-// unwrap_or — 기본값 제공 (nullish coalescing ??)
+// unwrap_or: 기본값 제공 (nullish coalescing ??)
 let name = find_user(1)
     .map(|u| u.name.clone())
     .unwrap_or_else(|| "Anonymous".to_string());
 
-// ? 연산자 — Option을 체이닝 (optional chaining과 유사)
+// ? 연산자: Option을 체이닝 (optional chaining과 유사)
 fn get_city(user_id: u32) -> Option<String> {
     let user = find_user(user_id)?;  // None이면 즉시 None 반환
     let profile = user.profile?;
@@ -404,13 +404,13 @@ async function processData(path: string): Promise<Data> {
 ```
 
 **문제점:**
-- `catch`의 `e`는 `unknown` 타입 — 뭔지 모름
+- `catch`의 `e`는 `unknown` 타입, 뭔지 모름
 - 함수 시그니처에 "이 함수는 에러를 던질 수 있다"는 정보가 없음
 - 에러를 처리했는지 안 했는지 컴파일러가 강제하지 않음
 
 ### Rust의 Result\<T, E\>
 
-[`Result<T, E>`](/glossary/#에러-처리)는 성공(`Ok(T)`) 또는 실패(`Err(E)`)를 타입으로 표현합니다. 함수 시그니처에 에러 가능성이 명시되어, 컴파일러가 처리를 강제합니다.
+[`Result<T, E>`](/ko/glossary/#에러-처리)는 성공(`Ok(T)`) 또는 실패(`Err(E)`)를 타입으로 표현합니다. 함수 시그니처에 에러 가능성이 명시되어, 컴파일러가 처리를 강제합니다.
 
 ```rust
 use std::fs;
@@ -444,10 +444,10 @@ match process_data("config.json") {
 let data = process_data("config.json").expect("Failed to load config");
 ```
 
-### [`?` 연산자](/glossary/#unwrap-vs-expect-vs-): try/catch 체이닝의 깔끔한 대안
+### [`?` 연산자](/ko/glossary/#unwrap-vs-expect-vs-): try/catch 체이닝의 깔끔한 대안
 
 ```typescript
-// TypeScript — 중첩 try/catch
+// TypeScript: 중첩 try/catch
 async function loadConfig(): Promise<Config> {
   let raw: string;
   try {
@@ -468,7 +468,7 @@ async function loadConfig(): Promise<Config> {
 ```
 
 ```rust
-// Rust — ? 연산자로 깔끔하게
+// Rust: ? 연산자로 깔끔하게
 async fn load_config() -> Result<Config, AppError> {
     let raw = fs::read_to_string("config.json")?;  // 실패 시 즉시 Err 반환
     let parsed: serde_json::Value = serde_json::from_str(&raw)?;
@@ -510,7 +510,7 @@ async function main() {
   console.log(user.name);
 }
 
-// Promise.all — 병렬 실행
+// Promise.all: 병렬 실행
 const [user, posts] = await Promise.all([
   fetchUser(1),
   fetchPosts(1),
@@ -539,7 +539,7 @@ async fn main() {
     println!("{}", user.name);
 }
 
-// 병렬 실행 — tokio::join!
+// 병렬 실행: tokio::join!
 let (user, posts) = tokio::join!(
     fetch_user(1),
     fetch_posts(1),
