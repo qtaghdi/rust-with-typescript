@@ -13,7 +13,7 @@ function mount() {
       '.sl-markdown-content h3',
       '.hero .tagline',
     ],
-    exclude: ['.expressive-code', '.ec-runnable-output', 'table', 'nav', '.chapter-index', '.sl-anchor-link'],
+    exclude: ['.expressive-code', '.ec-runnable-output', 'table', 'nav', '[data-search-highlight]', '.chapter-index', '.sl-anchor-link'],
   });
 }
 

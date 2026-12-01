@@ -27,6 +27,9 @@ jobs:
       - name: Verify examples and prepare client assets
         run: bun run prepare:docs
 
+      - name: Search regression tests
+        run: bun test tests/search.test.ts
+
       - name: Type-check
         run: bun run astro check
 
