@@ -14,14 +14,26 @@ Thank you for your interest in contributing! Here's how to get involved.
 
 ## Getting Started
 
+Install [Bun](https://bun.sh/) and a stable [Rust toolchain](https://rustup.rs/) with `rustc`.
+
 ```bash
 git clone https://github.com/qtaghdi/rust-with-typescript.git
 cd rust-with-typescript
-bun install
+bun install --frozen-lockfile
 bun run dev
 ```
 
 The dev server starts at `http://localhost:4321`.
+
+Before submitting changes, run:
+
+```bash
+bun run prepare:docs
+bun run astro check
+bun run build
+```
+
+Use `bun run preview` to inspect the production build.
 
 ---
 
@@ -32,6 +44,8 @@ src/content/docs/
 ├── *.md          # English chapters  (e.g. ch0-intro.md)
 └── ko/           # Korean chapters   (e.g. ko/ch0-intro.md)
 ```
+
+Instructional diagrams live in `public/diagrams/`, the example display integration in `src/expressive-code/`, and build scripts in `scripts/`.
 
 **Both languages should stay in sync.** When you edit an English chapter, update the Korean counterpart too (or note in your PR that the other language needs updating).
 
