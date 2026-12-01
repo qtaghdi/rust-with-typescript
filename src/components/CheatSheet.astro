@@ -22,7 +22,7 @@ const rows = (group?.[4] ?? []) as string[][];
   .entry { padding-block: 1rem; border-bottom: 1px solid var(--sl-color-gray-5); }
   .entry h3 { font-size: 1rem; margin: 0 0 .65rem; }
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .pair > div { min-width: 0; }
+  .pair > div { min-width: 0; margin: 0 !important; }
   .pair span { display: block; font-size: .75rem; font-weight: 600; color: var(--sl-color-gray-2); margin-bottom: .25rem; }
   .pair pre { margin: 0; padding: .65rem; border: 1px solid var(--sl-color-gray-5); border-radius: .4rem; background: var(--sl-color-gray-6); white-space: pre-wrap; overflow-wrap: anywhere; }
   .pair code { font-size: .82rem; background: none; padding: 0; }
