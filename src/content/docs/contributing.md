@@ -1,6 +1,6 @@
 ---
 title: Contributing
-description: How to contribute to Rust with TypeScript, fix errors, add chapters, translate content
+description: "Learn how to report errors, improve examples and contribute English or Korean translations to the Rust with TypeScript guide."
 ---
 
 Contributions of all kinds are welcome; from fixing a typo to writing a whole new chapter.

@@ -1,6 +1,6 @@
 ---
-title: "Ch.4: Ownership & Borrowing"
-description: "Rust의 메모리 모델과 소유권 시스템"
+title: "Ch.4: 소유권과 빌림"
+description: "Rust 소유권(Ownership), 빌림(Borrowing), 참조, 라이프타임을 TypeScript와 비교하며 코드 예제와 그림으로 이해합니다."
 ---
 
 Rust를 처음 배울 때 가장 많이 막히는 부분이 바로 여기입니다. Borrow Checker와 싸우다 포기하는 분들도 많습니다. 하지만 이 개념들은 "Rust가 이상한 것"이 아니라 "메모리를 안전하게 관리하는 체계적인 방법"입니다. 차근차근 살펴봅시다.

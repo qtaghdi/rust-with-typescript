@@ -1,6 +1,6 @@
 ---
 title: "Ch.9: Traits In Depth"
-description: "dyn Trait, Display, From/Into, blanket implementations, how Rust traits go beyond TypeScript interfaces for truly reusable abstractions"
+description: "Learn Rust trait implementations, trait bounds, Display, From, Into and dynamic dispatch by comparing them with TypeScript interfaces."
 ---
 
 ## 1. Trait Review & Differences from interface

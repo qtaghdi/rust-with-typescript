@@ -1,6 +1,6 @@
 ---
 title: "Ch.9: Trait 심화"
-description: "TypeScript interface의 한계와 Rust trait의 힘, Display, Clone, From/Into까지"
+description: "TypeScript interface와 비교해 Rust trait 구현, 트레이트 제약, Display, From, Into와 동적 디스패치를 이해합니다."
 ---
 
 ## 1. Trait 복습 & interface와의 차이점

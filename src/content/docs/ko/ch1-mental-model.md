@@ -1,6 +1,6 @@
 ---
 title: "Ch.2: Rust의 동작 원리"
-description: "TypeScript와 Rust의 철학 차이"
+description: "JavaScript의 가비지 컬렉션과 Rust의 소유권, 정적 타입 검사와 런타임 검증을 비교하며 Rust의 동작 원리를 이해합니다."
 ---
 
 Rust를 배울 때 가장 먼저 바꿔야 하는 건 문법이 아닙니다. **생각하는 방식**입니다.

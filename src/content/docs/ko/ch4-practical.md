@@ -1,6 +1,6 @@
 ---
 title: "Ch.12: 실전 예제"
-description: "React vs Leptos, Zod vs Serde, 오류 처리 패턴"
+description: "React와 Leptos, Zod와 Serde를 비교하고 TypeScript try/catch를 Rust Result와 오류 전파 방식으로 구현합니다."
 ---
 
 이론은 충분히 봤으니 이제 실제로 코드를 짜봅시다. TypeScript로 만든 것들을 Rust로 구현하면서 차이를 체감해보겠습니다.

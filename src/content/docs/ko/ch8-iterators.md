@@ -1,6 +1,6 @@
 ---
 title: "Ch.8: 이터레이터 & 클로저"
-description: "배열 메서드와 Rust 이터레이터의 지연 평가"
+description: "JavaScript 배열 메서드와 Rust의 클로저, 이터레이터, map, filter, collect를 비교하며 지연 평가를 익힙니다."
 ---
 
 TypeScript에서 `array.filter().map().reduce()`를 즐겨 쓰신다면, Rust의 이터레이터가 굉장히 친숙하게 느껴질 겁니다. 문법만 조금 다를 뿐, 개념은 거의 같습니다. 그리고 Rust 이터레이터의 `map`과 `filter` 같은 어댑터는 결과를 소비할 때까지 계산을 지연하므로 중간 벡터를 만들지 않을 수 있습니다. 어떻게 그게 가능한지 함께 알아봅시다.

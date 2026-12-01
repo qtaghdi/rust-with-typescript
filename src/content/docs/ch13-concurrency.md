@@ -1,6 +1,6 @@
 ---
 title: "Ch.11: Concurrency"
-description: Threads, channels, Mutex, how Rust prevents data races at compile time
+description: "Explore Rust threads, channels, Send, Sync, Mutex and Tokio. Learn the difference between concurrency and parallel execution with diagrams."
 ---
 
 Node.js runs on a **single thread with an event loop**. It handles asynchronous I/O well, but distributing CPU work across multiple cores requires `worker_threads` or separate processes.

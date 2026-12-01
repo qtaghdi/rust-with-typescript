@@ -1,6 +1,6 @@
 ---
 title: "Ch.6: Enum & Pattern Matching"
-description: "TypeScript union types vs Rust enums, exhaustive match, Option/Result patterns, and a real-world state machine example"
+description: "Compare Rust enums, match, if let and Option with TypeScript discriminated unions, then model HTTP request states with a state machine."
 ---
 
 When working with TypeScript, you often reach for union types like `string | number | null` or discriminated unions.
