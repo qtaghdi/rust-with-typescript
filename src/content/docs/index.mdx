@@ -1,6 +1,6 @@
 ---
 title: Rust with TypeScript
-description: Learn Rust from a TypeScript perspective. Side-by-side code comparisons, ownership explained with JS mental models, and runnable code examples. Free to read, 14 chapters.
+description: Learn Rust from a TypeScript perspective. Side-by-side code comparisons, ownership explained with JS mental models, and verified Rust example outputs. Free to read, 14 chapters.
 template: splash
 hero:
   tagline: If you know TypeScript, Rust is closer than you think.
@@ -15,7 +15,7 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, Aside, Steps } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
 
 <div class="code-compare">
 
@@ -38,87 +38,50 @@ async fn get_user(id: &str) -> Result<String, Error> {
 
 </div>
 
----
 
-<Aside type="tip" title="Who is this guide for?">
 Written for developers who build production software with TypeScript and want to learn Rust.
-If you avoid `any`, value the safety net that types provide, and want predictable performance; Rust will feel like a natural next step.
-</Aside>
+Compare familiar TypeScript patterns to learn ownership, error handling, and Rust's type system.
 
----
 
 ## Chapters
 
-<CardGrid stagger>
-  <Card title="Ch.1: Introduction" icon="open-book">
-    TypeScript is already good enough; so why Rust? Runtime errors, performance ceilings, GC pauses. Real pain points every TypeScript developer has hit.
-  </Card>
-  <Card title="Ch.2: Mental Model" icon="puzzle">
-    GC vs Ownership, runtime vs compile-time safety, zero-cost abstractions. Before syntax, you need to shift **how you think**.
-  </Card>
-  <Card title="Ch.3: Syntax Basics" icon="document">
-    Variables, functions, structs, traits, Option, Result, async/await, generics; TypeScript and Rust side by side.
-  </Card>
-  <Card title="Ch.4: Ownership & Borrowing" icon="warning">
-    Why the borrow checker says no, stack vs heap, lifetimes. Direct answers to **"why does this work in JS but not Rust?"**
-  </Card>
-  <Card title="Ch.5: Cargo & Modules" icon="seti:config">
-    From npm and package.json to Cargo.toml. Package manager, module declarations, pub/use; compared to TypeScript import/export.
-  </Card>
-  <Card title="Ch.6: Enums & Pattern Matching" icon="list-format">
-    TypeScript union types, Rust-style. Why `match`'s exhaustiveness requirement makes your code safer; shown through a state machine example.
-  </Card>
-  <Card title="Ch.7: Collections" icon="seti:db">
-    Array/Map/String vs Vec/HashMap/String. How ownership interacts with collections, and when to clone vs borrow.
-  </Card>
-  <Card title="Ch.8: Iterators & Closures" icon="rocket">
-    Why `.map().filter().collect()` chains can optimize similarly to handwritten loops; zero-cost abstractions in action.
-  </Card>
-  <Card title="Ch.9: Traits in Depth" icon="star">
-    `dyn Trait`, `Display`, `From/Into`, trait objects. What TypeScript interfaces can't do; and how Rust traits fill that gap.
-  </Card>
-  <Card title="Ch.10: Smart Pointers" icon="laptop">
-    Box, Rc, Arc, RefCell; when to use each, and how they map to familiar JavaScript reference patterns.
-  </Card>
-  <Card title="Ch.11: Concurrency" icon="approve-check-circle">
-    Threads, channels, Mutex, async runtimes. How Rust prevents data races at compile time; something no JS runtime can do.
-  </Card>
-  <Card title="Ch.12: Practical Examples" icon="document">
-    Compare React with Leptos, Zod with Serde, and error handling patterns.
-  </Card>
-  <Card title="Ch.13: Testing" icon="approve-check-circle">
-    Learn built-in tests, cargo test, and documentation tests.
-  </Card>
-  <Card title="Ch.14: Learning Roadmap" icon="moon">
-    A 6-month curriculum, curated resources, and tips for TypeScript developers. How to stop fighting the borrow checker and start working with it.
-  </Card>
-</CardGrid>
+<div class="chapter-index">
+  <section>
+    <h3>Getting started</h3>
+    <ol start="1">
+      <li><a href="/ch0-intro/">Introduction</a></li>
+      <li><a href="/ch1-mental-model/">Mental models</a></li>
+    </ol>
+  </section>
+  <section>
+    <h3>Core language</h3>
+    <ol start="3">
+      <li><a href="/ch2-syntax/">Syntax basics</a></li>
+      <li><a href="/ch3-ownership/">Ownership and borrowing</a></li>
+      <li><a href="/ch10-cargo/">Cargo and modules</a></li>
+    </ol>
+  </section>
+  <section>
+    <h3>Type system</h3>
+    <ol start="6">
+      <li><a href="/ch6-enums/">Enums and pattern matching</a></li>
+      <li><a href="/ch7-collections/">Collections</a></li>
+      <li><a href="/ch8-iterators/">Iterators and closures</a></li>
+      <li><a href="/ch9-traits/">Traits in depth</a></li>
+    </ol>
+  </section>
+  <section>
+    <h3>Practice</h3>
+    <ol start="10">
+      <li><a href="/ch12-smart-pointers/">Smart pointers</a></li>
+      <li><a href="/ch13-concurrency/">Concurrency</a></li>
+      <li><a href="/ch4-practical/">Practical examples</a></li>
+      <li><a href="/ch11-testing/">Testing</a></li>
+      <li><a href="/ch5-roadmap/">Learning roadmap</a></li>
+    </ol>
+  </section>
+</div>
 
----
-
-## Learning Path
-
-<Steps>
-
-1. **Shift your mindset** (Ch.1–2)
-
-   Philosophy before syntax. Understand why memory is safe without GC, and why compile-time guarantees beat runtime checks.
-
-2. **Learn the core language** (Ch.3–5)
-
-   Rust syntax with familiar TypeScript comparisons, **Ownership & Borrowing**, and the **Cargo module system**; in sequence.
-
-3. **Master the type system** (Ch.6–9)
-
-   Enums, collections, iterators, traits. After this, you can read and write Rust without getting stuck.
-
-4. **Apply it in practice** (Ch.10–14)
-
-   Smart pointers, concurrency, real-world patterns, testing, and a roadmap to guide your self-study.
-
-</Steps>
-
----
 
 ## TypeScript → Rust: What Changes?
 

@@ -19,12 +19,9 @@
  * - `data-language` attribute (used by the client script to skip non-Rust blocks)
  *
  * The client-side script (`public/runnable-code.js`) queries `.ec-runnable`
- * figures on page load and injects a **Run** button into each one.
+ * figures on page load and attaches a verified output disclosure.
  *
- * ### Security note
- * Adding `runnable` here only affects the UI. Actual execution is gated by the
- * SHA-256 allowlist in `src/lib/runnable-code.ts` — the API will reject any code
- * that was not present in the documentation at build time.
+ * The browser reveals results verified during the documentation build.
  */
 
 import { definePlugin, addClassName } from 'expressive-code';

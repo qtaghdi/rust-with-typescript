@@ -60,7 +60,7 @@ src/content/docs/
 
 ## Runnable Code Blocks
 
-Add the `runnable` flag to make a Rust block executable in the browser:
+Add the `runnable` flag to show a Rust block's build-verified output in the browser:
 
 ````markdown
 ```rust runnable

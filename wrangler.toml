@@ -6,6 +6,3 @@ compatibility_flags = ["nodejs_compat"]
 [assets]
 directory = "dist"
 
-[vars]
-RUST_RUNNER_URL = "https://rust-sandbox-runner.fly.dev/run"
-

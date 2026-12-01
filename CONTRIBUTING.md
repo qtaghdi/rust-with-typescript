@@ -59,7 +59,7 @@ src/content/docs/
 
 ### Runnable Code Blocks
 
-To make a Rust code block executable in the browser, add the `runnable` meta flag:
+For a self-contained, deterministic Rust example that uses no external input or dependencies, add the `runnable` meta flag to publish its verified output:
 
 ````markdown
 ```rust runnable
@@ -69,10 +69,10 @@ fn main() {
 ```
 ````
 
-After adding runnable blocks, the build script (`scripts/generate-hashes.mjs`) must be run before serving. `bun run build` does this automatically. For local dev, run:
+The build compiles and runs these examples using a stable Rust toolchain. Failed compilation or execution fails the build. The browser displays the resulting output, not a live execution. Verify examples locally with:
 
 ```bash
-node scripts/generate-hashes.mjs
+bun run prepare:docs
 ```
 
 ---
