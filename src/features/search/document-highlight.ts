@@ -37,7 +37,10 @@ export const highlightDocumentMatch = (scroll = true, pageTransition?: Promise<v
     return heading?.id === anchor;
   };
   const match = matching.find((candidate) => inSection(candidate.element)) ?? matching[0];
-  if (!match) return;
+  if (!match) {
+    if (anchor) document.getElementById(anchor)?.scrollIntoView({ block: "start" });
+    return;
+  }
 
   const { element, nodes, ranges } = match;
   element.dataset.searchHighlight = "true";

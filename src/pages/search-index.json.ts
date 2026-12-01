@@ -5,7 +5,7 @@ import { articleKeywords, type SearchArticle } from "../features/search/search-i
 export const prerender = true;
 
 const clean = (text: string) => text
-  .replace(/<[^>]*>/g, " ")
+  .replace(/<\/?(?:div|span|a|img|br|p|strong|em|ul|li|section|code|pre|table|thead|tbody|tr|th|td|details|summary|Aside|CheatSheet)(?:\s[^>]*)?\s*\/?>/g, " ")
   .replace(/!?(?:\[([^\]]*)\])\([^)]*\)/g, "$1")
   .replace(/^[\s#>|*-]+/gm, "")
   .replace(/[`*_]/g, "")
@@ -38,6 +38,14 @@ const sectionsOf = (body: string, headings: { text: string; slug: string }[]) =>
   return sections;
 };
 
+const groups = [
+  { ids: ["ch0-intro","ch1-mental-model"], en: "Getting started", ko: "시작하기" },
+  { ids: ["ch2-syntax","ch3-ownership","ch10-cargo"], en: "Core language", ko: "핵심 언어" },
+  { ids: ["ch6-enums","ch7-collections","ch8-iterators","ch9-traits","ch12-smart-pointers","ch13-concurrency"], en: "Type system", ko: "타입 시스템" },
+  { ids: ["ch4-practical","ch11-testing","ch5-roadmap"], en: "Practical", ko: "실전 응용" },
+  { ids: ["cheat-sheet","glossary"], en: "Reference", ko: "레퍼런스" },
+];
+
 export const GET = async () => {
   const articles = await getCollection("docs", ({ id, data }) => Boolean(articleKeywords[id.replace(/^ko\//, "")]) && !data.draft);
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -50,7 +58,7 @@ export const GET = async () => {
       id,
       title: data.title,
       description: data.description ?? "",
-      category: ko ? "Rust 학습 가이드" : "Rust learning guide",
+      category: groups.find(group => group.ids.includes(slug))?.[ko ? "ko" : "en"] ?? "",
       url: base + "/" + id + "/",
       keywords: articleKeywords[slug]?.[ko ? 1 : 0] ?? [],
       sections: slug === "cheat-sheet" ? cheatSheet.map(group => {
