@@ -31,21 +31,10 @@
 
   &::-webkit-details-marker { display: none; }
 
-  &::before {
-    content: '';
-    width: 0.45rem;
-    height: 0.45rem;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(-45deg);
-    flex-shrink: 0;
-  }
 
   &:hover { background: var(--sl-color-bg-nav); }
   &:focus-visible { outline: 2px solid var(--sl-color-accent-high); outline-offset: -3px; }
 }
-
-.ec-runnable-output[open] .ec-runnable-summary::before { transform: rotate(45deg); }
 
 .ec-runnable-note {
   margin-inline-start: auto;
