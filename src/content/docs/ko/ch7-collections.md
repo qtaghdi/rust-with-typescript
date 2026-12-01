@@ -1,6 +1,6 @@
 ---
 title: "Ch.7: 컬렉션"
-description: "Array/Map/String vs Vec/HashMap/String, Rust의 컬렉션 타입 핵심 개념"
+description: "TypeScript의 배열, Map, 문자열과 비교하며 Rust Vec, HashMap, String, 슬라이스와 안전한 인덱스 접근을 이해합니다."
 ---
 
 TypeScript에서 배열, 문자열, Map을 자유자재로 다뤘다면, Rust에서도 비슷한 컬렉션 타입들이 있습니다. 다만 소유권 시스템 때문에 동작 방식이 조금 다릅니다. 이 챕터에서는 TypeScript 개발자 눈높이에서 Rust의 세 가지 핵심 컬렉션을 비교해봅니다.

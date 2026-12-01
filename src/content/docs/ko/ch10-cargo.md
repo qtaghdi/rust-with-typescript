@@ -1,6 +1,6 @@
 ---
 title: "Ch.5: Cargo & 모듈 시스템"
-description: "npm/package.json에서 Cargo.toml로, Rust의 패키지 매니저와 모듈 시스템 핵심 개념"
+description: "npm과 package.json에 익숙한 개발자를 위해 Cargo 명령어, Cargo.toml, 크레이트, 모듈과 워크스페이스를 설명합니다."
 ---
 
 TypeScript 개발자에게 npm/yarn은 일상입니다. 의존성 설치, 스크립트 실행, 빌드, 모두 npm을 통해 처리하죠. Rust의 **[Cargo](/ko/glossary/#패키지--도구)**는 그 역할을 훨씬 통합적으로 수행하는 공식 패키지 매니저이자 빌드 도구입니다. npm + tsc + jest + typedoc을 하나로 합쳐놓은 것이라고 생각하면 됩니다. 그리고 Cargo는 단순한 도구가 아니라 Rust의 **모듈 시스템**과 긴밀하게 연결되어 있습니다.

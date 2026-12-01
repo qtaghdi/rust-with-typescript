@@ -1,6 +1,6 @@
 ---
 title: "Ch.1: Introduction"
-description: "Why TypeScript developers should learn Rust"
+description: "Discover what Rust offers beyond TypeScript, when its memory safety and performance matter, and how to start learning without a C or C++ background."
 ---
 
 You're already doing great work with TypeScript; so why bother learning Rust?

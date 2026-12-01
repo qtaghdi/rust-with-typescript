@@ -1,6 +1,6 @@
 ---
 title: 기여하기
-description: Rust with TypeScript에 기여하는 방법, 오류 수정, 챕터 추가, 번역
+description: "Rust with TypeScript의 오류 제보, 예제 개선, 챕터 추가와 한국어·영어 문서 번역에 참여하는 방법입니다."
 ---
 
 오탈자 수정부터 새 챕터 작성까지, 모든 종류의 기여를 환영합니다.

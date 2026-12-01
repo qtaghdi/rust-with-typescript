@@ -1,6 +1,6 @@
 ---
 title: "Glossary"
-description: "TypeScript ↔ Rust concept mapping, a quick-reference for when you get stuck"
+description: "Find concise comparisons of TypeScript and Rust concepts, including ownership, borrowing, types, traits, errors and packages."
 ---
 
 When learning Rust after writing TypeScript, you frequently run into the question "what is the Rust equivalent of this?" This page is a 1-to-1 reference mapping TypeScript concepts to their Rust counterparts.

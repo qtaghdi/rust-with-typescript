@@ -1,6 +1,6 @@
 ---
 title: "Ch.3: Syntax Basics"
-description: "Variables, functions, structs, traits, Option, Result, async/await, every core Rust concept mapped 1:1 to TypeScript equivalents with runnable examples"
+description: "Learn Rust syntax through TypeScript comparisons: variables, functions, structs, traits, Option, Result, async/await and generics."
 ---
 
 ## 3-1. Variables and Types

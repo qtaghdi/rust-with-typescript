@@ -1,6 +1,6 @@
 ---
 title: "Ch.13: Testing"
-description: "From Jest/Vitest to Rust's built-in tests, a complete guide to #[test] and cargo test"
+description: "Learn Rust's built-in testing tools with familiar Jest and Vitest comparisons, including assertions, unit tests, integration tests and doctests."
 ---
 
 TypeScript developers write tests using external libraries like Jest or Vitest. Rust has a testing framework built directly into the language. No separate installation needed; you can start right away.

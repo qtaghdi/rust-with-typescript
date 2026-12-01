@@ -1,6 +1,6 @@
 ---
 title: "Ch.14: Learning Roadmap"
-description: "A 6-month Rust roadmap for TypeScript developers"
+description: "Follow a six-month Rust learning roadmap for TypeScript developers, from core syntax and ownership to async programming and practical projects."
 ---
 
 Rust takes time to learn. Saying "you can pick it up in a week" would be a lie. But if you're already comfortable with types like TypeScript developers are, you can get up to speed much faster than developers from other backgrounds.

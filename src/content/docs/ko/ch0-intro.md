@@ -1,6 +1,6 @@
 ---
 title: "Ch.1: 들어가며"
-description: "TypeScript 개발자가 Rust를 배워야 하는 이유"
+description: "TypeScript 개발자가 Rust를 배우면 어떤 점이 달라지는지 알아봅니다. 메모리 안전성, 성능, 활용 분야와 학습 시작 방법을 소개합니다."
 ---
 
 TypeScript를 잘 쓰고 있는데, 왜 Rust를 배워야 할까요?

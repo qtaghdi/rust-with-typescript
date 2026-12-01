@@ -1,6 +1,6 @@
 ---
 title: "Ch.3: 문법 기초"
-description: "변수, 함수, 타입, async/await 등 핵심 문법 대조"
+description: "TypeScript 문법과 비교하며 Rust의 변수, 함수, 구조체, 트레이트, Option, Result, async/await, 제네릭을 익힙니다."
 ---
 
 ## 3-1. 변수와 타입

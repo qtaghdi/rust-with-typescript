@@ -32,6 +32,7 @@ export default defineConfig({
 				dark:  './src/assets/logo-dark.svg',
 				replacesTitle: false,
 			},
+			routeMiddleware: './src/seo-route.ts',
 			customCss: ['./src/styles/custom.scss'],
 			head: [
 				// ── Fonts ────────────────────────────────────────────────
@@ -59,49 +60,7 @@ export default defineConfig({
 					tag: 'script',
 					attrs: { type: 'module', src: '/juliya.generated.js' },
 				},
-				// ── Open Graph ───────────────────────────────────────────
-				{ tag: 'meta', attrs: { property: 'og:type',         content: 'website' } },
-				{ tag: 'meta', attrs: { property: 'og:site_name',    content: 'Rust with TypeScript' } },
-				{ tag: 'meta', attrs: { property: 'og:image',        content: `${SITE_URL}/og-image.png` } },
-				{ tag: 'meta', attrs: { property: 'og:image:width',  content: '1200' } },
-				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
-				{ tag: 'meta', attrs: { property: 'og:image:alt',    content: 'Rust with TypeScript; A practical guide for TypeScript developers' } },
-				// ── Twitter Card ─────────────────────────────────────────
-				{ tag: 'meta', attrs: { name: 'twitter:card',      content: 'summary_large_image' } },
-				{ tag: 'meta', attrs: { name: 'twitter:image',     content: `${SITE_URL}/og-image.png` } },
-				{ tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'Rust with TypeScript; A practical guide for TypeScript developers' } },
-				// ── JSON-LD structured data ──────────────────────────────
-				{
-					tag: 'script',
-					attrs: { type: 'application/ld+json' },
-					content: JSON.stringify({
-						'@context': 'https://schema.org',
-						'@type': 'TechArticle',
-						name: 'Rust with TypeScript',
-						description:
-							'A practical Rust learning guide for TypeScript developers. Side-by-side comparisons, ownership explained from a JS perspective, and runnable code examples.',
-						url: SITE_URL,
-						image: `${SITE_URL}/og-image.png`,
-						inLanguage: ['en', 'ko'],
-						author: {
-							'@type': 'Person',
-							name: 'qtaghdi',
-							url: 'https://github.com/qtaghdi',
-						},
-						publisher: {
-							'@type': 'Organization',
-							name: 'Rust with TypeScript',
-							url: SITE_URL,
-						},
-						educationalLevel: 'Intermediate',
-						teaches: [
-							'Rust programming language',
-							'Systems programming',
-							'Memory safety',
-							'Ownership and borrowing',
-						],
-					}),
-				},
+
 			],
 			expressiveCode: {
 				themes: ['one-dark-pro', 'github-light'],
@@ -133,7 +92,7 @@ export default defineConfig({
 					translations: { ko: '핵심 언어' },
 					items: [
 						{ label: 'Ch.3: Syntax Basics',         translations: { ko: 'Ch.3: 문법 기초' },             slug: 'ch2-syntax' },
-						{ label: 'Ch.4: Ownership & Borrowing', translations: { ko: 'Ch.4: Ownership & Borrowing' }, slug: 'ch3-ownership' },
+						{ label: 'Ch.4: Ownership & Borrowing', translations: { ko: 'Ch.4: 소유권과 빌림' }, slug: 'ch3-ownership' },
 						{ label: 'Ch.5: Cargo & Modules',       translations: { ko: 'Ch.5: Cargo & 모듈 시스템' },   slug: 'ch10-cargo' },
 					],
 				},

@@ -1,6 +1,6 @@
 ---
 title: "Ch.10: 스마트 포인터"
-description: Box, Rc, Arc, RefCell, 메모리를 안전하게 제어하는 Rust의 핵심 도구
+description: "Rust의 Box, Rc, Arc, RefCell을 비교하고 참조 카운팅과 공유 소유권, 빌림의 차이를 코드와 그림으로 이해합니다."
 ---
 
 TypeScript에는 참조(reference)가 하나뿐입니다. 모든 객체는 힙에 있고, GC가 알아서 관리합니다.

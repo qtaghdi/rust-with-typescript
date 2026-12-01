@@ -1,6 +1,6 @@
 ---
 title: "Ch.11: 동시성"
-description: 스레드, 채널, Mutex, Rust가 데이터 레이스를 컴파일 타임에 막는 방법
+description: "Rust의 스레드, 채널, Send, Sync, Mutex, Tokio를 배우고 동시성과 병렬성의 차이를 시각 자료로 이해합니다."
 ---
 
 Node.js는 **싱글 스레드 + 이벤트 루프**입니다. 비동기 I/O는 잘 처리하지만, CPU를 여러 코어에 분산시키려면 `worker_threads`나 별도 프로세스가 필요합니다.

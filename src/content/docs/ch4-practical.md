@@ -1,6 +1,6 @@
 ---
 title: "Ch.12: Practical Examples"
-description: "React vs Leptos, Zod vs Serde, error handling patterns"
+description: "Compare React and Leptos, Zod and Serde, and TypeScript try/catch with Rust Result and error propagation through practical examples."
 ---
 
 Enough theory; let's write some actual code. We'll implement the same things in both TypeScript and Rust to feel the differences firsthand.

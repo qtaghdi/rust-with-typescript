@@ -1,6 +1,6 @@
 ---
 title: "Ch.13: 테스트"
-description: "Jest/Vitest에서 Rust 내장 테스트로, #[test]와 cargo test 실용 가이드"
+description: "Jest와 Vitest에 익숙한 개발자를 위해 Rust cargo test, 어설션, 단위 테스트, 통합 테스트와 문서 테스트를 설명합니다."
 ---
 
 TypeScript 개발자는 Jest나 Vitest 같은 외부 라이브러리로 테스트를 씁니다. Rust는 테스트 프레임워크가 언어에 내장되어 있습니다. 별도 설치 없이 바로 시작할 수 있습니다.

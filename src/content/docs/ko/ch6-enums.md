@@ -1,6 +1,6 @@
 ---
 title: "Ch.6: Enum & 패턴 매칭"
-description: "TypeScript union type vs Rust enum, 그리고 match의 힘"
+description: "Rust enum, match, if let, Option을 TypeScript의 구별된 유니언과 비교하고 HTTP 요청 상태 머신을 구현합니다."
 ---
 
 TypeScript를 쓰다 보면 `string | number | null` 같은 union type이나 discriminated union을 자주 쓰게 됩니다.

@@ -1,6 +1,6 @@
 ---
 title: "Ch.5: Cargo & Module System"
-description: "From npm/package.json to Cargo.toml, a complete guide to Rust's package manager and module system"
+description: "Learn Cargo commands, Cargo.toml, crate dependencies, modules and workspaces by comparing them with npm and TypeScript projects."
 ---
 
 For TypeScript developers, npm/yarn is part of daily life. Installing dependencies, running scripts, building; all handled through npm. Rust's **[Cargo](/glossary/#packages--tools)** is the official package manager and build tool that covers all of that, in a far more integrated way. Think of it as npm + tsc + jest + typedoc rolled into one. And Cargo isn't just a tool; it's tightly coupled with Rust's **module system**.

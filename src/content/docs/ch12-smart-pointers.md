@@ -1,6 +1,6 @@
 ---
 title: "Ch.10: Smart Pointers"
-description: Box, Rc, Arc, RefCell, Rust's core tools for safe memory control
+description: "Learn when to use Box, Rc, Arc and RefCell, how reference counting works, and how shared ownership differs from ordinary borrowing."
 ---
 
 TypeScript has only one kind of reference. Every object lives on the heap, and the GC manages it all automatically.

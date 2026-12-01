@@ -1,6 +1,6 @@
 ---
 title: "Ch.2: How Rust Works"
-description: "GC vs Ownership, compile-time safety vs runtime checks, the programming model shift every TypeScript developer needs before learning Rust syntax"
+description: "Compare JavaScript garbage collection with Rust ownership, static type checking and runtime validation. Understand the design principles behind Rust."
 ---
 
 When learning Rust, the first thing you need to change isn't the syntax. It's **how you think**.

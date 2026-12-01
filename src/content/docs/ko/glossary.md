@@ -1,6 +1,6 @@
 ---
 title: "용어 사전"
-description: "TypeScript ↔ Rust 핵심 개념 대응표, 막힐 때 바로 찾아보는 레퍼런스"
+description: "소유권, 빌림, 타입, 트레이트, 오류 처리, 패키지 등 Rust와 TypeScript의 핵심 개념을 한곳에서 비교합니다."
 ---
 
 TypeScript 코드를 짜다가 Rust를 배울 때 "이건 Rust에서 뭐지?"라는 질문이 자주 생깁니다. 이 페이지는 TypeScript 개념과 Rust 개념을 1:1로 대응시킨 레퍼런스입니다.

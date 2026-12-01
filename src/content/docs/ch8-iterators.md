@@ -1,6 +1,6 @@
 ---
 title: "Ch.8: Iterators & Closures"
-description: "How iterator adapters compose lazily and can avoid unnecessary intermediate allocations"
+description: "Compare Rust iterators, closures, filter, map and collect with JavaScript array methods. Understand lazy evaluation and intermediate allocations."
 ---
 
 If you enjoy writing `array.filter().map().reduce()` in TypeScript, Rust's iterators will feel very familiar. The syntax is a little different, but the concept is nearly identical. And thanks to **zero-cost abstractions**, Rust's lazy adapters can avoid materializing intermediate collections. Let's find out how that's possible.
