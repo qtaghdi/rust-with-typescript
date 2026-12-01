@@ -55,40 +55,6 @@ Borrowing with `&name` leaves the original owner available. Moving the value to 
 
 Use the [glossary](https://rust-with-typescript.qtaghdi.workers.dev/glossary/) for quick reference.
 
-## Local development
-
-Install [Bun](https://bun.sh/) and a stable [Rust toolchain](https://rustup.rs/) with `rustc`.
-
-```bash
-git clone https://github.com/qtaghdi/rust-with-typescript.git
-cd rust-with-typescript
-bun install --frozen-lockfile
-bun run dev
-```
-
-The development server runs at `http://localhost:4321`.
-
-| Command | Purpose |
-| --- | --- |
-| `bun run prepare:docs` | Verify Rust examples and generate client assets |
-| `bun run astro check` | Check types and content after preparing assets |
-| `bun run build` | Verify examples and build for production |
-| `bun run preview` | Preview the production build |
-
-The website does not depend on a live code execution server. Examples marked `runnable` are compiled and executed at build time, and the browser reveals their stored output.
-
-## Project structure
-
-| Path | Purpose |
-| --- | --- |
-| `src/content/docs/` | English chapters and reference |
-| `src/content/docs/ko/` | Korean chapters and reference |
-| `public/diagrams/` | Localized instructional diagrams |
-| `src/expressive-code/` | Verified example display integration |
-| `scripts/` | Example verification and asset generation |
-
-Built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/), with [Juliya](https://github.com/Oddmash/juliya) for text wrapping. Deployed to [Cloudflare Workers](https://workers.cloudflare.com/).
-
 ## Contributing and license
 
 Corrections and improvements are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) for the bilingual content and example verification workflow.
