@@ -1,0 +1,46 @@
+/* Keep navigation surfaces stable while the next document is prepared. */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0 auto auto 0;
+  inline-size: 0;
+  block-size: 3px;
+  z-index: 2147483000;
+  background: var(--sl-color-accent);
+  pointer-events: none;
+  opacity: 0;
+  transition: inline-size 180ms ease, opacity 150ms ease;
+}
+html[data-rts-progress]::before { opacity: 1; }
+html[data-rts-progress='loading']::before { inline-size: 12%; }
+html[data-rts-progress='waiting']::before { inline-size: 84%; transition-duration: 1.2s; }
+html[data-rts-progress='done']::before { inline-size: 100%; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+.sidebar-content details > summary { cursor: pointer; }
+.sidebar-content details > summary .caret { transition: transform 220ms cubic-bezier(.22,.7,.25,1); }
+.navigation-track { position: relative; isolation: isolate; }
+.navigation-marker {
+  position: absolute;
+  pointer-events: none;
+  inset: 0 auto auto 0;
+  border-inline-start: 2px solid var(--sl-color-accent);
+  background: color-mix(in srgb, var(--sl-color-accent) 9%, transparent);
+  border-radius: 0 5px 5px 0;
+  z-index: -1;
+  opacity: 0;
+  transition: transform 240ms cubic-bezier(.22,.7,.25,1), height 240ms cubic-bezier(.22,.7,.25,1), width 240ms cubic-bezier(.22,.7,.25,1), opacity 150ms ease;
+}
+.navigation-track a { position: relative; transition: color 160ms ease; }
+.navigation-track a[aria-current='true'] { color: var(--sl-color-accent-high); font-weight: 600; }
+.navigation-track a[aria-current='true']::before { background: transparent; }
+.navigation-track a:focus-visible { outline: 2px solid var(--sl-color-accent-high); outline-offset: 2px; }
+@media (max-width: 22.5rem) {
+  .site-title span { font-size: .75rem !important; }
+  .mobile-preferences { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: .5rem; }
+  .mobile-preferences .social-icons { grid-column: 1 / -1; }
+  .mobile-preferences :is(starlight-theme-select, starlight-lang-select) { inline-size: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html::before, .navigation-marker, .navigation-track a, .sidebar-content details > summary .caret { transition: none; }
+}

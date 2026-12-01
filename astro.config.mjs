@@ -11,6 +11,7 @@ const SITE_URL = 'https://rust-with-typescript.qtaghdi.workers.dev';
 // https://astro.build/config
 export default defineConfig({
 	site: SITE_URL,
+	prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
 	markdown: { rehypePlugins: [wrapTables] },
 	output: 'server',
 	adapter: cloudflare({ imageService: 'compile' }),
@@ -36,6 +37,11 @@ export default defineConfig({
 			},
 			routeMiddleware: './src/seo-route.ts',
 			customCss: ['./src/styles/custom.scss'],
+			pagefind: false,
+			components: {
+				Head: './src/features/navigation/document-head.astro',
+				Search: './src/features/search/document-search.astro',
+			},
 			head: [
 				// ── Fonts ────────────────────────────────────────────────
 				{
