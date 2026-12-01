@@ -60,7 +60,7 @@ src/content/docs/
 
 ## 실행 가능한 코드 블록
 
-`runnable` 플래그를 추가하면 브라우저에서 Rust 코드를 직접 실행할 수 있습니다:
+`runnable` 플래그를 추가하면 빌드 시 검증한 Rust 코드의 출력 결과를 브라우저에서 확인할 수 있습니다:
 
 ````markdown
 ```rust runnable

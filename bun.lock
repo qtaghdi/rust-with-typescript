@@ -8,6 +8,7 @@
         "@astrojs/cloudflare": "12",
         "@astrojs/sitemap": "^3.7.1",
         "@astrojs/starlight": "^0.37.7",
+        "@oddmash/juliya": "0.6.0",
         "astro": "^5.18.1",
         "expressive-code": "^0.41.7",
         "sharp": "^0.34.2",
@@ -18,6 +19,8 @@
     },
   },
   "packages": {
+    "@oddmash/juliya": ["@oddmash/juliya@0.6.0", "", { "peerDependencies": { "react": "^18.2.0 || ^19.0.0" }, "optionalPeers": ["react"] }, "sha512-/htrx48qFHok/7pN/4o594txOncOweJK59AFbs8x0yE3jcvRf0Q9JTIHW/cid9LQjSbcMLAEKPgluBUMFohy4Q=="],
+
     "@astrojs/cloudflare": ["@astrojs/cloudflare@12.6.13", "", { "dependencies": { "@astrojs/internal-helpers": "0.7.6", "@astrojs/underscore-redirects": "1.0.0", "@cloudflare/workers-types": "^4.20260116.0", "tinyglobby": "^0.2.15", "vite": "^6.4.1", "wrangler": "4.59.2" }, "peerDependencies": { "astro": "^5.7.0" } }, "sha512-oKaCyiovyQr183r9U93787Ju1zwk+rRMgPnLTwCLckHmOUK7sltA1Gp4LSGt8oNMgqQS6jR7uRdfQ/NPul37QA=="],
 
     "@astrojs/compiler": ["@astrojs/compiler@2.13.1", "", {}, "sha512-f3FN83d2G/v32ipNClRKgYv30onQlMZX1vCeZMjPsMMPl1mDpmbl0+N5BYo4S/ofzqJyS5hvwacEo0CCVDn/Qg=="],

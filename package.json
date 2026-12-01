@@ -4,11 +4,12 @@
   "version": "0.0.1",
   "license": "CC-BY-NC-ND-4.0",
   "scripts": {
-    "dev": "node scripts/generate-hashes.mjs && astro dev",
-    "start": "astro dev",
-    "build": "node scripts/generate-og.mjs && node scripts/generate-hashes.mjs && astro build",
+    "dev": "bun run prepare:docs && astro dev",
+    "start": "bun run dev",
+    "build": "node scripts/generate-og.mjs && bun run prepare:docs && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "prepare:docs": "node scripts/generate-results.mjs && bun build scripts/juliya-client.ts --target browser --outfile public/juliya.generated.js"
   },
   "dependencies": {
     "@astrojs/cloudflare": "12",
@@ -16,7 +17,8 @@
     "@astrojs/starlight": "^0.37.7",
     "astro": "^5.18.1",
     "expressive-code": "^0.41.7",
-    "sharp": "^0.34.2"
+    "sharp": "^0.34.2",
+    "@oddmash/juliya": "0.6.0"
   },
   "devDependencies": {
     "sass": "^1.98.0"

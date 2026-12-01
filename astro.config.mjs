@@ -5,7 +5,7 @@ import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import { runnableCodePlugin } from './src/expressive-code/runnable-plugin.mjs';
 
-const SITE_URL = 'https://rust-with-typescript.pages.dev';
+const SITE_URL = 'https://rust-with-typescript.qtaghdi.workers.dev';
 
 // https://astro.build/config
 export default defineConfig({
@@ -54,6 +54,10 @@ export default defineConfig({
 				{
 					tag: 'script',
 					attrs: { type: 'module', src: '/runnable-code.js' },
+				},
+				{
+					tag: 'script',
+					attrs: { type: 'module', src: '/juliya.generated.js' },
 				},
 				// ── Open Graph ───────────────────────────────────────────
 				{ tag: 'meta', attrs: { property: 'og:type',         content: 'website' } },
