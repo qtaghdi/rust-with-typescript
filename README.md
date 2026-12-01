@@ -53,7 +53,7 @@ Borrowing with `&name` leaves the original owner available. Moving the value to 
 | Type system | [6. Enums and pattern matching](https://rust-with-typescript.qtaghdi.workers.dev/ch6-enums/) · [7. Collections](https://rust-with-typescript.qtaghdi.workers.dev/ch7-collections/) · [8. Iterators and closures](https://rust-with-typescript.qtaghdi.workers.dev/ch8-iterators/) · [9. Traits](https://rust-with-typescript.qtaghdi.workers.dev/ch9-traits/) |
 | Practice and advanced topics | [10. Smart pointers](https://rust-with-typescript.qtaghdi.workers.dev/ch12-smart-pointers/) · [11. Concurrency](https://rust-with-typescript.qtaghdi.workers.dev/ch13-concurrency/) · [12. Practical examples](https://rust-with-typescript.qtaghdi.workers.dev/ch4-practical/) · [13. Testing](https://rust-with-typescript.qtaghdi.workers.dev/ch11-testing/) · [14. Learning roadmap](https://rust-with-typescript.qtaghdi.workers.dev/ch5-roadmap/) |
 
-Use the [glossary](https://rust-with-typescript.qtaghdi.workers.dev/glossary/) for quick reference.
+Use the [Rust cheat sheet](https://rust-with-typescript.qtaghdi.workers.dev/cheat-sheet/) (with printable PDF) and [glossary](https://rust-with-typescript.qtaghdi.workers.dev/glossary/) for quick reference.
 
 ## Contributing and license
 

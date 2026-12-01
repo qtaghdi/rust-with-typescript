@@ -121,6 +121,7 @@ export default defineConfig({
 					label: 'Reference',
 					translations: { ko: '레퍼런스' },
 					items: [
+						{ label: 'Cheat Sheet', translations: { ko: 'Rust 치트시트' }, slug: 'cheat-sheet' },
 						{ label: 'Glossary',     translations: { ko: '용어 사전' }, slug: 'glossary' },
 						{ label: 'Contributing', translations: { ko: '기여하기' },  slug: 'contributing' },
 					],

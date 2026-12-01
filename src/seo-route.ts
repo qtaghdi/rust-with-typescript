@@ -33,6 +33,8 @@ const titles: Record<string, string> = {
   "/ko/ch11-testing/": "Rust 테스트: cargo test, 단위·문서 테스트",
   "/ch5-roadmap/": "Rust learning roadmap for TypeScript developers",
   "/ko/ch5-roadmap/": "TypeScript 개발자를 위한 Rust 학습 로드맵",
+  "/cheat-sheet/": "Rust cheat sheet for TypeScript developers",
+  "/ko/cheat-sheet/": "Rust 치트시트: TypeScript 개발자를 위한 문법 비교표",
   "/glossary/": "Rust and TypeScript glossary",
   "/ko/glossary/": "Rust와 TypeScript 핵심 용어 사전",
   "/contributing/": "Contributing to Rust with TypeScript",

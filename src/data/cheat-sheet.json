@@ -1,0 +1,250 @@
+[
+  [
+    "bindings",
+    "Bindings and functions",
+    "변수와 함수",
+    "ch2-syntax",
+    [
+      [
+        "Immutable binding",
+        "불변 변수",
+        "const n = 1;",
+        "let n = 1;",
+        "Rust bindings are immutable by default; TS const only prevents reassignment.",
+        "Rust 변수는 기본적으로 불변이며 TS const는 재할당만 막습니다."
+      ],
+      [
+        "Mutable binding",
+        "가변 변수",
+        "let n = 1; n += 1;",
+        "let mut n = 1; n += 1;",
+        "Use mut to change a binding.",
+        "값을 변경하려면 mut를 사용합니다."
+      ],
+      [
+        "Numeric types",
+        "숫자 타입",
+        "const n: number = 42;",
+        "let n: i32 = 42;",
+        "Rust distinguishes integer widths and floating-point types.",
+        "Rust는 정수의 크기와 부동소수점 타입을 구분합니다."
+      ],
+      [
+        "Function",
+        "함수",
+        "function add(a: number, b: number): number { return a + b; }",
+        "fn add(a: i32, b: i32) -> i32 { a + b }",
+        "A trailing expression without a semicolon returns its value.",
+        "세미콜론 없는 마지막 표현식이 반환값이 됩니다."
+      ]
+    ]
+  ],
+  [
+    "control",
+    "Control flow and types",
+    "제어 흐름과 타입",
+    "ch6-enums",
+    [
+      [
+        "Conditional",
+        "조건문",
+        "const x = ok ? 1 : 0;",
+        "let x = if ok { 1 } else { 0 };",
+        "if is an expression in Rust.",
+        "Rust에서 if는 값을 반환하는 표현식입니다."
+      ],
+      [
+        "Range loop",
+        "범위 반복",
+        "for (let i = 0; i < 5; i++) {}",
+        "for i in 0..5 {}",
+        "The upper bound is excluded; use ..= to include it.",
+        "끝값은 제외됩니다. 포함하려면 ..=을 사용합니다."
+      ],
+      [
+        "Object shape",
+        "객체 구조",
+        "type User = { name: string };",
+        "struct User { name: String }",
+        "A struct defines a distinct named type.",
+        "struct는 이름이 있는 고유한 타입을 정의합니다."
+      ],
+      [
+        "Variants",
+        "열거형",
+        "type State = { kind: 'idle' } | { kind: 'done', n: number };",
+        "enum State { Idle, Done(i32) }",
+        "Rust enum variants can carry values.",
+        "Rust enum의 각 변형은 값을 담을 수 있습니다."
+      ],
+      [
+        "Pattern matching",
+        "패턴 매칭",
+        "switch (state.kind) { /* cases */ }",
+        "match state { State::Idle => 0, State::Done(n) => n }",
+        "match must cover every possible variant.",
+        "match는 가능한 모든 변형을 처리해야 합니다."
+      ]
+    ]
+  ],
+  [
+    "collections",
+    "Strings and collections",
+    "문자열과 컬렉션",
+    "ch7-collections",
+    [
+      [
+        "Owned string",
+        "소유 문자열",
+        "const s = 'hello';",
+        "let s = String::from(\"hello\");",
+        "String owns growable UTF-8 text; &str is a borrowed slice.",
+        "String은 크기를 늘릴 수 있는 UTF-8 문자열이며 &str은 빌린 슬라이스입니다."
+      ],
+      [
+        "Dynamic array",
+        "동적 배열",
+        "const xs = [1, 2, 3];",
+        "let xs = vec![1, 2, 3];",
+        "Vec<T> grows; [T; N] has a fixed length.",
+        "Vec<T>는 늘어날 수 있고 [T; N]은 길이가 고정됩니다."
+      ],
+      [
+        "Map",
+        "맵",
+        "const m = new Map([['a', 1]]);",
+        "let m = std::collections::HashMap::from([(\"a\", 1)]);",
+        "HashMap iteration order is not guaranteed.",
+        "HashMap의 순회 순서는 보장되지 않습니다."
+      ],
+      [
+        "Transform",
+        "값 변환",
+        "const ys = xs.map(x => x * 2);",
+        "let ys: Vec<_> = xs.iter().map(|x| x * 2).collect();",
+        "Rust iterators are lazy until consumed.",
+        "Rust 이터레이터는 소비되기 전까지 지연 평가됩니다."
+      ]
+    ]
+  ],
+  [
+    "ownership",
+    "Ownership and borrowing",
+    "소유권과 빌림",
+    "ch3-ownership",
+    [
+      [
+        "Move",
+        "이동",
+        "const b = a;",
+        "let b = a;",
+        "For an owned String, Rust moves ownership; TS object assignment shares a reference.",
+        "String의 소유권은 이동하지만 TS 객체 대입은 참조를 공유합니다."
+      ],
+      [
+        "Copy data",
+        "데이터 복제",
+        "const b = structuredClone(a);",
+        "let b = a.clone();",
+        "clone depends on the type; it is not always a deep copy.",
+        "clone의 동작은 타입에 따라 달라지며 항상 깊은 복사는 아닙니다."
+      ],
+      [
+        "Shared borrow",
+        "공유 빌림",
+        "read(a);",
+        "read(&a);",
+        "A shared borrow does not transfer ownership.",
+        "공유 빌림은 소유권을 이전하지 않습니다."
+      ],
+      [
+        "Mutable borrow",
+        "가변 빌림",
+        "update(a);",
+        "update(&mut a);",
+        "Rust permits an exclusive mutable borrow; a must be mutable.",
+        "Rust는 배타적인 가변 빌림을 허용하며 a는 가변이어야 합니다."
+      ]
+    ]
+  ],
+  [
+    "errors",
+    "Absence and errors",
+    "값의 부재와 오류",
+    "ch2-syntax",
+    [
+      [
+        "Optional value",
+        "선택적 값",
+        "let x: number | null = null;",
+        "let x: Option<i32> = None;",
+        "Some(value) represents presence; None represents absence.",
+        "Some(value)는 값이 있음을, None은 없음을 나타냅니다."
+      ],
+      [
+        "Fallback",
+        "기본값",
+        "const n = x ?? 0;",
+        "let n = x.unwrap_or(0);",
+        "Use a default when the Option is None.",
+        "Option이 None일 때 기본값을 사용합니다."
+      ],
+      [
+        "Fallible operation",
+        "실패 가능한 연산",
+        "try { run(); } catch (e) { handle(e); }",
+        "match run() { Ok(v) => use_value(v), Err(e) => handle(e) }",
+        "Result<T, E> represents both success and failure in the return type.",
+        "Result<T, E>는 성공과 실패를 반환 타입에 표현합니다."
+      ],
+      [
+        "Propagate error",
+        "오류 전파",
+        "const value = await load();",
+        "let value = load().await?;",
+        "? returns early on Err in a compatible Result-returning function.",
+        "?는 호환되는 Result 반환 함수에서 Err를 만나면 일찍 반환합니다."
+      ]
+    ]
+  ],
+  [
+    "tools",
+    "Traits, async and tools",
+    "트레이트, 비동기와 도구",
+    "ch9-traits",
+    [
+      [
+        "Interface / trait",
+        "인터페이스와 트레이트",
+        "interface Named { name(): string }",
+        "trait Named { fn name(&self) -> &str; }",
+        "Rust requires an implementation; TS interfaces are structural.",
+        "Rust는 트레이트 구현이 필요하며 TS 인터페이스는 구조적 타입입니다."
+      ],
+      [
+        "Async function",
+        "비동기 함수",
+        "async function load() { return 1; }",
+        "async fn load() -> i32 { 1 }",
+        "Rust returns a lazy Future that must be polled; JS promises start eagerly.",
+        "Rust는 실행 구동이 필요한 지연 Future를 반환하며 JS Promise는 즉시 시작합니다."
+      ],
+      [
+        "Run / test",
+        "실행과 테스트",
+        "npm run dev / npm test",
+        "cargo run / cargo test",
+        "npm commands depend on scripts; Cargo supplies standard commands.",
+        "npm 명령은 스크립트에 의존하고 Cargo는 표준 명령을 제공합니다."
+      ],
+      [
+        "Dependencies",
+        "의존성 추가",
+        "npm install package-name",
+        "cargo add crate-name",
+        "Cargo resolves crates and updates Cargo.toml.",
+        "Cargo는 크레이트를 추가하고 Cargo.toml을 갱신합니다."
+      ]
+    ]
+  ]
+]
