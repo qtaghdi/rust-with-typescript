@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
+import wrapTables from './src/rehype/wrap-tables.mjs';
 import { runnableCodePlugin } from './src/expressive-code/runnable-plugin.mjs';
 
 const SITE_URL = 'https://rust-with-typescript.qtaghdi.workers.dev';
@@ -10,6 +11,7 @@ const SITE_URL = 'https://rust-with-typescript.qtaghdi.workers.dev';
 // https://astro.build/config
 export default defineConfig({
 	site: SITE_URL,
+	markdown: { rehypePlugins: [wrapTables] },
 	output: 'server',
 	adapter: cloudflare({ imageService: 'compile' }),
 	integrations: [
