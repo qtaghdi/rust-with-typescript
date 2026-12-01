@@ -1,5 +1,7 @@
 @use 'variables' as v;
-[data-page-type=splash] {
+html[data-has-hero] {
+  .hero { padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
   .hero .tagline { max-width: 38rem; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.65; color: var(--sl-color-gray-2); }
   .hero .actions a[data-variant=primary] { font-weight: 600; }
   .sl-markdown-content h2 { margin-top: 2.5rem; }
