@@ -21,6 +21,9 @@
     "@oddmash/juliya": "0.6.0"
   },
   "devDependencies": {
-    "sass": "^1.98.0"
+    "@astrojs/check": "^0.9.12",
+    "@types/bun": "^1.4.5",
+    "sass": "^1.98.0",
+    "typescript": "~5.9.3"
   }
 }
